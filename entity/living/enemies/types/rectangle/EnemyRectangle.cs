@@ -3,24 +3,28 @@ using System.Linq;
 
 public partial class EnemyRectangle : Enemy
 {
-    public const float ProjectileChargeTime = 0.3f;
+    public const float ProjectileChargeTime = 0.2f;
 
     [Export] private AudioStream _chargeSound = null!;
     [Export] private AudioStream _launchSound = null!;
 
-    private const float FireDelay = 2.5f;
-    private const float FireDelayDelta = 1f;
+    private readonly FloatRange _fireDelay = new(0.5f, 2f);
+    private readonly FloatRange _projectileLaunchDelay = new(0.1f, 0.2f);
     private const float PitchPerProjectileSpawn = 0.1f;
 
-    private double _fireTimer = RandomFireDelay();
-    private EnemyPathFollowController _pathFollowController = null!;
+    private double _fireTimer;
     private List<ProjectileSpawn> _projectileSpawns = null!;
     private State _state = State.Idle;
+    private readonly float _followHeight = RandomUtils.Range(300, 900);
+    private readonly float _followXPositionDelta = RandomUtils.Range(-50, 50);
+    private readonly float _followSpeed = RandomUtils.Range(5, 8);
+    private Vector2? _followPoint;
 
     protected override void Setup()
     {
         base.Setup();
 
+        _fireTimer = _fireDelay.Random();
         RotationDegrees = (float)GD.RandRange(-180f, 180f);
 
         var projectileSpawnPositionsNode = GetNode("ProjectileSpawnPositions");
@@ -29,20 +33,20 @@ public partial class EnemyRectangle : Enemy
             .Select(node => new ProjectileSpawn(node))
             .ToList();
 
-        HealthController.MaxHealth = 12;
-    }
-
-    protected override void OnActivate()
-    {
-        var path = EnemyRectanglePath.Create();
-        Callable.From(() => ShapeGame.Instance.AddChild(path)).CallDeferred();
-        _pathFollowController = EnemyPathFollowController.AttachEnemyToPath(this, path);
+        HealthController.MaxHealth = 30;
     }
 
     public override void _PhysicsProcess(double delta)
     {
         base._PhysicsProcess(delta);
 
+        if (HealthController.IsDestroyed())
+        {
+            return;
+        }
+
+        FollowPlayer();
+        
         // Resist the tilt, trying to return to 0 degrees of rotation
         const float noTorqueThresholdDegrees = 2f;
         var rotationDegrees = RotationDegrees;
@@ -57,16 +61,30 @@ public partial class EnemyRectangle : Enemy
         ApplyTorque(torque * direction);
     }
 
+    private void FollowPlayer()
+    {
+        var player = Player.FindPlayer();
+        if (player != null)
+        {
+            _followPoint = new Vector2(player.GlobalPosition.X + _followXPositionDelta, _followHeight);
+        }
+
+        if (!_followPoint.HasValue)
+        {
+            _followPoint = new Vector2(ShapeGame.Center.X, _followHeight);
+        }
+
+        var direction = GlobalPosition.DirectionTo(_followPoint.Value);
+        var distance = GlobalPosition.DistanceTo(_followPoint.Value);
+
+        ApplyCentralForce(direction * distance * _followSpeed);
+    }
+
     public override void _Process(double delta)
     {
         base._Process(delta);
 
         if (HealthController.IsDestroyed())
-        {
-            return;
-        }
-
-        if (!_pathFollowController.IsPathReached)
         {
             return;
         }
@@ -91,7 +109,7 @@ public partial class EnemyRectangle : Enemy
 
     private void SetIdle()
     {
-        _fireTimer = RandomFireDelay();
+        _fireTimer = _fireDelay.Random();
         _state = State.Idle;
     }
 
@@ -147,9 +165,6 @@ public partial class EnemyRectangle : Enemy
 
         _nextProjectileChargeTime = ProjectileChargeDelay;
     }
-    
-    private const float ProjectileLaunchDelay = 0.2f;
-    private const float ProjectileLaunchDelayDelta = 0.05f;
 
     private double _nextProjectileLaunchTime;
 
@@ -184,8 +199,8 @@ public partial class EnemyRectangle : Enemy
         projectile.Launch();
         randomSpawn.ProjectilePreview = null;
 
-        const float midImpulseStrength = 300f;
-        const float impulseStrengthDelta = 100f;
+        const float midImpulseStrength = 100f;
+        const float impulseStrengthDelta = 50f;
         var impulseStrength = RandomUtils.DeltaRange(midImpulseStrength, impulseStrengthDelta);
         var impulse = Vector2.FromAngle(Rotation - Pi / 2) * impulseStrength;
         ApplyImpulse(impulse, randomSpawn.Node.Position);
@@ -193,11 +208,9 @@ public partial class EnemyRectangle : Enemy
         var pitch = 1 + availableProjectileSpawns.Count * PitchPerProjectileSpawn;
         var sound = SoundManager.Instance.PlayPositionalSound(projectile, _launchSound);
         sound.PitchScale = RandomUtils.DeltaRange(pitch, 0.05f);
-        
-        _nextProjectileLaunchTime = RandomUtils.DeltaRange(ProjectileLaunchDelay, ProjectileLaunchDelayDelta);
-    }
 
-    private static float RandomFireDelay() => RandomUtils.DeltaRange(FireDelay, FireDelayDelta);
+        _nextProjectileLaunchTime = _projectileLaunchDelay.Random();
+    }
 
     private class ProjectileSpawn(Node2D node)
     {

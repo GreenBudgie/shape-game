@@ -39,9 +39,9 @@ public partial class EnemyPathFollowController : Node2D
             return;
         }
 
-        var followSped = IsPathReached ? PathFollowSpeed : PathFollowSpeedBeforeReached;
+        var followSpeed = IsPathReached ? PathFollowSpeed : PathFollowSpeedBeforeReached;
 
-        _enemy.ApplyCentralForce(direction * distance * followSped);
+        _enemy.ApplyCentralForce(direction * distance * followSpeed);
     }
 
     public override void _ExitTree()

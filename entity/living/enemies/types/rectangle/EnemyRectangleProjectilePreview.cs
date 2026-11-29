@@ -26,6 +26,11 @@ public partial class EnemyRectangleProjectilePreview : Sprite2D
         _owner.HealthController.Destroyed += Remove;
     }
 
+    public override void _ExitTree()
+    {
+        _owner.HealthController.Destroyed -= Remove;
+    }
+
     public void Launch()
     {
         if (!IsInstanceValid(_owner))

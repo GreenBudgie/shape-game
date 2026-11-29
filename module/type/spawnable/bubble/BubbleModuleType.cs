@@ -1,7 +1,7 @@
 public class BubbleModuleType : SpawnableModuleType
 {
 
-    public override Texture2D Texture => GD.Load<Texture2D>("uid://gu2c4f0fwbfb");
+    public override Texture2D Texture => GD.Load<Texture2D>("uid://dadnl2140mrcf");
 
     public override ModuleShape Shape => ModuleShapeRegistry.Single;
 
