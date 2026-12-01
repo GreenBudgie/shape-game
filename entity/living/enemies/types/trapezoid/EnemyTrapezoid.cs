@@ -142,7 +142,7 @@ public partial class EnemyTrapezoid : Enemy
             return;
         }
 
-        const float torqueByDegree = 500f;
+        const float torqueByDegree = 1000f;
         var torque = remainingDegrees * torqueByDegree;
         ApplyTorque(torque);
     }
