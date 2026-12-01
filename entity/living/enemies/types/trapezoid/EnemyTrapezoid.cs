@@ -1,5 +1,3 @@
-using System;
-
 public partial class EnemyTrapezoid : Enemy
 {
 
@@ -12,7 +10,7 @@ public partial class EnemyTrapezoid : Enemy
     private Side _preferredSide;
 
     private readonly Vector2 _previewSpawnPosition = new(77, 0);
-    private readonly FloatRange _timeToAttack = new(0.5f, 1f);
+    private readonly FloatRange _timeToAttack = new(0.4f, 0.8f);
 
     private double _attackTimer;
     
@@ -30,7 +28,7 @@ public partial class EnemyTrapezoid : Enemy
     {
         base._Process(delta);
 
-        if (!IsActive)
+        if (!IsActive || HealthController.IsDestroyed())
         {
             return;
         }
@@ -45,13 +43,12 @@ public partial class EnemyTrapezoid : Enemy
 
     private void PrepareAttack()
     {
-        var preview = EnemyTrapezoidProjectilePreview.Create();
+        var preview = EnemyTrapezoidProjectilePreview.Create(this);
         preview.Position = _previewSpawnPosition;
         AddChild(preview);
         MoveChild(preview, 0);
 
         preview.PreviewAnimationFinished += Attack;
-        HealthController.Destroyed += preview.QueueFree;
     }
 
     private void Attack()

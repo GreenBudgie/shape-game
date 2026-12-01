@@ -8,9 +8,12 @@ public partial class EnemyTrapezoidProjectilePreview : Sprite2D
 
     private static readonly PackedScene Scene = GD.Load<PackedScene>("uid://c7uy7rg76s53r");
 
-    public static EnemyTrapezoidProjectilePreview Create()
+    private EnemyTrapezoid _owner = null!;
+    
+    public static EnemyTrapezoidProjectilePreview Create(EnemyTrapezoid owner)
     {
         var node = Scene.Instantiate<EnemyTrapezoidProjectilePreview>();
+        node._owner = owner;
         return node;
     }
     
@@ -21,6 +24,13 @@ public partial class EnemyTrapezoidProjectilePreview : Sprite2D
         var tween = CreateTween().SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Quad);
         tween.TweenSpriteOffset(this, Vector2.Zero, 0.5f);
         tween.Finished += Remove;
+
+        _owner.HealthController.Destroyed += QueueFree;
+    }
+
+    public override void _ExitTree()
+    {
+        _owner.HealthController.Destroyed -= QueueFree;
     }
 
     private void Remove()
