@@ -13,7 +13,6 @@ gravity_scale = 0.0
 linear_damp = 2.0
 script = ExtResource("1_qo6cg")
 _shotSound = ExtResource("2_7g7p5")
-Color = Color(0.223529, 0.627451, 0.929412, 1)
 
 [node name="VisualEffectsGroup" type="CanvasGroup" parent="." unique_id=1457896962]
 show_behind_parent = true

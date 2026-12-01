@@ -47,6 +47,8 @@
         HandleAttack(delta);
     }
 
+    public override Color GetColor() => ColorScheme.Blue;
+
     public override float GetCrystalsToDrop()
     {
         return 3;

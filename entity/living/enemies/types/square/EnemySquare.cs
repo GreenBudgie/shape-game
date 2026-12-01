@@ -57,6 +57,8 @@
         }
     }
 
+    public override Color GetColor() => ColorScheme.LightBlue;
+
     public override float GetCrystalsToDrop()
     {
         return 2;

@@ -28,8 +28,7 @@ public partial class EnemyRhombusProjectile : BasicRigidBodyProjectile
     {
         base._PhysicsProcess(delta);
 
-        var direction = LinearVelocity.Normalized();
-        var angle = direction.Angle() + Pi;
+        var angle = LinearVelocity.Angle() + Pi;
         Rotation = angle;
 
         if (!_isFirstTick)

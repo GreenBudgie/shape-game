@@ -18,7 +18,6 @@ max_contacts_reported = 5
 linear_damp = 0.2
 angular_damp = 0.2
 script = ExtResource("1_er0db")
-Color = Color(0.9372549, 0.35686275, 0.35686275, 1)
 
 [node name="VisualEffectsGroup" type="CanvasGroup" parent="." unique_id=1457896962]
 show_behind_parent = true

@@ -175,5 +175,12 @@ public static class RandomUtils
         return Vector2.FromAngle(RandomAngle());
     }
 
+    /// <summary>
+    /// Returns either true or false at random
+    /// </summary>
+    public static bool RandomBool()
+    {
+        return GD.Randf() > 0.5f;
+    }
     
 }

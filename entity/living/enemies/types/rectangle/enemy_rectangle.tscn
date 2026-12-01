@@ -17,7 +17,6 @@ angular_damp = 1.0
 script = ExtResource("1_h54be")
 _chargeSound = ExtResource("3_d47au")
 _launchSound = ExtResource("3_hx3wo")
-Color = Color(0.541176, 0.419608, 0.745098, 1)
 
 [node name="VisualEffectsGroup" type="CanvasGroup" parent="." unique_id=1457896962]
 show_behind_parent = true

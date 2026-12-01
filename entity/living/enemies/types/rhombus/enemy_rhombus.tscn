@@ -16,7 +16,6 @@ script = ExtResource("1_hl3kr")
 _shotSound = ExtResource("2_m8fef")
 _leftProjectileSpawnPosition = NodePath("LeftProjectileSpawnPosition")
 _rightProjectileSpawnPosition = NodePath("RightProjectileSpawnPosition")
-Color = Color(0.180392, 0.407843, 0.898039, 1)
 
 [node name="VisualEffectsGroup" type="CanvasGroup" parent="." unique_id=1457896962]
 show_behind_parent = true

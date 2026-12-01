@@ -102,6 +102,8 @@ public partial class EnemyRectangle : Enemy
         }
     }
 
+    public override Color GetColor() => ColorScheme.Purple;
+
     public override float GetCrystalsToDrop()
     {
         return 1;

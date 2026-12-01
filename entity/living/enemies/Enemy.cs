@@ -1,6 +1,6 @@
 public abstract partial class Enemy : Entity
 {
-    [Export] public Color Color { get; private set; }
+    public abstract Color GetColor();
     
     protected bool IsActive { get; private set; }
 
@@ -16,11 +16,11 @@ public abstract partial class Enemy : Entity
     {
         AddToGroup(EnemyManager.AliveEnemiesGroup);
         
-        Effects.GlowColor = Color;
+        Effects.GlowColor = GetColor();
 
         var pointer = new PointerArea(this)
         {
-            PointerColor = Color,
+            PointerColor = GetColor(),
             ShowOnlyWhenMovingIn = false,
         };
         AddChild(pointer);
@@ -107,7 +107,7 @@ public abstract partial class Enemy : Entity
             .AreaShape(Area)
             .WithTexture(ParticleTextures.Square)
             .WithAmountPerPixel(0.15f)
-            .Color(Color)
+            .Color(GetColor())
             .InheritVelocity(this)
             .VelocitySpreadFactor(0.08f)
             .MinVelocity(300f)

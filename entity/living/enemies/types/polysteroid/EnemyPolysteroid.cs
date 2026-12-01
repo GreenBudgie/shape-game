@@ -58,6 +58,8 @@ public partial class EnemyPolysteroid : Enemy
         ConstantTorque = RandomUtils.RandomSignedDeltaRange(7500, 2500);
     }
 
+    public override Color GetColor() => ColorScheme.Red;
+
     public override float GetCrystalsToDrop()
     {
         return 0;
