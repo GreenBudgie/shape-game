@@ -7,11 +7,16 @@ public partial class EnemyTrapezoidProjectile : BasicRigidBodyProjectile
     {
         return Scene.Instantiate<EnemyTrapezoidProjectile>();
     }
-
-    public override void _PhysicsProcess(double delta)
+    
+    public override void Setup(SpawnableContext context)
     {
-        base._PhysicsProcess(delta);
-        
+        Rotation = context.Direction.Angle();
+    }
+
+    public override void _IntegrateForces(PhysicsDirectBodyState2D state)
+    {
+        base._IntegrateForces(state);
+      
         Rotation = LinearVelocity.Angle();
     }
 }

@@ -92,10 +92,10 @@ public partial class Pointer : Sprite2D
 
         var tween = CreateTween().SetParallel();
 
-        tween.TweenProperty(this, OffsetProperty, new Vector2(0, -DistanceToEdge), RemoveDuration)
+        tween.TweenSpriteOffset(this, new Vector2(0, -DistanceToEdge), RemoveDuration)
             .SetEase(Tween.EaseType.In)
             .SetTrans(Tween.TransitionType.Quad);
-        tween.TweenProperty(this, ModulateProperty, _color.AsTransparent(), RemoveDuration)
+        tween.TweenModulate(this, _color.AsTransparent(), RemoveDuration)
             .SetEase(Tween.EaseType.In)
             .SetTrans(Tween.TransitionType.Quad);
         tween.Finished += QueueFree;

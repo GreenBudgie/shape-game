@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c7uy7rg76s53r"]
+
+[ext_resource type="Texture2D" uid="uid://dclapym2sc2j6" path="res://entity/spawnables/projectiles/enemy_trapezoid/enemy_trapezoid_projectile.png" id="1_u1ac5"]
+[ext_resource type="Script" uid="uid://cmhju58b1ckd3" path="res://entity/living/enemies/types/trapezoid/EnemyTrapezoidProjectilePreview.cs" id="2_rh7h2"]
+
+[node name="EnemyTrapezoidProjectilePreview" type="Sprite2D" unique_id=2015906721]
+show_behind_parent = true
+texture = ExtResource("1_u1ac5")
+script = ExtResource("2_rh7h2")

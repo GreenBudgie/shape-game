@@ -119,4 +119,9 @@ public static class TypeSafeTweenHelper
         return tween.TweenProperty(node, ValueProperty, finalVal, duration);
     }
     
+    public static PropertyTweener TweenSpriteOffset(this Tween tween, Sprite2D node, Vector2 finalVal, float duration)
+    {
+        return tween.TweenProperty(node, OffsetProperty, finalVal, duration);
+    }
+    
 }

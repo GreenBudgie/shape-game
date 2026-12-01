@@ -4,20 +4,87 @@ public partial class EnemyTrapezoid : Enemy
 {
 
     private const float SideDistance = 800f; 
-    private const float MinToFloor = 200f; 
+    private const float MinToFloor = 200f;
     
     private readonly float _distanceFromEdge = RandomUtils.Range(150, 300);
     private readonly float _distanceFromPlayerY = RandomUtils.Range(-50, 50);
-    private readonly Side _preferredSide = Enum.GetValues<Side>().GetRandom();
     private readonly float _followSpeed = RandomUtils.Range(3, 4);
+    private Side _preferredSide;
+
+    private readonly Vector2 _previewSpawnPosition = new(77, 0);
+    private readonly FloatRange _timeToAttack = new(0.5f, 1f);
+
+    private double _attackTimer;
     
     protected override void Setup()
     {
         base.Setup();
 
+        _attackTimer = _timeToAttack.Random() * 2;
         HealthController.MaxHealth = 20;
+        
+        _preferredSide = GlobalPosition.X < ShapeGame.Center.X ? Side.Left : Side.Right;
     }
-    
+
+    public override void _Process(double delta)
+    {
+        base._Process(delta);
+
+        if (!IsActive)
+        {
+            return;
+        }
+        
+        _attackTimer -= delta;
+        if (_attackTimer < 0)
+        {
+            PrepareAttack();
+            _attackTimer = _timeToAttack.Random();
+        }
+    }
+
+    private void PrepareAttack()
+    {
+        var preview = EnemyTrapezoidProjectilePreview.Create();
+        preview.Position = _previewSpawnPosition;
+        AddChild(preview);
+        MoveChild(preview, 0);
+
+        preview.PreviewAnimationFinished += Attack;
+        HealthController.Destroyed += preview.QueueFree;
+    }
+
+    private void Attack()
+    {
+        const float speedFactor = 1.5f;
+        const float minSpeed = 1000f;
+        
+        var playerPosition = Player.FindPlayer()?.GlobalPosition ?? ShapeGame.Center;
+        var distanceToPlayer = GlobalPosition.DistanceTo(playerPosition);
+
+        var direction = Vector2.FromAngle(Rotation);
+        var context = new SpawnableContext(new SingleSpawnableProducer(EnemyTrapezoidProjectile.Create()))
+        {
+            Position = ToGlobal(_previewSpawnPosition),
+            Source = this,
+            Direction = direction,
+        };
+
+        var speed = Max(minSpeed, distanceToPlayer * speedFactor);
+        context.AddStat(new SpeedStat { Value = speed });
+        context.AddStat(new DamageStat { Value = 2 });
+        
+        context.ForceSpawn();
+        
+        const float impulseOffset = 10f;
+        var randomOffset = new Vector2(
+            (float)GD.RandRange(-impulseOffset, impulseOffset),
+            (float)GD.RandRange(-impulseOffset, impulseOffset)
+        );
+
+        ApplyImpulse(-direction * speed * 0.1f, randomOffset);
+    }
+
     public override void _PhysicsProcess(double delta)
     {
         base._PhysicsProcess(delta);
@@ -63,7 +130,13 @@ public partial class EnemyTrapezoid : Enemy
 
     private void LookAtPlayer(Vector2 playerPosition)
     {
-        var preferredAngleDegrees = GlobalPosition.AngleToPoint(playerPosition);
+        const float targetElevationPerDistance = 0.2f;
+        
+        var distanceToPlayer = GlobalPosition.DistanceTo(playerPosition);
+        var elevation = distanceToPlayer * targetElevationPerDistance;
+        var elevationVector = new Vector2(0, elevation);
+        
+        var preferredAngleDegrees = GlobalPosition.AngleToPoint(playerPosition - elevationVector);
         
         const float noTorqueThresholdDegrees = 2f;
         var remainingDegrees = RadToDeg(AngleDifference(Rotation, preferredAngleDegrees));

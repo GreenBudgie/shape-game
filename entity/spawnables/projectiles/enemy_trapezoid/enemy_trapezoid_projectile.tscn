@@ -3,12 +3,18 @@
 [ext_resource type="Script" uid="uid://cbssqo188088" path="res://entity/spawnables/projectiles/enemy_trapezoid/EnemyTrapezoidProjectile.cs" id="1_jyp31"]
 [ext_resource type="Texture2D" uid="uid://dclapym2sc2j6" path="res://entity/spawnables/projectiles/enemy_trapezoid/enemy_trapezoid_projectile.png" id="1_qdct2"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jyp31"]
+friction = 0.0
+bounce = 1.0
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_8vif8"]
 radius = 22.0
 
 [node name="EnemyTrapezoidProjectile" type="RigidBody2D" unique_id=1035501933]
 collision_layer = 520
 collision_mask = 8496
+mass = 0.1
+physics_material_override = SubResource("PhysicsMaterial_jyp31")
 continuous_cd = 2
 contact_monitor = true
 max_contacts_reported = 5
