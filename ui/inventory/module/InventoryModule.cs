@@ -239,8 +239,13 @@ public partial class InventoryModule : TextureButton
         _animationTween.TweenGlowRadius(_effects, 0, duration / 3);
 
         _animationTween.Finished += QueueFree;
-        
-        Module.Deactivate();
+
+        // Module might be inactive if it was just picked up and immediately dropped again, without inserting
+        if (Module.IsActive)
+        {
+            Module.Deactivate();
+        }
+
         EmitSignalRemoved();
         InventoryManager.Instance.EmitSignal(InventoryManager.SignalName.ModuleRemoved, this);
     }
