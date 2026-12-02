@@ -12,6 +12,7 @@ public partial class ModuleInfo : Control
     private RichTextLabel _title = null!;
     private RichTextLabel _description = null!;
     private StatsContainer _statsContainer = null!;
+    private PanelContainer _panel = null!;
 
     private Tween? _scaleTween;
     private bool _isRemoving;
@@ -28,6 +29,7 @@ public partial class ModuleInfo : Control
     {
         _isInInventory = InventoryManager.Instance.IsOpen;
         
+        _panel = GetNode<PanelContainer>("PanelContainer");
         _title = GetNode<RichTextLabel>("%Title");
         _description = GetNode<RichTextLabel>("%Description");
         _statsContainer = GetNode<StatsContainer>("%StatsContainer");
@@ -52,14 +54,30 @@ public partial class ModuleInfo : Control
             return;
         }
 
+        SelectPosition();
+    }
+
+    private void SelectPosition()
+    {
+        Vector2 position;
         if (_isInInventory)
         {
-            GlobalPosition = GetGlobalMousePosition();
+            position = GetGlobalMousePosition();
         }
         else
         {
-            GlobalPosition = Player.FindPlayer()?.GlobalPosition ?? ShapeGame.Center;
+            position = Player.FindPlayer()?.GlobalPosition ?? ShapeGame.Center;
         }
+
+        var size = _panel.Size;
+        var offset = new Vector2(0, size.Y / 2f);
+        var realStartPosition = position - offset;
+
+        var clampedStartPositionX = Clamp(realStartPosition.X, 0, ShapeGame.WindowSize.X - size.X);
+        var clampedStartPositionY = Clamp(realStartPosition.Y, 0, ShapeGame.WindowSize.Y - size.Y);
+        var clampedStartPosition = new Vector2(clampedStartPositionX, clampedStartPositionY);
+
+        GlobalPosition = clampedStartPosition + offset;
     }
 
     public void Remove()
