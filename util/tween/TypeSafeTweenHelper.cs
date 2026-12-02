@@ -129,4 +129,10 @@ public static class TypeSafeTweenHelper
         return tween.TweenProperty(node, OffsetProperty, finalVal, duration);
     }
     
+    public static PropertyTweener TweenParallaxAutoscroll(this Tween tween, Parallax2D node, Vector2 finalVal, float duration)
+    {
+        return tween.TweenProperty(node, Autoscroll, finalVal, duration);
+    }
+
+    
 }

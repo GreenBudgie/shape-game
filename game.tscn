@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://snfu2b1ifqye"]
 
 [ext_resource type="Script" uid="uid://biye3d0dqqeuj" path="res://ShapeGame.cs" id="1_ryrav"]
+[ext_resource type="Script" uid="uid://b2h6ekpgh78ru" path="res://environment/Background.cs" id="2_bnpwn"]
 [ext_resource type="PackedScene" uid="uid://bw1n7eocfhsbo" path="res://entity/living/player/player.tscn" id="2_eow3j"]
 [ext_resource type="PackedScene" uid="uid://dlwvs3u6gqtsw" path="res://ui/game/game_ui.tscn" id="3_qhcbd"]
 [ext_resource type="Texture2D" uid="uid://dgwf5xg8innm7" path="res://module/type/modifier/ignition/ignition.png" id="5_bnpwn"]
@@ -34,77 +35,6 @@ size = Vector2(1024, 4208)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0lhi4"]
 size = Vector2(1024, 4208)
-
-[sub_resource type="Shader" id="Shader_5b14r"]
-resource_local_to_scene = true
-code = "shader_type canvas_item;
-render_mode unshaded;
-
-uniform vec4 glow_color : source_color = vec4(0.937, 0.357, 0.357, 1.0);
-uniform float glow_radius : hint_range(0, 200) = 12.0;
-uniform float glow_strength : hint_range(0, 10) = 2.0;
-
-// Size of the ColorRect in local pixels. Set from RectGlow, replaces texture size.
-uniform vec2 rect_size = vec2(1.0);
-
-varying vec4 vertex_color;
-
-// Standard normal CDF, logistic approximation. Smooth everywhere, cheap, ~1% error.
-float ndf_cdf(float z) {
-	return 1.0 / (1.0 + exp(-1.702 * z));
-}
-
-// How far past the rectangle edge the halo needs to reach before it fades to ~0.
-// Grows with the blur sigma and, logarithmically, with strength (which lifts the tail).
-float glow_extent(float sigma) {
-	return sigma * (3.24 + 0.588 * log(max(glow_strength, 1.0)));
-}
-
-void vertex() {
-	vertex_color = COLOR;
-	float sigma = glow_radius * 0.35;
-	VERTEX += (UV - 0.5) * 2.0 * glow_extent(sigma);
-}
-
-void fragment() {
-	if (glow_radius < 0.5 || glow_strength < 0.01) {
-		discard;
-	}
-	float sigma = glow_radius * 0.35;
-	float extent = glow_extent(sigma);
-
-	vec2 pixel_size = 1.0 / rect_size;
-	vec2 expanded_scale = vec2(1.0) + 2.0 * extent * pixel_size;
-	vec2 uv = (UV - 0.5) * expanded_scale + 0.5;
-
-	// Gaussian blur of a solid rectangle is separable: the coverage at a point is
-	// the product of two 1D edge integrals. Smooth fill inside, soft falloff outside,
-	// no banding, no texture samples.
-	vec2 pos = uv * rect_size;
-	float inv_sigma = 1.0 / sigma;
-	float coverage_x = ndf_cdf(pos.x * inv_sigma) - ndf_cdf((pos.x - rect_size.x) * inv_sigma);
-	float coverage_y = ndf_cdf(pos.y * inv_sigma) - ndf_cdf((pos.y - rect_size.y) * inv_sigma);
-	float coverage = coverage_x * coverage_y;
-
-	// strength shapes the outer halo (1 = plain gaussian blur, >1 = brighter/wider glow),
-	// while the inside stays a solid fill.
-	float alpha = (1.0 - pow(1.0 - coverage, glow_strength)) * glow_color.a * vertex_color.a;
-
-	// Feather the very edge of the expanded quad so the halo can never cut off sharply.
-	vec2 edge = min(UV, 1.0 - UV);
-	alpha *= smoothstep(0.0, 0.02, min(edge.x, edge.y));
-
-	COLOR = vec4(glow_color.rgb * vertex_color.rgb, alpha);
-}
-"
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bnpwn"]
-resource_local_to_scene = true
-shader = SubResource("Shader_5b14r")
-shader_parameter/glow_color = Color(0.22352941, 0.627451, 0.92941177, 1)
-shader_parameter/glow_radius = 96.00000456
-shader_parameter/glow_strength = 2.000000095
-shader_parameter/rect_size = Vector2(1024, 4208)
 
 [sub_resource type="Shader" id="Shader_36jdj"]
 resource_local_to_scene = true
@@ -177,9 +107,6 @@ shader_parameter/glow_radius = 96.00000456
 shader_parameter/glow_strength = 2.000000095
 shader_parameter/rect_size = Vector2(1024, 4208)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_k07pp"]
-size = Vector2(3840, 1024)
-
 [sub_resource type="Shader" id="Shader_dhpj7"]
 resource_local_to_scene = true
 code = "shader_type canvas_item;
@@ -248,10 +175,10 @@ resource_local_to_scene = true
 shader = SubResource("Shader_dhpj7")
 shader_parameter/glow_color = Color(0.22352941, 0.627451, 0.92941177, 1)
 shader_parameter/glow_radius = 96.00000456
-shader_parameter/glow_strength = 0.0
-shader_parameter/rect_size = Vector2(3840, 1024)
+shader_parameter/glow_strength = 2.000000095
+shader_parameter/rect_size = Vector2(1024, 4208)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jkk55"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k07pp"]
 size = Vector2(3840, 1024)
 
 [sub_resource type="Shader" id="Shader_082n1"]
@@ -325,6 +252,80 @@ shader_parameter/glow_radius = 96.00000456
 shader_parameter/glow_strength = 0.0
 shader_parameter/rect_size = Vector2(3840, 1024)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jkk55"]
+size = Vector2(3840, 1024)
+
+[sub_resource type="Shader" id="Shader_aa0lp"]
+resource_local_to_scene = true
+code = "shader_type canvas_item;
+render_mode unshaded;
+
+uniform vec4 glow_color : source_color = vec4(0.937, 0.357, 0.357, 1.0);
+uniform float glow_radius : hint_range(0, 200) = 12.0;
+uniform float glow_strength : hint_range(0, 10) = 2.0;
+
+// Size of the ColorRect in local pixels. Set from RectGlow, replaces texture size.
+uniform vec2 rect_size = vec2(1.0);
+
+varying vec4 vertex_color;
+
+// Standard normal CDF, logistic approximation. Smooth everywhere, cheap, ~1% error.
+float ndf_cdf(float z) {
+	return 1.0 / (1.0 + exp(-1.702 * z));
+}
+
+// How far past the rectangle edge the halo needs to reach before it fades to ~0.
+// Grows with the blur sigma and, logarithmically, with strength (which lifts the tail).
+float glow_extent(float sigma) {
+	return sigma * (3.24 + 0.588 * log(max(glow_strength, 1.0)));
+}
+
+void vertex() {
+	vertex_color = COLOR;
+	float sigma = glow_radius * 0.35;
+	VERTEX += (UV - 0.5) * 2.0 * glow_extent(sigma);
+}
+
+void fragment() {
+	if (glow_radius < 0.5 || glow_strength < 0.01) {
+		discard;
+	}
+	float sigma = glow_radius * 0.35;
+	float extent = glow_extent(sigma);
+
+	vec2 pixel_size = 1.0 / rect_size;
+	vec2 expanded_scale = vec2(1.0) + 2.0 * extent * pixel_size;
+	vec2 uv = (UV - 0.5) * expanded_scale + 0.5;
+
+	// Gaussian blur of a solid rectangle is separable: the coverage at a point is
+	// the product of two 1D edge integrals. Smooth fill inside, soft falloff outside,
+	// no banding, no texture samples.
+	vec2 pos = uv * rect_size;
+	float inv_sigma = 1.0 / sigma;
+	float coverage_x = ndf_cdf(pos.x * inv_sigma) - ndf_cdf((pos.x - rect_size.x) * inv_sigma);
+	float coverage_y = ndf_cdf(pos.y * inv_sigma) - ndf_cdf((pos.y - rect_size.y) * inv_sigma);
+	float coverage = coverage_x * coverage_y;
+
+	// strength shapes the outer halo (1 = plain gaussian blur, >1 = brighter/wider glow),
+	// while the inside stays a solid fill.
+	float alpha = (1.0 - pow(1.0 - coverage, glow_strength)) * glow_color.a * vertex_color.a;
+
+	// Feather the very edge of the expanded quad so the halo can never cut off sharply.
+	vec2 edge = min(UV, 1.0 - UV);
+	alpha *= smoothstep(0.0, 0.02, min(edge.x, edge.y));
+
+	COLOR = vec4(glow_color.rgb * vertex_color.rgb, alpha);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iu0sx"]
+resource_local_to_scene = true
+shader = SubResource("Shader_aa0lp")
+shader_parameter/glow_color = Color(0.22352941, 0.627451, 0.92941177, 1)
+shader_parameter/glow_radius = 96.00000456
+shader_parameter/glow_strength = 0.0
+shader_parameter/rect_size = Vector2(3840, 1024)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j5wjh"]
 size = Vector2(5888, 1024)
 
@@ -350,8 +351,9 @@ script = ExtResource("1_ryrav")
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=1099077609]
 layer = -2
+script = ExtResource("2_bnpwn")
 
-[node name="Parallax2D" type="Parallax2D" parent="Background" unique_id=1419804882]
+[node name="BackgroundParallax" type="Parallax2D" parent="Background" unique_id=1419804882]
 z_index = -2
 repeat_size = Vector2(724, 724)
 autoscroll = Vector2(0, 100)
@@ -359,7 +361,7 @@ repeat_times = 6
 follow_viewport = false
 ignore_camera_scroll = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Background/Parallax2D" unique_id=1231804813]
+[node name="Sprite2D" type="Sprite2D" parent="Background/BackgroundParallax" unique_id=1231804813]
 position = Vector2(1920, 1080)
 texture = ExtResource("10_hve3p")
 
@@ -429,7 +431,7 @@ position = Vector2(4352, 1080)
 shape = SubResource("RectangleShape2D_0lhi4")
 
 [node name="LeftGlow" parent="Environment/LevelWalls" unique_id=1402074923 instance=ExtResource("7_vaj68")]
-material = SubResource("ShaderMaterial_bnpwn")
+material = SubResource("ShaderMaterial_xfvwf")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -441,7 +443,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="RightGlow" parent="Environment/LevelWalls" unique_id=312963737 instance=ExtResource("7_vaj68")]
-material = SubResource("ShaderMaterial_xfvwf")
+material = SubResource("ShaderMaterial_7knny")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -462,7 +464,7 @@ position = Vector2(1920, -512)
 shape = SubResource("RectangleShape2D_k07pp")
 
 [node name="CeilingGlow" parent="Environment/LevelCeiling" unique_id=1382008011 instance=ExtResource("7_vaj68")]
-material = SubResource("ShaderMaterial_7knny")
+material = SubResource("ShaderMaterial_xex6t")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -482,7 +484,7 @@ position = Vector2(1920, 2672)
 shape = SubResource("RectangleShape2D_jkk55")
 
 [node name="FloorGlow" parent="Environment/LevelFloor" unique_id=1794150407 instance=ExtResource("7_vaj68")]
-material = SubResource("ShaderMaterial_xex6t")
+material = SubResource("ShaderMaterial_iu0sx")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
