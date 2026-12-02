@@ -12,7 +12,7 @@ public class Level1 : Level
         {
             EnemyTypeDistributions =
             [
-                new EnemyTypeDistribution(EnemyTypeRegistry.Trapezoid)
+                new EnemyTypeDistribution(EnemyTypeRegistry.Square)
             ]
         },
 

@@ -18,6 +18,7 @@ public partial class WorldModule : RigidBody2D
     private Area2D _playerDetectionArea = null!;
     private HBoxContainer _priceContainer = null!;
     private Label _priceLabel = null!;
+    private ModuleInfo? _moduleInfo;
 
     private bool _isHovered;
     private bool _isSelected;
@@ -107,6 +108,11 @@ public partial class WorldModule : RigidBody2D
         Modulate = Colors.Transparent;
         Scale = new Vector2(1.2f, 1.2f);
         PlayDropAnimation();
+    }
+
+    public override void _ExitTree()
+    {
+        RemoveModuleInfo();
     }
 
     public override void _UnhandledInput(InputEvent @event)
@@ -222,6 +228,11 @@ public partial class WorldModule : RigidBody2D
         {
             return;
         }
+                
+        _moduleInfo = ModuleInfo.Create(Module);
+        ShapeGame.Instance.AddChild(_moduleInfo);
+
+        ShowInfoLabel();
         
         _isSelected = true;
         
@@ -238,13 +249,34 @@ public partial class WorldModule : RigidBody2D
             glowFadeInTweener.SetDelay(AlphaTweenDuration - _alphaTween.GetTotalElapsedTime());
         }
     }
-    
+
+    private void ShowInfoLabel()
+    {
+        if (!_isInShop)
+        {
+            InfoLabel.Instance.ChangeText("Press [E] to pick up");
+            return;
+        }
+        
+        var isAffordable = CrystalManager.Instance.Crystals >= Module.Type.Price;
+        if (!isAffordable)
+        {
+            InfoLabel.Instance.ChangeText("Not enough crystals to buy");
+            return;
+        }
+        
+        InfoLabel.Instance.ChangeText("Press [E] to buy");
+    }
+
     public void OnDeselect()
     {
         if (_isRemoving)
         {
             return;
         }
+        
+        RemoveModuleInfo();
+        InfoLabel.Instance.ClearText();
         
         _isSelected = false;
         
@@ -297,7 +329,7 @@ public partial class WorldModule : RigidBody2D
             CrystalManager.Instance.Crystals -= Module.Type.Price;
         }
         
-        InventoryManager.Instance.AddModule(Module);
+        InventoryManager.Instance.PickUpModule(Module);
         Remove();
     }
 
@@ -329,6 +361,7 @@ public partial class WorldModule : RigidBody2D
         _isRemoving = true;
 
         WorldModuleManager.Instance.OnModuleRemoved(this);
+        RemoveModuleInfo();
 
         const float duration = 0.2f;
         
@@ -343,6 +376,12 @@ public partial class WorldModule : RigidBody2D
         _alphaTween.FadeOut(this, AlphaTweenDuration);
 
         _alphaTween.Finished += QueueFree;
+    }
+
+    private void RemoveModuleInfo()
+    {
+        _moduleInfo?.Remove();
+        _moduleInfo = null;
     }
 
 }

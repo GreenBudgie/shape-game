@@ -15,6 +15,7 @@ public partial class ModuleInfo : Control
 
     private Tween? _scaleTween;
     private bool _isRemoving;
+    private bool _isInInventory;
     
     public static ModuleInfo Create(Module module)
     {
@@ -25,6 +26,8 @@ public partial class ModuleInfo : Control
 
     public override void _Ready()
     {
+        _isInInventory = InventoryManager.Instance.IsOpen;
+        
         _title = GetNode<RichTextLabel>("%Title");
         _description = GetNode<RichTextLabel>("%Description");
         _statsContainer = GetNode<StatsContainer>("%StatsContainer");
@@ -44,12 +47,19 @@ public partial class ModuleInfo : Control
 
     public override void _Process(double delta)
     {
-        if (_isRemoving || !InventoryManager.Instance.IsOpen)
+        if (_isRemoving)
         {
             return;
         }
-        
-        GlobalPosition = GetGlobalMousePosition();
+
+        if (_isInInventory)
+        {
+            GlobalPosition = GetGlobalMousePosition();
+        }
+        else
+        {
+            GlobalPosition = Player.FindPlayer()?.GlobalPosition ?? ShapeGame.Center;
+        }
     }
 
     public void Remove()

@@ -4,7 +4,6 @@ using System.Linq;
 public partial class LevelBoundary : StaticBody2D
 {
 
-    private const float DefaultGlowRadius = 96;
     private const float DefaultGlowStrength = 2;
     private const float TweenDuration = 0.25f;
     private const float GlowTweenDuration = 0.5f;
@@ -33,7 +32,7 @@ public partial class LevelBoundary : StaticBody2D
         }
     }
 
-    public void EnableGlowWithColor(Color color)
+    public void SetGlow(Color color, GlowStrength strength = GlowStrength.Normal)
     {
         _glowTween?.Kill();
         _glowColorTween?.Kill();
@@ -47,7 +46,7 @@ public partial class LevelBoundary : StaticBody2D
             }
             
             _glowTween.TweenProperty(glow, RectGlow.StrengthProperty, DefaultGlowStrength, TweenDuration);
-            _glowTween.TweenProperty(glow, RectGlow.RadiusProperty, DefaultGlowRadius, TweenDuration);
+            _glowTween.TweenProperty(glow, RectGlow.RadiusProperty, (float)strength, TweenDuration);
             _glowColorTween.TweenProperty(glow, RectGlow.GlowColorProperty, color, GlowTweenDuration);
         }
     }
@@ -60,6 +59,13 @@ public partial class LevelBoundary : StaticBody2D
     public void EnableCollisions()
     {
         CollisionLayer = _initialCollisionLayer;
+    }
+
+    public enum GlowStrength
+    {
+        Low = 64,
+        Normal = 96,
+        High = 128,
     }
     
 }

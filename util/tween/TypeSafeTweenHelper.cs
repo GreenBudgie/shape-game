@@ -109,6 +109,11 @@ public static class TypeSafeTweenHelper
         return tween.TweenProperty(node, OffsetTransformScaleProperty, new Vector2(finalVal, finalVal), duration);
     }
     
+    public static PropertyTweener TweenOffsetScale(this Tween tween, Control node, Vector2 finalVal, float duration)
+    {
+        return tween.TweenProperty(node, OffsetTransformScaleProperty, finalVal, duration);
+    }
+    
     public static PropertyTweener TweenOffsetScaleReset(this Tween tween, Control node, float duration)
     {
         return tween.TweenProperty(node, OffsetTransformScaleProperty, Vector2.One, duration);

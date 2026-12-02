@@ -19,29 +19,35 @@ public partial class Environment : Node2D
         Ceiling = GetNode<LevelBoundary>("LevelCeiling");
 
         GamePhaseManager.Instance.PhaseChanged += OnPhaseChange;
+        LevelManager.Instance.EnemiesStoppedSpawning += OnEnemiesStoppedSpawning;
+    }
+
+    private void OnEnemiesStoppedSpawning()
+    {
+        Ceiling.SetGlow(ColorScheme.Orange);
     }
 
     private void OnPhaseChange(GamePhase phase)
     {
         if (phase == GamePhase.Shop)
         {
-            Walls.EnableGlowWithColor(ColorScheme.Yellow);
-            Ceiling.EnableGlowWithColor(ColorScheme.Red);
+            Walls.SetGlow(ColorScheme.Yellow);
+            Ceiling.SetGlow(ColorScheme.LightGreen);
             Ceiling.DisableCollisions();
             return;
         }
         
         if (phase == GamePhase.Level)
         {
-            Walls.EnableGlowWithColor(ColorScheme.LightBlue);
-            Ceiling.DisableGlow();
+            Walls.SetGlow(ColorScheme.LightBlue);
+            Ceiling.SetGlow(ColorScheme.Red, LevelBoundary.GlowStrength.Low);
             Ceiling.EnableCollisions();
             Floor.EnableCollisions();
         }
 
         if (phase == GamePhase.LevelPreparation)
         {
-            Walls.EnableGlowWithColor(ColorScheme.LightBlue);
+            Walls.SetGlow(ColorScheme.LightBlue);
             Ceiling.DisableGlow();
             Ceiling.EnableCollisions();
             Floor.DisableCollisions();

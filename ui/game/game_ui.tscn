@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://b0bbl31l30m00" path="res://ui/game/HealthLabel.cs" id="9_yw7c2"]
 [ext_resource type="Script" uid="uid://b0cok6cnk5ksv" path="res://ui/game/MaxHealthLabel.cs" id="10_7okqv"]
 [ext_resource type="Texture2D" uid="uid://3ir7ic650er4" path="res://ui/game/crystal.png" id="11_vor7y"]
+[ext_resource type="Script" uid="uid://bdxn4sgwm1eh2" path="res://ui/game/InfoLabel.cs" id="11_w08ax"]
 [ext_resource type="Script" uid="uid://bt5rfo0jnwvtv" path="res://ui/game/CrystalIcon.cs" id="12_b7dow"]
 [ext_resource type="Script" uid="uid://bakssr60d86ca" path="res://ui/game/CrystalsLabel.cs" id="12_w08ax"]
 
@@ -131,8 +132,9 @@ tint_over = Color(0.21176471, 0.94509804, 0.8039216, 1)
 tint_progress = Color(0.21176471, 0.94509804, 0.8039216, 1)
 script = ExtResource("8_pc3ud")
 
-[node name="Background" type="TextureRect" parent="Health/VBoxContainer/HealthBar"]
+[node name="Background" type="TextureRect" parent="Health/VBoxContainer/HealthBar" unique_id=196668647]
 show_behind_parent = true
+layout_mode = 0
 mouse_filter = 2
 texture = ExtResource("1_b3mny")
 
@@ -194,3 +196,21 @@ text = "0"
 horizontal_alignment = 2
 vertical_alignment = 1
 script = ExtResource("12_w08ax")
+
+[node name="InfoLabelContainer" type="CenterContainer" parent="." unique_id=1421731881]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -117.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="InfoLabel" type="Label" parent="InfoLabelContainer" unique_id=1613252651]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("11_w08ax")

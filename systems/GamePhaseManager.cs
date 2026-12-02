@@ -5,7 +5,7 @@ public partial class GamePhaseManager : Node
     [Signal]
     public delegate void PhaseChangedEventHandler(GamePhase phase);
     
-    public GamePhase Phase { get; private set; } = GamePhase.Level;
+    public GamePhase Phase { get; private set; } = GamePhase.Init;
     
     public GamePhaseManager()
     {

@@ -94,7 +94,7 @@ public partial class InventoryManager : Control, IScreen
     /// Adds module either directly to the inventory, if it has space, or opens the inventory while holding the module
     /// at cursor
     /// </summary>
-    public void AddModule(Module module)
+    public void AddModuleDirectly(Module module)
     {
         var result = TryAddModule(module);
         if (result.Success)
@@ -104,6 +104,18 @@ public partial class InventoryManager : Control, IScreen
         
         Open();
         result.InventoryModule.StartFollowingCursor(grabClosestHex: false);
+    }
+    
+    /// <summary>
+    /// Opens the inventory while holding the module at cursor
+    /// </summary>
+    public void PickUpModule(Module module)
+    {
+        var inventoryModule = InventoryModule.Create(module);
+        AddChild(inventoryModule);
+        
+        Open();
+        inventoryModule.StartFollowingCursor(grabClosestHex: false);
     }
 
     public InsertResult TryAddModule(Module module)

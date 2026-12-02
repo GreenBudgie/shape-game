@@ -7,6 +7,9 @@ public partial class LevelManager : Node
 
     [Signal]
     public delegate void LevelStartedEventHandler();
+    
+    [Signal]
+    public delegate void EnemiesStoppedSpawningEventHandler();
 
     public Level? Level;
 
@@ -60,7 +63,7 @@ public partial class LevelManager : Node
     }
 
     /// <summary>
-    /// Forcefully kills every remaining enemy and ends the level
+    /// Forcefully stops enemy spawning and jumps to the end of phases, finishing the level
     /// </summary>
     public void ForceEndLevel()
     {
@@ -69,10 +72,7 @@ public partial class LevelManager : Node
             return;
         }
 
-        foreach (var enemy in EnemyManager.Instance.GetAliveEnemies())
-        {
-            enemy.HealthController.Destroy();
-        }
+        EndPhases();
     }
     
     public bool ToggleLevelProgress()
@@ -288,11 +288,17 @@ public partial class LevelManager : Node
 
         if (level.Phases.Count <= _phase + 1)
         {
-            _phasesEnded = true;
+            EndPhases();
             return;
         }
 
         _phase++;
         _phaseRepetition = 0;
+    }
+
+    private void EndPhases()
+    {
+        EmitSignalEnemiesStoppedSpawning();
+        _phasesEnded = true;
     }
 }
