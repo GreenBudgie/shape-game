@@ -47,13 +47,14 @@ public partial class InventoryModule : TextureButton
 
     private VisualEffects _effects = null!;
     private ModuleInfo? _moduleInfo;
-    private HexCoordinates? _mousePivot;
-    private Dictionary<HexCoordinates, HexData> _hexes = [];
+    private HexCoordinates _mousePivot = HexCoordinates.Zero;
+    private readonly Dictionary<HexCoordinates, HexData> _hexes = [];
     private bool _isFirstInsert = true;
     private bool _isFirstFrame = true;
     
     private Vector2? _targetPosition;
-    private float _targetRotation;
+    private int _rotationSteps;
+    private int _insertedRotationSteps;
 
     private TextureRect _moduleTexture = null!;
     private TextureRect _outline = null!;
@@ -61,7 +62,7 @@ public partial class InventoryModule : TextureButton
     public Module Module { get; private set; } = null!;
     public Dictionary<HexCoordinates, InventorySlot> Slots { get; private set; } = [];
     public Dictionary<HexCoordinates, InventoryModuleConnection> Connections { get; private set; } = [];
-    public bool IsFollowingCursor => _mousePivot.HasValue;
+    public bool IsFollowingCursor { get; private set; }
     
     private const float AnimationTweenDuration = 0.125f;
 
@@ -99,6 +100,8 @@ public partial class InventoryModule : TextureButton
         {
             _hexes.Add(moduleHex.Key, new HexData(moduleHex.Value, null));
         }
+
+        PivotOffset = _hexes[_mousePivot].RealPosition;
 
         foreach (var connectionHex in Module.Type.OutgoingConnections)
         {
@@ -275,7 +278,7 @@ public partial class InventoryModule : TextureButton
             return;
         }
         
-        if (_mousePivot.HasValue || !InventoryManager.Instance.IsOpen || InventoryManager.Instance.DraggingModule != null)
+        if (IsFollowingCursor || !InventoryManager.Instance.IsOpen || InventoryManager.Instance.DraggingModule != null)
         {
             return;
         }
@@ -303,7 +306,7 @@ public partial class InventoryModule : TextureButton
         
         HideModuleInfo();
         
-        if (_mousePivot.HasValue || !InventoryManager.Instance.IsOpen)
+        if (IsFollowingCursor || !InventoryManager.Instance.IsOpen)
         {
             return;
         }
@@ -332,7 +335,7 @@ public partial class InventoryModule : TextureButton
         RotateToTarget(delta);
         MoveToTarget(delta);
         
-        if (_mousePivot.HasValue)
+        if (IsFollowingCursor)
         {
             FollowCursor();
             return;
@@ -564,16 +567,17 @@ public partial class InventoryModule : TextureButton
     
     private void RotateToTarget(double delta)
     {
-        if (IsEqualApprox(_targetRotation, Rotation))
+        var targetRotation = _rotationSteps * HexCoordinates.RotationStep;
+        if (IsEqualApprox(targetRotation, Rotation))
         {
             return;
         }
 
         var followSpeed = 30f;
-        var remainingAngle = Abs(_targetRotation - Rotation);
+        var remainingAngle = Abs(targetRotation - Rotation);
         var angle = MoveToward(
             Rotation,
-            _targetRotation,
+            targetRotation,
             followSpeed * (float)delta * remainingAngle
         );
 
@@ -626,7 +630,7 @@ public partial class InventoryModule : TextureButton
 
     private void FollowCursor()
     {
-        if (!_mousePivot.HasValue)
+        if (!IsFollowingCursor)
         {
             return;
         }
@@ -647,18 +651,21 @@ public partial class InventoryModule : TextureButton
             Rotate(-1);
         }
 
-        var mousePosition = MouseInputManager.Instance.GetGlobalMousePosition();
-        var pivotOffset = _hexes[_mousePivot.Value].RealPosition;
+        var inventory = InventoryManager.Instance;
+        var mousePosition = inventory.GetLocalMousePosition();
+        var toInventory = inventory.GetGlobalTransform().AffineInverse();
  
         Dictionary<HexCoordinates, InventorySlot> hoveredSlots = [];
         Dictionary<HexCoordinates, ConnectionData> hoveredConnectorSlots = [];
-        foreach (var slot in InventoryManager.Instance.GetAllSlots())
+        foreach (var slot in inventory.GetAllSlots())
         {
             var isSlotAvailable = !slot.IsDisabled() && (slot.Module == null || slot.Module == this);
+            var slotCenter = toInventory * slot.GetCenterPosition();
             foreach (var hex in _hexes)
             {
-                var mouseHexPosition = mousePosition - pivotOffset + hex.Value.RealPosition;
-                if (slot.GetCenterPosition().DistanceSquaredTo(mouseHexPosition) < InventorySlot.InradiusSq)
+                var offset = (hex.Key - _mousePivot).RotatedClockwise(_rotationSteps);
+                var mouseHexPosition = mousePosition + offset.ToPixel();
+                if (slotCenter.DistanceSquaredTo(mouseHexPosition) < InventorySlot.InradiusSq)
                 {
                     if (hex.Value.Connection == null)
                     {
@@ -679,7 +686,7 @@ public partial class InventoryModule : TextureButton
         if (!allSlotsHovered || !IsAllSlotsAvailable(hoveredSlots.Values))
         {
             ResetHoveredSlots();
-            _targetPosition = mousePosition - pivotOffset;
+            _targetPosition = mousePosition - PivotOffset;
             _isJustGrabbed = false;
             return;
         }
@@ -880,17 +887,13 @@ public partial class InventoryModule : TextureButton
 
     private void Rotate(int direction)
     {
-        if (!_mousePivot.HasValue)
+        if (!IsFollowingCursor)
         {
             GD.PrintErr("Cannot rotate inventory module while having no pivot");
             return;
         }
 
-        _targetRotation += HexCoordinates.RotationStep * direction;
-        _hexes = _hexes.ToDictionary(
-            x => x.Key.RotatedClockwise(_mousePivot.Value, direction),
-            x => x.Value with { RealPosition = x.Value.RealPosition.Rotated(HexCoordinates.RotationStep * direction) }
-        );
+        _rotationSteps += direction;
 
         SoundManager.Instance.PlaySound(_rotateSound).RandomizePitchOffset();
         EmitSignalRotated(direction);
@@ -898,10 +901,8 @@ public partial class InventoryModule : TextureButton
 
     private Vector2 GetSlotBasedPosition(Dictionary<HexCoordinates, InventorySlot> slots)
     {
-        var firstSlot = slots.First();
-        var slotPosition = firstSlot.Value.GetCenterPosition();
-        var shapeHexPosition = _hexes[firstSlot.Key].RealPosition;
-        return slotPosition - shapeHexPosition;
+        var center = slots[_mousePivot].GetCenterPosition();
+        return InventoryManager.Instance.GetGlobalTransform().AffineInverse() * center - PivotOffset;
     }
 
     public bool TryInsert(InventorySlot centerSlot)
@@ -912,7 +913,7 @@ public partial class InventoryModule : TextureButton
         Dictionary<HexCoordinates, ConnectionData> connectorSlots = [];
         foreach (var hex in _hexes)
         {
-            var slot = inventory.TryGetSlot(centerSlot.Coordinates + hex.Key);
+            var slot = inventory.TryGetSlot(centerSlot.Coordinates + hex.Key.RotatedClockwise(_rotationSteps));
             if (slot == null || (slot.Module != null && slot.Module != this) || slot.IsDisabled())
             {
                 if (hex.Value.Connection != null)
@@ -964,6 +965,7 @@ public partial class InventoryModule : TextureButton
             }
         }
 
+        _insertedRotationSteps = _rotationSteps;
         Slots = moduleSlots.ToDictionary();
         Connections = connections.ToDictionary(x => x.Key, x => x.Value.Connection);
         
@@ -1001,7 +1003,7 @@ public partial class InventoryModule : TextureButton
 
     public void StartFollowingCursor(bool grabClosestHex = true)
     {
-        if (_mousePivot.HasValue)
+        if (IsFollowingCursor)
         {
             return;
         }
@@ -1011,21 +1013,17 @@ public partial class InventoryModule : TextureButton
         InventoryManager.Instance.DraggingModule = this;
         MouseFilter = MouseFilterEnum.Ignore;
 
-        var mousePosition = MouseInputManager.Instance.GetCachedGlobalMousePosition();
+        var localMouse = GetLocalMousePosition();
+        _mousePivot = grabClosestHex
+            ? GetModuleHexes().MinBy(hex => _hexes[hex].RealPosition.DistanceSquaredTo(localMouse))
+            : HexCoordinates.Zero;
 
-        KeyValuePair<HexCoordinates, HexData> pivotHex;
-        if (grabClosestHex)
-        {
-            pivotHex = _hexes
-                .Where(x => x.Value.Connection == null)
-                .MinBy(entry => (entry.Value.RealPosition + Position).DistanceSquaredTo(mousePosition));
-        }
-        else
-        {
-            pivotHex = _hexes.First();
-        }
-        
-        _mousePivot = pivotHex.Key;
+        // Keep the module in place when picking a new pivot while already rotated.
+        var origin = GlobalPosition;
+        PivotOffset = _hexes[_mousePivot].RealPosition;
+        GlobalPosition = origin;
+        _targetPosition = InventoryManager.Instance.GetLocalMousePosition() - PivotOffset;
+        IsFollowingCursor = true;
 
         ZIndex += 1;
 
@@ -1048,7 +1046,7 @@ public partial class InventoryModule : TextureButton
 
     private void StopFollowingCursor()
     {
-        if (!_mousePivot.HasValue)
+        if (!IsFollowingCursor)
         {
             return;
         }
@@ -1056,7 +1054,7 @@ public partial class InventoryModule : TextureButton
         InventoryManager.Instance.DraggingModule = null;
         ResetHoveredSlots();
         MouseFilter = MouseFilterEnum.Stop;
-        _mousePivot = null;
+        IsFollowingCursor = false;
         ZIndex -= 1;
 
         var isInserted = Slots.Count != 0;
@@ -1065,6 +1063,9 @@ public partial class InventoryModule : TextureButton
             Drop();
             return;
         }
+
+        _rotationSteps = _insertedRotationSteps;
+        _targetPosition = GetSlotBasedPosition(Slots);
 
         if (IsHovered())
         {
@@ -1088,7 +1089,7 @@ public partial class InventoryModule : TextureButton
 
     private void ShowModuleInfo()
     {
-        if (_mousePivot.HasValue)
+        if (IsFollowingCursor)
         {
             return;
         }

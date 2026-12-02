@@ -1,10 +1,11 @@
-[gd_scene load_steps=2 format=3 uid="uid://dnqq1umhkun6x"]
+[gd_scene format=3 uid="uid://dnqq1umhkun6x"]
 
 [ext_resource type="Script" uid="uid://bnpdlp466fynt" path="res://ui/inventory/popup/StatValue.cs" id="1_rwmfa"]
 
-[node name="StatValue" type="Label"]
+[node name="StatValue" type="Label" unique_id=1286947533]
 offset_right = 73.0
 offset_bottom = 72.0
+theme_override_font_sizes/font_size = 40
 text = "10"
 vertical_alignment = 1
 script = ExtResource("1_rwmfa")

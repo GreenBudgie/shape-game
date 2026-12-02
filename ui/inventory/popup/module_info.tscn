@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://c47f74u04f8m2"]
+[gd_scene format=3 uid="uid://c47f74u04f8m2"]
 
 [ext_resource type="Script" uid="uid://c4k04v6md1l4" path="res://ui/inventory/popup/ModuleInfo.cs" id="1_1nvlt"]
 [ext_resource type="Texture2D" uid="uid://7rwnfvn0fi87" path="res://ui/inventory/popup/popup_frame.png" id="1_ypff2"]
@@ -6,14 +6,14 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ypff2"]
 
-[node name="ModuleInfo" type="Control"]
+[node name="ModuleInfo" type="Control" unique_id=955740628]
 z_index = 2
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("1_1nvlt")
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=795847637]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -26,7 +26,7 @@ pivot_offset = Vector2(0, 81)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_ypff2")
 
-[node name="BackgroundTexture" type="NinePatchRect" parent="PanelContainer"]
+[node name="BackgroundTexture" type="NinePatchRect" parent="PanelContainer" unique_id=1069593507]
 layout_mode = 2
 texture = ExtResource("1_ypff2")
 patch_margin_left = 50
@@ -34,7 +34,7 @@ patch_margin_top = 50
 patch_margin_right = 50
 patch_margin_bottom = 50
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1393963426]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 50
@@ -42,17 +42,17 @@ theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 50
 theme_override_constants/margin_bottom = 50
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1523583326]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 48
 
-[node name="InfoContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="InfoContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=469083014]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 15
 
-[node name="Title" type="RichTextLabel" parent="PanelContainer/MarginContainer/VBoxContainer/InfoContainer"]
+[node name="Title" type="RichTextLabel" parent="PanelContainer/MarginContainer/VBoxContainer/InfoContainer" unique_id=1125275934]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
@@ -61,7 +61,7 @@ bbcode_enabled = true
 text = "[b]Title[/b]"
 fit_content = true
 
-[node name="Description" type="RichTextLabel" parent="PanelContainer/MarginContainer/VBoxContainer/InfoContainer"]
+[node name="Description" type="RichTextLabel" parent="PanelContainer/MarginContainer/VBoxContainer/InfoContainer" unique_id=1295745445]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
@@ -70,7 +70,7 @@ bbcode_enabled = true
 text = "dasd d hjah dha sj kjsajd hkskjsdhhs h askjdh ak k ajs k asj"
 fit_content = true
 
-[node name="StatsContainer" type="GridContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="StatsContainer" type="GridContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2049324879]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2

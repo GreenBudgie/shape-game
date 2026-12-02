@@ -24,6 +24,7 @@
 [ext_resource type="Script" uid="uid://cek6yfy2gipxe" path="res://util/screenshake/ScreenShake.cs" id="13_lc2xo"]
 [ext_resource type="Script" uid="uid://di80l6kh6f4gs" path="res://module/world/WorldModuleManager.cs" id="14_boyg6"]
 [ext_resource type="Script" uid="uid://bhctivvx8cd75" path="res://systems/ScreenManager.cs" id="15_e36ub"]
+[ext_resource type="Script" uid="uid://bdxn4sgwm1eh2" path="res://ui/game/InfoLabel.cs" id="16_36jdj"]
 [ext_resource type="Script" uid="uid://d04nmdt4omsif" path="res://systems/MouseInputManager.cs" id="16_boyg6"]
 [ext_resource type="Script" uid="uid://ca64700tbqs0h" path="res://entity/living/player/PlayerManager.cs" id="17_x5p1p"]
 [ext_resource type="Script" uid="uid://dcfyc3mh3ufim" path="res://debug/DebugDraw.cs" id="19_boyg6"]
@@ -36,7 +37,7 @@ size = Vector2(1024, 4208)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0lhi4"]
 size = Vector2(1024, 4208)
 
-[sub_resource type="Shader" id="Shader_36jdj"]
+[sub_resource type="Shader" id="Shader_xfvwf"]
 resource_local_to_scene = true
 code = "shader_type canvas_item;
 render_mode unshaded;
@@ -99,15 +100,15 @@ void fragment() {
 }
 "
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_xfvwf"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dhpj7"]
 resource_local_to_scene = true
-shader = SubResource("Shader_36jdj")
+shader = SubResource("Shader_xfvwf")
 shader_parameter/glow_color = Color(0.22352941, 0.627451, 0.92941177, 1)
 shader_parameter/glow_radius = 96.00000456
 shader_parameter/glow_strength = 2.000000095
 shader_parameter/rect_size = Vector2(1024, 4208)
 
-[sub_resource type="Shader" id="Shader_dhpj7"]
+[sub_resource type="Shader" id="Shader_7knny"]
 resource_local_to_scene = true
 code = "shader_type canvas_item;
 render_mode unshaded;
@@ -170,9 +171,9 @@ void fragment() {
 }
 "
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_7knny"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_082n1"]
 resource_local_to_scene = true
-shader = SubResource("Shader_dhpj7")
+shader = SubResource("Shader_7knny")
 shader_parameter/glow_color = Color(0.22352941, 0.627451, 0.92941177, 1)
 shader_parameter/glow_radius = 96.00000456
 shader_parameter/glow_strength = 2.000000095
@@ -181,7 +182,7 @@ shader_parameter/rect_size = Vector2(1024, 4208)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k07pp"]
 size = Vector2(3840, 1024)
 
-[sub_resource type="Shader" id="Shader_082n1"]
+[sub_resource type="Shader" id="Shader_xex6t"]
 resource_local_to_scene = true
 code = "shader_type canvas_item;
 render_mode unshaded;
@@ -244,9 +245,9 @@ void fragment() {
 }
 "
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_xex6t"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aa0lp"]
 resource_local_to_scene = true
-shader = SubResource("Shader_082n1")
+shader = SubResource("Shader_xex6t")
 shader_parameter/glow_color = Color(0.22352941, 0.627451, 0.92941177, 1)
 shader_parameter/glow_radius = 96.00000456
 shader_parameter/glow_strength = 0.0
@@ -255,7 +256,7 @@ shader_parameter/rect_size = Vector2(3840, 1024)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jkk55"]
 size = Vector2(3840, 1024)
 
-[sub_resource type="Shader" id="Shader_aa0lp"]
+[sub_resource type="Shader" id="Shader_iu0sx"]
 resource_local_to_scene = true
 code = "shader_type canvas_item;
 render_mode unshaded;
@@ -318,9 +319,9 @@ void fragment() {
 }
 "
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_iu0sx"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4v2jo"]
 resource_local_to_scene = true
-shader = SubResource("Shader_aa0lp")
+shader = SubResource("Shader_iu0sx")
 shader_parameter/glow_color = Color(0.22352941, 0.627451, 0.92941177, 1)
 shader_parameter/glow_radius = 96.00000456
 shader_parameter/glow_strength = 0.0
@@ -368,7 +369,7 @@ texture = ExtResource("10_hve3p")
 [node name="BackgroundUI" type="CanvasLayer" parent="." unique_id=479357002]
 layer = -1
 
-[node name="LevelProgress" parent="BackgroundUI" unique_id=676634815 instance=ExtResource("3_qhcbd")]
+[node name="GameUI" parent="BackgroundUI" unique_id=676634815 instance=ExtResource("3_qhcbd")]
 
 [node name="ModuleEffectManager" type="Node2D" parent="BackgroundUI" unique_id=360961453]
 script = ExtResource("22_5b14r")
@@ -431,7 +432,7 @@ position = Vector2(4352, 1080)
 shape = SubResource("RectangleShape2D_0lhi4")
 
 [node name="LeftGlow" parent="Environment/LevelWalls" unique_id=1402074923 instance=ExtResource("7_vaj68")]
-material = SubResource("ShaderMaterial_xfvwf")
+material = SubResource("ShaderMaterial_dhpj7")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -443,7 +444,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="RightGlow" parent="Environment/LevelWalls" unique_id=312963737 instance=ExtResource("7_vaj68")]
-material = SubResource("ShaderMaterial_7knny")
+material = SubResource("ShaderMaterial_082n1")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -464,7 +465,7 @@ position = Vector2(1920, -512)
 shape = SubResource("RectangleShape2D_k07pp")
 
 [node name="CeilingGlow" parent="Environment/LevelCeiling" unique_id=1382008011 instance=ExtResource("7_vaj68")]
-material = SubResource("ShaderMaterial_xex6t")
+material = SubResource("ShaderMaterial_aa0lp")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -484,7 +485,7 @@ position = Vector2(1920, 2672)
 shape = SubResource("RectangleShape2D_jkk55")
 
 [node name="FloorGlow" parent="Environment/LevelFloor" unique_id=1794150407 instance=ExtResource("7_vaj68")]
-material = SubResource("ShaderMaterial_iu0sx")
+material = SubResource("ShaderMaterial_4v2jo")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -540,6 +541,23 @@ metadata/_edit_lock_ = true
 
 [node name="PauseMenu" parent="UI" unique_id=1088637866 instance=ExtResource("6_mfdv2")]
 visible = false
+
+[node name="InfoLabelContainer" type="CenterContainer" parent="UI" unique_id=54803879]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -117.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="InfoLabel" type="Label" parent="UI/InfoLabelContainer" unique_id=939451529]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("16_36jdj")
 
 [node name="DebugScreen" parent="." unique_id=2045782823 instance=ExtResource("6_rvswv")]
 process_priority = -1

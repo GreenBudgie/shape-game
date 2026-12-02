@@ -228,7 +228,7 @@ public partial class WorldModule : RigidBody2D
         {
             return;
         }
-                
+
         _moduleInfo = ModuleInfo.Create(Module);
         ShapeGame.Instance.AddChild(_moduleInfo);
 
