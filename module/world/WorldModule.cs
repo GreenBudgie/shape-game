@@ -25,6 +25,7 @@ public partial class WorldModule : RigidBody2D
     private bool _isRemoving;
     private bool _isInShop;
     private Vector2? _pinPoint;
+    private bool _isInfoShown;
     
     private Tween? _animationTween;
     private Tween? _alphaTween;
@@ -108,11 +109,33 @@ public partial class WorldModule : RigidBody2D
         Modulate = Colors.Transparent;
         Scale = new Vector2(1.2f, 1.2f);
         PlayDropAnimation();
+
+        ScreenManager.Instance.AnyScreenOpened += OnAnyScreenOpen;
+        ScreenManager.Instance.AllScreensClosed += OnAllScreensClosed;
+    }
+
+    private void OnAnyScreenOpen()
+    {
+        if (_isInfoShown && _isSelected)
+        {
+            RemoveInfo();
+        }
+    }
+    
+    private void OnAllScreensClosed()
+    {
+        if (!_isInfoShown && _isSelected)
+        {
+            ShowInfo();
+        }
     }
 
     public override void _ExitTree()
     {
         RemoveModuleInfo();
+        
+        ScreenManager.Instance.AnyScreenOpened -= OnAnyScreenOpen;
+        ScreenManager.Instance.AllScreensClosed -= OnAllScreensClosed;
     }
 
     public override void _UnhandledInput(InputEvent @event)
@@ -132,7 +155,7 @@ public partial class WorldModule : RigidBody2D
             return;
         }
         
-        if (!@event.IsActionPressed("use"))
+        if (!@event.IsActionPressed(InputConstants.Use))
         {
             return;
         }
@@ -229,11 +252,11 @@ public partial class WorldModule : RigidBody2D
             return;
         }
 
-        _moduleInfo = ModuleInfo.Create(Module);
-        ShapeGame.Instance.AddChild(_moduleInfo);
+        if (!ScreenManager.Instance.IsAnyScreenOpen())
+        {
+            ShowInfo();
+        }
 
-        ShowInfoLabel();
-        
         _isSelected = true;
         
         const float duration = 0.1f;
@@ -250,8 +273,18 @@ public partial class WorldModule : RigidBody2D
         }
     }
 
-    private void ShowInfoLabel()
+    private void ShowInfo()
     {
+        if (_isInfoShown)
+        {
+            return;
+        }
+        
+        _isInfoShown = true;
+        
+        _moduleInfo = ModuleInfo.Create(Module);
+        ShapeGame.Instance.AddChild(_moduleInfo);
+        
         if (!_isInShop)
         {
             InfoLabel.Instance.ChangeText("Press [E] to pick up");
@@ -274,9 +307,8 @@ public partial class WorldModule : RigidBody2D
         {
             return;
         }
-        
-        RemoveModuleInfo();
-        InfoLabel.Instance.ClearText();
+
+        RemoveInfo();
         
         _isSelected = false;
         
@@ -288,9 +320,22 @@ public partial class WorldModule : RigidBody2D
         _animationTween.TweenGlowRadius(_effects, 0, duration);
         _animationTween.TweenGlowFadeOut(_effects, duration);
     }
+
+    private void RemoveInfo()
+    {
+        if (!_isInfoShown)
+        {
+            return;
+        }
+        
+        _isInfoShown = false;
+        
+        RemoveModuleInfo();
+        InfoLabel.Instance.ClearText();
+    }
     
     private bool _isFirstPhysicsFrame = true;
-    
+
     public override void _IntegrateForces(PhysicsDirectBodyState2D state)
     {
         base._IntegrateForces(state);
