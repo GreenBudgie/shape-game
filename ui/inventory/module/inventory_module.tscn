@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://c63obyhomapk8" path="res://ui/inventory/module/sound/rotate.wav" id="6_pp8pi"]
 [ext_resource type="AudioStream" uid="uid://rhtanjk7dh2m" path="res://ui/inventory/module/sound/slot_snap.wav" id="7_c0wyj"]
 [ext_resource type="AudioStream" uid="uid://7fx812xbw2ni" path="res://ui/inventory/module/sound/invalid_connection.wav" id="8_dgvtt"]
+[ext_resource type="AudioStream" uid="uid://daxt432g1ljpd" path="res://ui/inventory/module/sound/module_drop.wav" id="8_j6r7g"]
 
 [node name="InventoryModule" type="TextureButton" unique_id=1242446485]
 anchors_preset = 8
@@ -31,6 +32,7 @@ _insertSound = ExtResource("5_tfbd0")
 _rotateSound = ExtResource("6_pp8pi")
 _slotSnapSound = ExtResource("7_c0wyj")
 _invalidConnectionSound = ExtResource("8_dgvtt")
+_dropSound = ExtResource("8_j6r7g")
 
 [node name="ModuleTexture" type="TextureRect" parent="." unique_id=1838289551]
 layout_mode = 1

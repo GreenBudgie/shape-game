@@ -16,6 +16,7 @@ public partial class InventoryModule : TextureButton
     [Export] private AudioStream _rotateSound = null!;
     [Export] private AudioStream _slotSnapSound = null!;
     [Export] private AudioStream _invalidConnectionSound = null!;
+    [Export] private AudioStream _dropSound = null!;
 
     [Signal]
     public delegate void RotatedEventHandler(int direction);
@@ -237,6 +238,8 @@ public partial class InventoryModule : TextureButton
         
         var worldModule = WorldModule.CreateForDrop(Module);
         WorldModuleManager.Instance.SpawnModule(worldModule);
+
+        SoundManager.Instance.PlaySound(_dropSound).RandomizePitchOffset();
 
         const float duration = 0.2f;
         
@@ -751,7 +754,7 @@ public partial class InventoryModule : TextureButton
         {
             if (validationResult.BlockingModules.Count == 0)
             {
-                slot.SetHoveredState();
+                slot.SetHoveredModuleState();
             }
             else
             {

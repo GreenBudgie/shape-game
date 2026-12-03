@@ -35,18 +35,44 @@ public partial class InventorySlot : TextureButton
 
         InventoryManager.Instance.Connect(InventoryManager.SignalName.InventoryClosed, Callable.From(SetIdleState));
         InventoryManager.Instance.Connect(InventoryManager.SignalName.SlotsStateReset, Callable.From(SetIdleState));
+
+        MouseEntered += OnMouseEnter;
+        MouseExited += OnMouseExit;
     }
+
+    private void OnMouseEnter()
+    {
+        if (InventoryManager.Instance.DraggingModule != null)
+        {
+            return;
+        }
+        
+        SetHoveredCursorState();
+    }
+    
+    private void OnMouseExit()
+    {
+        if (InventoryManager.Instance.DraggingModule != null)
+        {
+            return;
+        }
+        
+        SetIdleState();
+    }
+
 
     private enum State
     {
         Idle,
-        Hovered,
+        HoveredModule,
+        HoveredCursor,
         ShowsConnections,
         Error
     }
 
     private const float StateChangeDuration = 0.15f;
     private const float GlowRadius = 50f;
+    private const float GlowRadiusCursorHover = 20f;
     private const float StateScale = 1.025f;
     
     private State _state = State.Idle;
@@ -69,14 +95,31 @@ public partial class InventorySlot : TextureButton
         _stateTween.TweenGlowRadius(_effects, 0, StateChangeDuration);
     }
     
-    public void SetHoveredState()
+    public void SetHoveredCursorState()
     {
-        if (_state == State.Hovered)
+        if (_state == State.HoveredModule)
         {
             return;
         }
 
-        _state = State.Hovered;
+        _state = State.HoveredModule;
+        
+        _stateTween?.Kill();
+        _stateTween = CreateTween().SetParallel().SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
+
+        _stateTween.TweenOffsetScale(this, StateScale, StateChangeDuration);
+        _stateTween.TweenGlowColor(_effects, ColorScheme.LightBlue, StateChangeDuration);
+        _stateTween.TweenGlowRadius(_effects, GlowRadiusCursorHover, StateChangeDuration);
+    }
+    
+    public void SetHoveredModuleState()
+    {
+        if (_state == State.HoveredModule)
+        {
+            return;
+        }
+
+        _state = State.HoveredModule;
         
         _stateTween?.Kill();
         _stateTween = CreateTween().SetParallel().SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
