@@ -596,15 +596,8 @@ public partial class InventoryModule : TextureButton
             return;
         }
 
-        var followSpeed = 30f;
-        var remainingAngle = Abs(targetRotation - Rotation);
-        var angle = MoveToward(
-            Rotation,
-            targetRotation,
-            followSpeed * (float)delta * remainingAngle
-        );
-
-        Rotation = angle;
+        const float followSpeed = 30f;
+        Rotation = Lerp(Rotation, targetRotation, Min(followSpeed * (float)delta, 1f));
     }
     
     private void MoveToTarget(double delta)
@@ -631,20 +624,7 @@ public partial class InventoryModule : TextureButton
         }
         
         var followSpeed = IsFollowingCursor ? CursorFollowSpeed : TargetPositionFollowSpeed;
-        var distanceToX = Abs(Position.X - _targetPosition.Value.X);
-        var distanceToY = Abs(Position.Y - _targetPosition.Value.Y);
-        var x = MoveToward(
-            Position.X,
-            _targetPosition.Value.X,
-            followSpeed * (float)delta * distanceToX
-        );
-        var y = MoveToward(
-            Position.Y,
-            _targetPosition.Value.Y,
-            followSpeed * (float)delta * distanceToY
-        );
-
-        Position = new Vector2(x, y);
+        Position = Position.Lerp(_targetPosition.Value, Min(followSpeed * (float)delta, 1f));
     }
     
     private Dictionary<HexCoordinates, InventorySlot> _hoveredSlots = [];
@@ -653,11 +633,6 @@ public partial class InventoryModule : TextureButton
 
     private void FollowCursor()
     {
-        if (!IsFollowingCursor)
-        {
-            return;
-        }
-        
         if (Input.IsActionJustPressed(InputConstants.DropModule))
         {
             Drop();
@@ -674,16 +649,14 @@ public partial class InventoryModule : TextureButton
             Rotate(-1);
         }
 
-        var inventory = InventoryManager.Instance;
-        var mousePosition = inventory.GetLocalMousePosition();
-        var toInventory = inventory.GetGlobalTransform().AffineInverse();
+        var mousePosition = GetGlobalMousePosition();
  
         Dictionary<HexCoordinates, InventorySlot> hoveredSlots = [];
         Dictionary<HexCoordinates, ConnectionData> hoveredConnectorSlots = [];
-        foreach (var slot in inventory.GetAllSlots())
+        foreach (var slot in InventoryManager.Instance.GetAllSlots())
         {
             var isSlotAvailable = !slot.IsDisabled();
-            var slotCenter = toInventory * slot.GetCenterPosition();
+            var slotCenter = slot.GetCenterPosition();
             foreach (var hex in _hexes)
             {
                 var offset = (hex.Key - _mousePivot).RotatedClockwise(_rotationSteps);
@@ -977,12 +950,6 @@ public partial class InventoryModule : TextureButton
 
     private void Rotate(int direction)
     {
-        if (!IsFollowingCursor)
-        {
-            GD.PrintErr("Cannot rotate inventory module while having no pivot");
-            return;
-        }
-
         _rotationSteps += direction;
 
         SoundManager.Instance.PlaySound(_rotateSound).RandomizePitchOffset();
@@ -991,8 +958,7 @@ public partial class InventoryModule : TextureButton
 
     private Vector2 GetSlotBasedPosition(Dictionary<HexCoordinates, InventorySlot> slots)
     {
-        var center = slots[_mousePivot].GetCenterPosition();
-        return InventoryManager.Instance.GetGlobalTransform().AffineInverse() * center - PivotOffset;
+        return slots[_mousePivot].GetCenterPosition() - PivotOffset;
     }
 
     public bool TryInsert(InventorySlot centerSlot)
@@ -1097,7 +1063,7 @@ public partial class InventoryModule : TextureButton
         GlobalPosition = origin;
         _targetPosition = Slots.Count > 0
             ? GetSlotBasedPosition(Slots)
-            : InventoryManager.Instance.GetLocalMousePosition() - PivotOffset;
+            : GetGlobalMousePosition() - PivotOffset;
         IsFollowingCursor = true;
 
         ZIndex += 1;
