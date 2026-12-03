@@ -1,6 +1,8 @@
 public partial class DropArea : TextureButton
 {
 
+    private static readonly AudioStream HoverUnhoverSound = GD.Load<AudioStream>("uid://15b4whyjbyki"); 
+
     public static DropArea Instance { get; private set; } = null!;
 
     [Signal]
@@ -8,6 +10,7 @@ public partial class DropArea : TextureButton
     
     [Signal]
     public delegate void UnhoveredEventHandler();
+    
 
     private VisualEffects _effects = null!;
     private Tween? _animationTween;
@@ -63,6 +66,9 @@ public partial class DropArea : TextureButton
         _animationTween.TweenGlowRadius(_effects, 30, AnimationDuration);
         _animationTween.TweenOffsetScale(this, 1.1f, AnimationDuration);
         _animationTween.TweenOffsetRotation(this, RandomUtils.DeltaRange(0, 0.1f), AnimationDuration);
+
+        var sound = SoundManager.Instance.PlaySound(HoverUnhoverSound);
+        sound.PitchScale = RandomUtils.Range(1.2f, 1.3f);
         
         EmitSignalHovered();
     }
@@ -75,6 +81,9 @@ public partial class DropArea : TextureButton
         _animationTween.TweenGlowRadius(_effects, 0, AnimationDuration);
         _animationTween.TweenOffsetScaleReset(this, AnimationDuration);
         _animationTween.TweenOffsetRotationReset(this, AnimationDuration);
+        
+        var sound = SoundManager.Instance.PlaySound(HoverUnhoverSound);
+        sound.PitchScale = RandomUtils.Range(0.8f, 0.9f);
         
         EmitSignalUnhovered();
     }
