@@ -15,7 +15,7 @@
         soundNode.Stream = sound;
         soundNode.Play();
         
-        soundNode.Finished += () => soundNode.QueueFree();
+        soundNode.Finished += soundNode.QueueFree;
         return soundNode;
     }
 
@@ -38,7 +38,7 @@
         soundNode.Stream = sound;
         soundNode.Play();
 
-        soundNode.Finished += () => soundNode.QueueFree();
+        soundNode.Finished += soundNode.QueueFree;
         return soundNode;
     }
     

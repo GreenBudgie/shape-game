@@ -42,7 +42,7 @@ public partial class InventorySlot : TextureButton
         Idle,
         Hovered,
         ShowsConnections,
-        ShowsCycle
+        Error
     }
 
     private const float StateChangeDuration = 0.15f;
@@ -86,14 +86,14 @@ public partial class InventorySlot : TextureButton
         _stateTween.TweenGlowRadius(_effects, GlowRadius, StateChangeDuration);
     }
     
-    public void SetShowsCycleState()
+    public void SetErrorState()
     {
-        if (_state == State.ShowsCycle)
+        if (_state == State.Error)
         {
             return;
         }
 
-        _state = State.ShowsCycle;
+        _state = State.Error;
         
         _stateTween?.Kill();
         _stateTween = CreateTween().SetParallel().SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);

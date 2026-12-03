@@ -6,7 +6,7 @@ public partial class InventoryModule : TextureButton
 {
     
     private const float TargetPositionFollowSpeed = 10f;
-    private const float CursorFollowSpeed = 30f;
+    private const float CursorFollowSpeed = 50f;
     
     private static readonly PackedScene Scene = GD.Load<PackedScene>("uid://csoad8g8f13qn");
 
@@ -68,6 +68,7 @@ public partial class InventoryModule : TextureButton
 
     private Tween? _appearTween;
     private Tween? _animationTween;
+    private Tween? _moveAwayTween;
 
     public static InventoryModule Create(Module module)
     {
@@ -158,13 +159,23 @@ public partial class InventoryModule : TextureButton
         InventoryManager.Instance.DraggingModule = null;
         ResetHoveredSlots();
         
+        ClearOccupyingSlotsAndConnections();
+    }
+
+    private void ClearOccupyingSlotsAndConnections(bool replaceModule = true)
+    {
         // Clear occupying slots
         if (Slots.Count != 0)
         {
             foreach (var slot in Slots)
             {
-                slot.Value.Module = null;
+                if (replaceModule || slot.Value.Module == this)
+                {
+                    slot.Value.Module = null;
+                }
             }
+            
+            Slots.Clear();
         }
 
         // Clear connections
@@ -175,6 +186,8 @@ public partial class InventoryModule : TextureButton
                 connection.Value.Slot?.Connections.Remove(connection.Value);
                 connection.Value.Slot = null;
             }
+            
+            Connections.Clear();
         }
     }
 
@@ -227,6 +240,7 @@ public partial class InventoryModule : TextureButton
 
         const float duration = 0.2f;
         
+        _moveAwayTween?.Kill();
         _animationTween?.Kill();
         _animationTween = CreateTween().SetParallel().SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Quad);
 
@@ -346,7 +360,17 @@ public partial class InventoryModule : TextureButton
             return;
         }
         
-        if (IsHovered() && Input.IsActionJustPressed("drop_module"))
+        if (Slots.Count > 0)
+        {
+            _targetPosition = GetSlotBasedPosition(Slots);
+        }
+
+        if (InventoryManager.Instance.DraggingModule != null || _isJustGrabbed)
+        {
+            return;
+        }
+        
+        if (IsHovered() && Input.IsActionJustPressed(InputConstants.DropModule))
         {
             Drop();
             return;
@@ -355,12 +379,6 @@ public partial class InventoryModule : TextureButton
         if (IsHovered() && Input.IsActionJustPressed("inventory_left_click"))
         {
             StartFollowingCursor();
-            return;
-        }
-
-        if (Slots.Count > 0)
-        {
-            _targetPosition = GetSlotBasedPosition(Slots);
         }
     }
 
@@ -377,34 +395,34 @@ public partial class InventoryModule : TextureButton
     private HashSet<InventoryModule> GetDirectOutgoingConnectedModules(
         IEnumerable<InventorySlot> slots,
         IEnumerable<InventorySlot> outgoingConnectionSlots,
-        InventoryModule ignoredModule
+        HashSet<InventoryModule> ignoredModules
     )
     {
-        return GetOwnDirectOutgoingConnectedModules(outgoingConnectionSlots, ignoredModule)
-            .Concat(GetExternalDirectOutgoingConnectedModules(slots, ignoredModule))
+        return GetOwnDirectOutgoingConnectedModules(outgoingConnectionSlots, ignoredModules)
+            .Concat(GetExternalDirectOutgoingConnectedModules(slots, ignoredModules))
             .ToHashSet();
     }
 
     private IEnumerable<InventoryModule> GetOwnDirectOutgoingConnectedModules(
         IEnumerable<InventorySlot> outgoingConnectionSlots,
-        InventoryModule ignoredModule
+        HashSet<InventoryModule> ignoredModules
     )
     {
         return outgoingConnectionSlots.Select(slot => slot.Module)
             .OfType<InventoryModule>()
-            .Where(module => module != this && module != ignoredModule);
+            .Where(module => module != this && !ignoredModules.Contains(module));
     }
 
     private IEnumerable<InventoryModule> GetExternalDirectOutgoingConnectedModules(
         IEnumerable<InventorySlot> slots,
-        InventoryModule ignoredModule
+        HashSet<InventoryModule> ignoredModules
     )
     {
         return slots
             .SelectMany(slot => slot.Connections)
             .Where(connection => connection.Type == ConnectionType.Incoming)
             .Select(connection => connection.InventoryModule)
-            .Where(module => module != this && module != ignoredModule);
+            .Where(module => module != this && !ignoredModules.Contains(module));
     }
     
     public HashSet<InventoryModule> GetAllOutgoingConnectedModules()
@@ -412,28 +430,28 @@ public partial class InventoryModule : TextureButton
         return GetAllOutgoingConnectedModules(
             Slots.Values,
             GetOutgoingConnectionsSlots(),
-            this,
+            [this],
             [],
             stopAtInterruptingModules: true
         );
     }
 
     public HashSet<InventoryModule> GetAllOutgoingConnectedModules(
-        InventoryModule ignoredModule,
+        HashSet<InventoryModule> ignoredModules,
         bool stopAtInterruptingModules
     )
     {
         return GetAllOutgoingConnectedModules(
             Slots.Values,
             GetOutgoingConnectionsSlots(),
-            ignoredModule,
+            ignoredModules,
             [],
             stopAtInterruptingModules
         );
     }
 
     private HashSet<InventoryModule> GetAllOutgoingConnectedModules(
-        InventoryModule ignoredModule,
+        HashSet<InventoryModule> ignoredModules,
         HashSet<InventoryModule> visitedModules,
         bool stopAtInterruptingModules
     )
@@ -441,7 +459,7 @@ public partial class InventoryModule : TextureButton
         return GetAllOutgoingConnectedModules(
             Slots.Values,
             GetOutgoingConnectionsSlots(),
-            ignoredModule,
+            ignoredModules,
             visitedModules,
             stopAtInterruptingModules
         );
@@ -450,12 +468,12 @@ public partial class InventoryModule : TextureButton
     private HashSet<InventoryModule> GetAllOutgoingConnectedModules(
         IEnumerable<InventorySlot> slots,
         IEnumerable<InventorySlot> outgoingConnectionSlots,
-        InventoryModule ignoredModule,
+        HashSet<InventoryModule> ignoredModules,
         HashSet<InventoryModule> visitedModules,
         bool stopAtInterruptingModules
     )
     {
-        var directModules = GetDirectOutgoingConnectedModules(slots, outgoingConnectionSlots, ignoredModule);
+        var directModules = GetDirectOutgoingConnectedModules(slots, outgoingConnectionSlots, ignoredModules);
         if (directModules.Count == 0)
         {
             return [];
@@ -470,7 +488,7 @@ public partial class InventoryModule : TextureButton
         // This logic does not reflect complex chains with more than 3 modules,
         // some of which might be incoming, some outgoing. But it's fine for now
         return modulesToRecurse
-            .SelectMany(module => module.GetAllOutgoingConnectedModules(ignoredModule, visitedModules, stopAtInterruptingModules))
+            .SelectMany(module => module.GetAllOutgoingConnectedModules(ignoredModules, visitedModules, stopAtInterruptingModules))
             .Concat(directModules)
             .ToHashSet();
     }
@@ -488,32 +506,32 @@ public partial class InventoryModule : TextureButton
     private HashSet<InventoryModule> GetDirectIncomingConnectedModules(
         IEnumerable<InventorySlot> slots,
         IEnumerable<InventorySlot> incomingConnectionSlots,
-        InventoryModule ignoredModule
+        HashSet<InventoryModule> ignoredModules
     )
     {
-        return GetExternalDirectIncomingConnectedModules(slots, ignoredModule)
-            .Concat(GetOwnDirectIncomingConnectedModules(incomingConnectionSlots, ignoredModule))
+        return GetExternalDirectIncomingConnectedModules(slots, ignoredModules)
+            .Concat(GetOwnDirectIncomingConnectedModules(incomingConnectionSlots, ignoredModules))
             .ToHashSet();
     }
 
     private IEnumerable<InventoryModule> GetExternalDirectIncomingConnectedModules(
         IEnumerable<InventorySlot> slots,
-        InventoryModule ignoredModule
+        HashSet<InventoryModule> ignoredModules
     )
     {
         return slots.SelectMany(slot => slot.Connections)
             .Where(connection => connection.Type == ConnectionType.Outgoing)
             .Select(connection => connection.InventoryModule)
-            .Where(module => module != this && module != ignoredModule);
+            .Where(module => module != this && !ignoredModules.Contains(module));
     }
 
     private IEnumerable<InventoryModule> GetOwnDirectIncomingConnectedModules(
         IEnumerable<InventorySlot> incomingConnectionSlots,
-        InventoryModule ignoredModule)
+        HashSet<InventoryModule> ignoredModules)
     {
         return incomingConnectionSlots.Select(slot => slot.Module)
             .OfType<InventoryModule>()
-            .Where(module => module != this && module != ignoredModule);
+            .Where(module => module != this && !ignoredModules.Contains(module));
     }
 
     public HashSet<InventoryModule> GetAllIncomingConnectedModules()
@@ -521,14 +539,14 @@ public partial class InventoryModule : TextureButton
         return GetAllIncomingConnectedModules(
             Slots.Values,
             GetIncomingConnectionsSlots(),
-            this,
+            [this],
             [],
             stopAtInterruptingModules: true
         );
     }
 
     private HashSet<InventoryModule> GetAllIncomingConnectedModules(
-        InventoryModule ignoredModule,
+        HashSet<InventoryModule> ignoredModules,
         HashSet<InventoryModule> visitedModules,
         bool stopAtInterruptingModules
     )
@@ -536,7 +554,7 @@ public partial class InventoryModule : TextureButton
         return GetAllIncomingConnectedModules(
             Slots.Values,
             GetIncomingConnectionsSlots(),
-            ignoredModule,
+            ignoredModules,
             visitedModules,
             stopAtInterruptingModules
         );
@@ -545,12 +563,12 @@ public partial class InventoryModule : TextureButton
     private HashSet<InventoryModule> GetAllIncomingConnectedModules(
         IEnumerable<InventorySlot> slots,
         IEnumerable<InventorySlot> incomingConnectionSlots,
-        InventoryModule ignoredModule,
+        HashSet<InventoryModule> ignoredModules,
         HashSet<InventoryModule> visitedModules,
         bool stopAtInterruptingModules
     )
     {
-        var directModules = GetDirectIncomingConnectedModules(slots, incomingConnectionSlots, ignoredModule);
+        var directModules = GetDirectIncomingConnectedModules(slots, incomingConnectionSlots, ignoredModules);
         if (directModules.Count == 0)
         {
             return [];
@@ -565,7 +583,7 @@ public partial class InventoryModule : TextureButton
         // This logic does not reflect complex chains with more than 3 modules,
         // some of which might be incoming, some outgoing. But it's fine for now
         return modulesToRecurse
-            .SelectMany(module => module.GetAllIncomingConnectedModules(ignoredModule, visitedModules, stopAtInterruptingModules))
+            .SelectMany(module => module.GetAllIncomingConnectedModules(ignoredModules, visitedModules, stopAtInterruptingModules))
             .Concat(directModules)
             .ToHashSet();
     }
@@ -620,7 +638,7 @@ public partial class InventoryModule : TextureButton
             _targetPosition.Value.X,
             followSpeed * (float)delta * distanceToX
         );
-        var y = MoveToward(+
+        var y = MoveToward(
             Position.Y,
             _targetPosition.Value.Y,
             followSpeed * (float)delta * distanceToY
@@ -640,18 +658,18 @@ public partial class InventoryModule : TextureButton
             return;
         }
         
-        if (Input.IsActionJustPressed("drop_module"))
+        if (Input.IsActionJustPressed(InputConstants.DropModule))
         {
             Drop();
             return;
         }
 
-        if (Input.IsActionJustPressed("ui_rotate_clockwise"))
+        if (Input.IsActionJustPressed(InputConstants.RotateClockwise))
         {
             Rotate(1);
         }
 
-        if (Input.IsActionJustPressed("ui_rotate_counter_clockwise"))
+        if (Input.IsActionJustPressed(InputConstants.RotateCounterClockwise))
         {
             Rotate(-1);
         }
@@ -664,7 +682,7 @@ public partial class InventoryModule : TextureButton
         Dictionary<HexCoordinates, ConnectionData> hoveredConnectorSlots = [];
         foreach (var slot in inventory.GetAllSlots())
         {
-            var isSlotAvailable = !slot.IsDisabled() && (slot.Module == null || slot.Module == this);
+            var isSlotAvailable = !slot.IsDisabled();
             var slotCenter = toInventory * slot.GetCenterPosition();
             foreach (var hex in _hexes)
             {
@@ -688,7 +706,7 @@ public partial class InventoryModule : TextureButton
         }
 
         var allSlotsHovered = hoveredSlots.Count == Module.Type.Shape.Hexes.Count;
-        if (!allSlotsHovered || !IsAllSlotsAvailable(hoveredSlots.Values))
+        if (!allSlotsHovered)
         {
             ResetHoveredSlots();
             _targetPosition = mousePosition - PivotOffset;
@@ -754,13 +772,25 @@ public partial class InventoryModule : TextureButton
     )
     {
         var slotsValues = slots.Values;
+        var validationResult = ValidateInsert(slots, connectorSlots);
+
         foreach (var slot in slotsValues)
         {
-            slot.SetHoveredState();
+            if (validationResult.BlockingModules.Count == 0)
+            {
+                slot.SetHoveredState();
+            }
+            else
+            {
+                slot.SetErrorState();
+            }
         }
 
-        var validationResult = ValidateConnection(slots, connectorSlots);
-        
+        foreach (var hoveredModule in GetModulesInSlotsWithoutSelf(slots))
+        {
+            hoveredModule.MoveAway();
+        }
+
         var incomingConnectionSlots = validationResult.IncomingConnectedModules
             .SelectMany(module => module.Slots.Values);
         var outgoingConnectionSlots = validationResult.OutgoingConnectedModules
@@ -775,7 +805,7 @@ public partial class InventoryModule : TextureButton
         {
             if (!validationResult.IsValid)
             {
-                slot.SetShowsCycleState();
+                slot.SetErrorState();
             }
             else
             {
@@ -798,10 +828,24 @@ public partial class InventoryModule : TextureButton
         }
     }
 
-    private ConnectionValidationResult ValidateConnection(
+    private InsertValidationResult ValidateInsert(
         Dictionary<HexCoordinates, InventorySlot> slots,
         Dictionary<HexCoordinates, ConnectionData> connectorSlots)
     {
+        var hoveredModules = GetModulesInSlotsWithoutSelf(slots);
+        
+        InventoryModule? moduleToReplace = null;
+        HashSet<InventoryModule> blockingModules = [];
+
+        if (hoveredModules.Count == 1)
+        {
+            moduleToReplace = hoveredModules.First();
+        }
+        if (hoveredModules.Count > 1)
+        {
+            blockingModules = hoveredModules;
+        }
+        
         var incomingConnectionDirectSlots = connectorSlots
             .Where(slot => slot.Value.Connection.Type == ConnectionType.Incoming)
             .Select(slot => slot.Value.Slot)
@@ -816,33 +860,47 @@ public partial class InventoryModule : TextureButton
         var incomingConnectedModules = GetAllIncomingConnectedModules(
             slots.Values,
             incomingConnectionDirectSlots,
-            ignoredModule: this,
+            ignoredModules: [.. hoveredModules, this],
             visitedModules: [],
             stopAtInterruptingModules: false
         );
         var outgoingConnectedModules = GetAllOutgoingConnectedModules(
             slots.Values,
             outgoingConnectionDirectSlots,
-            ignoredModule: this,
+            ignoredModules: [.. hoveredModules, this],
             visitedModules: [],
             stopAtInterruptingModules: false
         );
         
         var hasCycle = outgoingConnectedModules.Any(incomingConnectedModules.Contains);
-        return new ConnectionValidationResult(
+        var isValid = !hasCycle && blockingModules.Count == 0;
+        return new InsertValidationResult(
             incomingConnectionDirectSlots,
             outgoingConnectionDirectSlots,
             incomingConnectedModules,
             outgoingConnectedModules,
-            !hasCycle
+            blockingModules,
+            moduleToReplace,
+            isValid
         );
     }
 
-    private readonly record struct ConnectionValidationResult(
+    private HashSet<InventoryModule> GetModulesInSlotsWithoutSelf(Dictionary<HexCoordinates, InventorySlot> slots)
+    {
+        return slots
+            .Select(slot => slot.Value.Module)
+            .OfType<InventoryModule>()
+            .Where(module => module != this)
+            .ToHashSet();
+    }
+
+    private readonly record struct InsertValidationResult(
         HashSet<InventorySlot> IncomingConnectionDirectSlots,
         HashSet<InventorySlot> OutgoingConnectionDirectSlots,
         HashSet<InventoryModule> IncomingConnectedModules,
         HashSet<InventoryModule> OutgoingConnectedModules,
+        HashSet<InventoryModule> BlockingModules,
+        InventoryModule? ModuleToReplace,
         bool IsValid
     );
     
@@ -853,12 +911,12 @@ public partial class InventoryModule : TextureButton
     {
         _targetPosition = GetSlotBasedPosition(slots);
 
-        if (!Input.IsActionJustPressed("inventory_left_click"))
+        if (_isJustGrabbed || !Input.IsActionJustPressed("inventory_left_click"))
         {
             return;
         }
         
-        var validationResult = ValidateConnection(slots, connectorSlots);
+        var validationResult = ValidateInsert(slots, connectorSlots);
 
         if (!validationResult.IsValid)
         {
@@ -876,10 +934,15 @@ public partial class InventoryModule : TextureButton
                 
             return;
         }
-            
+
         SoundManager.Instance.PlaySound(_insertSound).RandomizePitchOffset();
+
         ForceInsert(slots, connectorSlots);
         StopFollowingCursor();
+        
+        validationResult.ModuleToReplace?.MoveBack();
+        validationResult.ModuleToReplace?.ClearOccupyingSlotsAndConnections(replaceModule: false);
+        validationResult.ModuleToReplace?.StartFollowingCursor();
     }
     
     private void SlotsUnhovered(
@@ -888,6 +951,28 @@ public partial class InventoryModule : TextureButton
     )
     {
         InventoryManager.Instance.EmitSignal(InventoryManager.SignalName.SlotsStateReset);
+        
+        foreach (var hoveredModule in GetModulesInSlotsWithoutSelf(slots))
+        {
+            hoveredModule.MoveBack();
+        }
+    }
+
+    private const float MoveAwayAndBackDuration = 0.15f;
+    private readonly Vector2 _moveAwayDelta = new(25, -25);
+    
+    private void MoveAway()
+    {
+        _moveAwayTween?.Kill();
+        _moveAwayTween = CreateTween().SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
+        _moveAwayTween.TweenOffsetPosition(this, _moveAwayDelta, MoveAwayAndBackDuration);
+    }
+    
+    private void MoveBack()
+    {
+        _moveAwayTween?.Kill();
+        _moveAwayTween = CreateTween().SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Quad);
+        _moveAwayTween.TweenOffsetPositionReset(this, MoveAwayAndBackDuration);
     }
 
     private void Rotate(int direction)
@@ -951,24 +1036,7 @@ public partial class InventoryModule : TextureButton
         Dictionary<HexCoordinates, ConnectionData> connections
     )
     {
-        // Clear previously occupying slots
-        if (Slots.Count != 0)
-        {
-            foreach (var slot in Slots)
-            {
-                slot.Value.Module = null;
-            }
-        }
-
-        // Clear previous connections
-        if (Connections.Count != 0)
-        {
-            foreach (var connection in Connections)
-            {
-                connection.Value.Slot?.Connections.Remove(connection.Value);
-                connection.Value.Slot = null;
-            }
-        }
+        ClearOccupyingSlotsAndConnections();
 
         _insertedRotationSteps = _rotationSteps;
         Slots = moduleSlots.ToDictionary();
@@ -1051,7 +1119,7 @@ public partial class InventoryModule : TextureButton
 
     private void StopFollowingCursor()
     {
-        if (!IsFollowingCursor)
+        if (!IsFollowingCursor || _isJustGrabbed)
         {
             return;
         }

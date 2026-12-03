@@ -16,6 +16,8 @@ public partial class ShapeGame : Node2D
     
     public static ShapeGame Instance { get; private set; } = null!;
 
+    public static long Frame = 0;
+
     public override void _EnterTree()
     {
         Instance = this;
@@ -36,6 +38,7 @@ public partial class ShapeGame : Node2D
 
     public override void _Process(double delta)
     {
+        Frame++;
         ProcessFullscreenToggle();
     }
 
