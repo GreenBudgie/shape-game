@@ -3,7 +3,7 @@ using System.Collections.Generic;
 public class TargetingModuleType : ModifierModuleType
 {
 
-    public override Texture2D Texture => GD.Load<Texture2D>("uid://c26el6thnpdbh");
+    public override Texture2D Texture => GD.Load<Texture2D>("uid://b3sgv133rgyjl");
 
     public override ModuleShape Shape => ModuleShapeRegistry.Double;
 
