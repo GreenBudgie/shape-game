@@ -11,7 +11,7 @@ public partial class WorldModule : RigidBody2D
     private static readonly PackedScene ConnectionShapeScene = GD.Load<PackedScene>("uid://do5oc5gogcakt");
     private static readonly PackedScene HexShapeScene = GD.Load<PackedScene>("uid://cqy7bjj6axtb2");
     
-    private static readonly AudioStream HoverSound = GD.Load<AudioStream>("uid://duju5q3awpp7d");
+    private static readonly AudioStream HoverSound = GD.Load<AudioStream>("uid://deoairghtptdg");
 
     public Module Module { get; private set; } = null!;
 

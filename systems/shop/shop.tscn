@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://df6ytahijo560" path="res://systems/shop/pointer.png" id="2_q7vm2"]
 [ext_resource type="Script" uid="uid://vg4ndjx68ihd" path="res://systems/shop/AscendPointer.cs" id="4_rxov8"]
 [ext_resource type="Script" uid="uid://cxnbr22s1cxbu" path="res://systems/shop/NextLevelArea.cs" id="5_s7g53"]
+[ext_resource type="Texture2D" uid="uid://dyfnwcu3xpck3" path="res://systems/shop/shop_background.png" id="6_5ohwe"]
+[ext_resource type="Script" uid="uid://cb1nj0l3y4e01" path="res://systems/shop/ShopBackground.cs" id="7_cdlcm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8vif8"]
 size = Vector2(3840, 582)
@@ -47,3 +49,8 @@ collision_layer = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CeilingArea" unique_id=63335391]
 position = Vector2(1920, 136.5)
 shape = SubResource("RectangleShape2D_d1iid")
+
+[node name="ShopBackground" type="Sprite2D" parent="." unique_id=399533263]
+position = Vector2(1920, 1080)
+texture = ExtResource("6_5ohwe")
+script = ExtResource("7_cdlcm")

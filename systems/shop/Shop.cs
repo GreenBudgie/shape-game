@@ -8,6 +8,8 @@ public partial class Shop : Node2D
     public static Shop Instance { get; private set; } = null!;
 
     private readonly List<WorldModule> _shopModules = [];
+    
+    private ShopBackground _background = null!;
 
     public Shop()
     {
@@ -16,7 +18,9 @@ public partial class Shop : Node2D
 
     public override void _Ready()
     {
-        HideShop();
+        _background = GetNode<ShopBackground>("ShopBackground");
+        
+        RemoveShopModules();
         GamePhaseManager.Instance.PhaseChanged += OnPhaseChanged;
     }
 
@@ -33,6 +37,19 @@ public partial class Shop : Node2D
     }
 
     private void ShowShop()
+    {
+        _background.ShowBackground();
+        _background.Shown += SpawnShopModules;
+    }
+
+    private void HideShop()
+    {
+        _background.Shown -= SpawnShopModules;
+        _background.HideBackground();
+        RemoveShopModules();
+    }
+
+    private void SpawnShopModules()
     {
         const float moduleGap = 500f;
         const float halfNumberOfModules = (NumberOfModules - 1f) / 2f;
@@ -55,7 +72,7 @@ public partial class Shop : Node2D
         }
     }
 
-    private void HideShop()
+    private void RemoveShopModules()
     {
         foreach (var module in _shopModules)
         {
