@@ -1095,7 +1095,9 @@ public partial class InventoryModule : TextureButton
         var origin = GlobalPosition;
         PivotOffset = _hexes[_mousePivot].RealPosition;
         GlobalPosition = origin;
-        _targetPosition = InventoryManager.Instance.GetLocalMousePosition() - PivotOffset;
+        _targetPosition = Slots.Count > 0
+            ? GetSlotBasedPosition(Slots)
+            : InventoryManager.Instance.GetLocalMousePosition() - PivotOffset;
         IsFollowingCursor = true;
 
         ZIndex += 1;
