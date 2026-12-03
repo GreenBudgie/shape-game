@@ -26,17 +26,7 @@ public partial class InventoryModuleConnection : Node2D
         _arrow = GetNode<Sprite2D>("Arrow");
         _connector = GetNode<Sprite2D>("Connector");
 
-        _arrow.Modulate = InventoryModule.Module.Type.Color;
-
-        if (Type == ConnectionType.Incoming)
-        {
-            _arrow.FlipV = true;
-            _arrow.Modulate = ColorScheme.Orange;
-        }
-        else
-        {
-            _arrow.Modulate = ColorScheme.Yellow;
-        }
+        _arrow.Modulate = Type == ConnectionType.Incoming ? ColorScheme.Orange : ColorScheme.Yellow;
         
         _arrow.Reparent(InventoryManager.Instance);
         _connector.Reparent(InventoryManager.Instance);
