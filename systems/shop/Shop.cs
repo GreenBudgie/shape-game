@@ -26,6 +26,12 @@ public partial class Shop : Node2D
         GamePhaseManager.Instance.PhaseChanged += OnPhaseChanged;
     }
 
+    public void Reroll()
+    {
+        RemoveShopModules();
+        SpawnShopModules();
+    }
+
     private void OnPhaseChanged(GamePhase phase)
     {
         if (phase == GamePhase.Shop)

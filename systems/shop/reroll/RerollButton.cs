@@ -2,6 +2,7 @@ public partial class RerollButton : PlayerInteractable
 {
     
     private const float AlphaTweenDuration = 0.2f;
+    private const float RerollCost = 5;
 
     private static readonly PackedScene Scene = GD.Load<PackedScene>("uid://b2xvbpaavleki");
 
@@ -80,7 +81,25 @@ public partial class RerollButton : PlayerInteractable
 
     public override void OnUse()
     {
-        throw new System.NotImplementedException();
+        var isAffordable = CrystalManager.Instance.Crystals >= RerollCost;
+        if (!isAffordable)
+        {
+            return;
+        }
+        
+        const float duration = 0.3f;
+        
+        _buttonTween?.Kill();
+        _buttonTween = CreateTween().SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+        _buttonTween.TweenScale(_buttonSprite, 0.9f, duration / 2);
+        _buttonTween.TweenScale(_buttonSprite, 1.1f, duration / 2);
+        
+        _arrowTween?.Kill();
+        _arrowTween = CreateTween().SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
+        _arrowTween.TweenRotationDegrees(_arrowSprite, 360, duration);
+        _arrowTween.TweenCallback(Callable.From(() => _arrowSprite.RotationDegrees = 0 ));
+        
+        Shop.Instance.Reroll();
     }
 
     public override void OnSelect()
@@ -101,6 +120,15 @@ public partial class RerollButton : PlayerInteractable
         {
             glowFadeInTweener.SetDelay(AlphaTweenDuration - _alphaTween.GetTotalElapsedTime());
         }
+        
+        var isAffordable = CrystalManager.Instance.Crystals >= RerollCost;
+        if (!isAffordable)
+        {
+            InfoLabel.Instance.ChangeText("Not enough crystals to reroll shop");
+            return;
+        }
+        
+        InfoLabel.Instance.ChangeText("Press [E] to reroll shop");
     }
 
     public override void OnDeselect()
@@ -116,6 +144,8 @@ public partial class RerollButton : PlayerInteractable
         _arrowTween?.Kill();
         _arrowTween = CreateTween().SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Quad);
         _arrowTween.TweenRotationDegrees(_arrowSprite, 0, duration);
+        
+        InfoLabel.Instance.ClearText();
     }
     
     public override void OnRemove()
