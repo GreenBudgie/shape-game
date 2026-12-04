@@ -34,6 +34,10 @@ public partial class EnemyRectangle : Enemy
             .ToList();
 
         HealthController.MaxHealth = 30;
+        
+        var rotationRetainer = RotationRetainer.Attach(this);
+        rotationRetainer.Force = 1000f;
+        rotationRetainer.Threshold = 2f;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -46,19 +50,6 @@ public partial class EnemyRectangle : Enemy
         }
 
         FollowPlayer();
-        
-        // Resist the tilt, trying to return to 0 degrees of rotation
-        const float noTorqueThresholdDegrees = 2f;
-        var rotationDegrees = RotationDegrees;
-        if (Abs(rotationDegrees) < noTorqueThresholdDegrees)
-        {
-            return;
-        }
-
-        const float torqueByDegree = 1000f;
-        var direction = rotationDegrees < 0 ? 1 : -1;
-        var torque = Abs(rotationDegrees) * torqueByDegree;
-        ApplyTorque(torque * direction);
     }
 
     private void FollowPlayer()

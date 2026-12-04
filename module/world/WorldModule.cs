@@ -1,6 +1,6 @@
 using System.Linq;
 
-public partial class WorldModule : RigidBody2D
+public partial class WorldModule : PlayerInteractable
 {
     private const float DefaultDamp = 2.0f;
     private const float PinnedDamp = 6.0f;
@@ -11,22 +11,19 @@ public partial class WorldModule : RigidBody2D
     private static readonly PackedScene ConnectionShapeScene = GD.Load<PackedScene>("uid://do5oc5gogcakt");
     private static readonly PackedScene HexShapeScene = GD.Load<PackedScene>("uid://cqy7bjj6axtb2");
     
-    private static readonly AudioStream HoverSound = GD.Load<AudioStream>("uid://deoairghtptdg");
+    private static readonly AudioStream HoverSound = GD.Load<AudioStream>("uid://dwa5hifbjtvf5");
 
     public Module Module { get; private set; } = null!;
 
     private ModuleDisplay _display = null!;
     private VisualEffects _effects = null!;
-    private Area2D _playerDetectionArea = null!;
     private HBoxContainer _priceContainer = null!;
     private Label _priceLabel = null!;
     private ModuleInfo? _moduleInfo;
-
-    private bool _isHovered;
-    private bool _isSelected;
-    private bool _isRemoving;
+    
     private bool _isInShop;
-    private Vector2? _pinPoint;
+    private PositionRetainer _positionRetainer = null!;
+    private RotationRetainer _rotationRetainer = null!;
     private bool _isInfoShown;
     
     private Tween? _animationTween;
@@ -61,12 +58,10 @@ public partial class WorldModule : RigidBody2D
 
     public override void _Ready()
     {
+        base._Ready();
+        
         _display = ModuleDisplay.Create(Module.Type);
         AddChild(_display);
-        
-        _playerDetectionArea = GetNode<Area2D>("PlayerDetectionArea");
-        _playerDetectionArea.BodyEntered += OnPlayerHovered;
-        _playerDetectionArea.BodyExited += OnPlayerUnhovered;
         
         _effects = VisualEffects.Attach(_display.Fill);
         _effects.GlowEnabled = true;
@@ -82,7 +77,7 @@ public partial class WorldModule : RigidBody2D
             var hexShape = HexShapeScene.Instantiate<CollisionPolygon2D>();
             hexShape.Position = hex.Value;
             AddChild(hexShape);
-            _playerDetectionArea.AddChild(hexShape.Duplicate());
+            PlayerDetectionArea.AddChild(hexShape.Duplicate());
         }
 
         var positions = hexPositions.Values.ToList();
@@ -94,12 +89,12 @@ public partial class WorldModule : RigidBody2D
                 connectionShape.Position = (positions[i] + positions[j]) / 2;
                 connectionShape.Rotation = (positions[j] - positions[i]).Angle();
                 AddChild(connectionShape);
-                _playerDetectionArea.AddChild(connectionShape.Duplicate());
+                PlayerDetectionArea.AddChild(connectionShape.Duplicate());
             }
         }
         
         const float priceGap = 50f;
-        var lowestY = _playerDetectionArea.GetCollisionRects().MaxBy(rect => rect.End.Y).End.Y;
+        var lowestY = PlayerDetectionArea.GetCollisionRects().MaxBy(rect => rect.End.Y).End.Y;
         
         _priceContainer = GetNode<HBoxContainer>("PriceContainer"); 
         _priceContainer.GlobalPosition = _priceContainer.GlobalPosition with { Y = lowestY + priceGap };
@@ -114,11 +109,21 @@ public partial class WorldModule : RigidBody2D
 
         ScreenManager.Instance.AnyScreenOpened += OnAnyScreenOpen;
         ScreenManager.Instance.AllScreensClosed += OnAllScreensClosed;
+
+        _positionRetainer = PositionRetainer.Attach(this);
+        _positionRetainer.IsEnabled = false;
+        _positionRetainer.Force = 0.1f;
+        _positionRetainer.RetainStrength = PositionRetainer.Strength.Square;
+        
+        _rotationRetainer = RotationRetainer.Attach(this);
+        _rotationRetainer.IsEnabled = false;
+        _rotationRetainer.Force = 10000f;
+        _rotationRetainer.Threshold = 0;
     }
 
     private void OnAnyScreenOpen()
     {
-        if (_isInfoShown && _isSelected)
+        if (_isInfoShown && IsSelected)
         {
             RemoveInfo();
         }
@@ -126,7 +131,7 @@ public partial class WorldModule : RigidBody2D
     
     private void OnAllScreensClosed()
     {
-        if (!_isInfoShown && _isSelected)
+        if (!_isInfoShown && IsSelected)
         {
             ShowInfo();
         }
@@ -140,70 +145,9 @@ public partial class WorldModule : RigidBody2D
         ScreenManager.Instance.AllScreensClosed -= OnAllScreensClosed;
     }
 
-    public override void _UnhandledInput(InputEvent @event)
+    public override void OnUse()
     {
-        if (_isRemoving)
-        {
-            return;
-        }
-        
-        if (ScreenManager.Instance.IsAnyScreenOpen())
-        {
-            return;
-        }
-        
-        if (!_isSelected)
-        {
-            return;
-        }
-        
-        if (!@event.IsActionPressed(InputConstants.Use))
-        {
-            return;
-        }
-        
         PickUp();
-        GetViewport().SetInputAsHandled();
-    }
-
-    public override void _PhysicsProcess(double delta)
-    {
-        RetainPosition();
-        RetainRotation();
-    }
-    
-    private void RetainPosition()
-    {
-        // TODO code is stolen from Barrier
-        if (!_pinPoint.HasValue)
-        {
-            return;
-        }
-        
-        const float force = 0.1f;
-        var direction = _pinPoint.Value - GlobalPosition;
-        var speed = GlobalPosition.DistanceSquaredTo(_pinPoint.Value);
-        ApplyCentralForce(speed * force * direction);
-    }
-
-    private void RetainRotation()
-    {
-        if (!_pinPoint.HasValue)
-        {
-            return;
-        }
-        
-        // TODO code is stolen from Barrier
-        var rotationDegrees = RotationDegrees;
-        if (IsZeroApprox(rotationDegrees))
-        {
-            return;
-        }
-
-        const float torqueByDegree = 10000f;
-        var direction = rotationDegrees < 0 ? 1 : -1;
-        var torque = Abs(rotationDegrees) * torqueByDegree;
-        ApplyTorque(torque * direction);
     }
 
     private Tween? _priceTween;
@@ -211,7 +155,10 @@ public partial class WorldModule : RigidBody2D
     public void SetInShop()
     {
         _isInShop = true;
-        _pinPoint = GlobalPosition;
+        
+        _positionRetainer.IsEnabled = true;
+        _positionRetainer.PositionToRetain = GlobalPosition;
+        _rotationRetainer.IsEnabled = true;
 
         LinearDamp = PinnedDamp;
         AngularDamp = PinnedDamp;
@@ -225,42 +172,13 @@ public partial class WorldModule : RigidBody2D
         _priceContainer.Visible = true;
     }
 
-    private void OnPlayerHovered(Node2D _)
+    public override void OnSelect()
     {
-        if (_isRemoving)
-        {
-            return;
-        }
-
-        _isHovered = true;
-        WorldModuleManager.Instance.ModuleHovered(this);
-    }
-    
-    private void OnPlayerUnhovered(Node2D _)
-    {
-        if (_isRemoving)
-        {
-            return;
-        }
-        
-        _isHovered = false;
-        WorldModuleManager.Instance.ModuleUnhovered(this);
-    }
-    
-    public void OnSelect()
-    {
-        if (_isRemoving)
-        {
-            return;
-        }
-
         if (!ScreenManager.Instance.IsAnyScreenOpen())
         {
             ShowInfo();
         }
 
-        _isSelected = true;
-        
         const float duration = 0.1f;
         
         _animationTween?.Kill();
@@ -274,7 +192,7 @@ public partial class WorldModule : RigidBody2D
             glowFadeInTweener.SetDelay(AlphaTweenDuration - _alphaTween.GetTotalElapsedTime());
         }
     }
-
+    
     private void ShowInfo()
     {
         if (_isInfoShown)
@@ -305,16 +223,9 @@ public partial class WorldModule : RigidBody2D
         InfoLabel.Instance.ChangeText("Press [E] to buy");
     }
 
-    public void OnDeselect()
+    public override void OnDeselect()
     {
-        if (_isRemoving)
-        {
-            return;
-        }
-
         RemoveInfo();
-        
-        _isSelected = false;
         
         const float duration = 0.1f;
         
@@ -360,11 +271,6 @@ public partial class WorldModule : RigidBody2D
         ApplyCentralImpulse(impulse);
     }
 
-    public bool IsHovered()
-    {
-        return _isHovered && !_isRemoving;
-    }
-
     private void PickUp()
     {
         if (_isInShop)
@@ -384,7 +290,7 @@ public partial class WorldModule : RigidBody2D
 
     private void PlayDropAnimation()
     {
-        if (_isRemoving)
+        if (IsRemoving)
         {
             return;
         }
@@ -400,16 +306,8 @@ public partial class WorldModule : RigidBody2D
         _alphaTween.FadeIn(this, AlphaTweenDuration);
     }
     
-    public void Remove()
+    public override void OnRemove()
     {
-        if (_isRemoving)
-        {
-            return;
-        }
-
-        _isRemoving = true;
-
-        WorldModuleManager.Instance.OnModuleRemoved(this);
         RemoveModuleInfo();
 
         const float duration = 0.2f;

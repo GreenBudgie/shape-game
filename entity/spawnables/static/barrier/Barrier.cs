@@ -21,7 +21,6 @@ public partial class Barrier : RigidBody2D, ISpawnable
     private Sprite2D _sprite = null!;
     private VisualEffects _effects = null!;
     private GpuParticles2D _particles = null!;
-    private Vector2 _initialPosition;
 
     public static Barrier Create()
     {
@@ -53,7 +52,6 @@ public partial class Barrier : RigidBody2D, ISpawnable
     
     public override void _Ready()
     {
-        _initialPosition = GlobalPosition;
         _initialCollisionLayer = CollisionLayer;
         _initialCollisionMask = CollisionMask;
         CollisionLayer = 0;
@@ -68,6 +66,15 @@ public partial class Barrier : RigidBody2D, ISpawnable
         }
 
         PlayAppearEffect();
+        
+        var positionRetainer = PositionRetainer.Attach(this);
+        positionRetainer.Force = 0.1f;
+        positionRetainer.PositionToRetain = GlobalPosition;
+        positionRetainer.RetainStrength = PositionRetainer.Strength.Square;
+        
+        var rotationRetainer = RotationRetainer.Attach(this);
+        rotationRetainer.Force = 100000f;
+        rotationRetainer.Threshold = 0;
     }
 
     private Beam? _leftBeam;
@@ -77,12 +84,6 @@ public partial class Barrier : RigidBody2D, ISpawnable
     public override void _Process(double delta)
     {
         UpdateBeams();
-    }
-
-    public override void _PhysicsProcess(double delta)
-    {
-        RetainPosition();
-        RetainRotation();
     }
 
     private void UpdateBeams()
@@ -115,29 +116,6 @@ public partial class Barrier : RigidBody2D, ISpawnable
         var globalPos = ToGlobal(toPosition * _animationProgress);
         beam.SetFromTo(from, globalPos);
         beam.FadeDistance = beam.Length * 0.2f;
-    }
-
-    private void RetainPosition()
-    {
-        const float force = 0.1f;
-        var direction = _initialPosition - GlobalPosition;
-        var speed = GlobalPosition.DistanceSquaredTo(_initialPosition);
-        ApplyCentralForce(speed * force * direction);
-    }
-
-    private void RetainRotation()
-    {
-        // TODO code is stolen from EnemyRectangle
-        var rotationDegrees = RotationDegrees;
-        if (IsZeroApprox(rotationDegrees))
-        {
-            return;
-        }
-
-        const float torqueByDegree = 100000f;
-        var direction = rotationDegrees < 0 ? 1 : -1;
-        var torque = Abs(rotationDegrees) * torqueByDegree;
-        ApplyTorque(torque * direction);
     }
 
     private const float RemoveDuration = 0.25f;

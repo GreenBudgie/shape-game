@@ -64,7 +64,8 @@ public partial class Shop : Node2D
             shopModule.GlobalPosition = new Vector2(firstModulePositionX + i * moduleGap, ShapeGame.Center.Y);
             shopModule.Rotation = 0;
             
-            WorldModuleManager.Instance.SpawnModule(shopModule);
+            ShapeGame.Instance.AddChild(shopModule);
+            PlayerInteractableManager.Instance.RegisterInteractable(shopModule);
             shopModule.SetInShop();
             _shopModules.Add(shopModule);
 

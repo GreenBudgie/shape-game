@@ -1,7 +1,7 @@
 public partial class DropArea : TextureButton
 {
 
-    private static readonly AudioStream HoverUnhoverSound = GD.Load<AudioStream>("uid://15b4whyjbyki"); 
+    private static readonly AudioStream HoverUnhoverSound = GD.Load<AudioStream>("uid://jd0bq1448iwt"); 
 
     public static DropArea Instance { get; private set; } = null!;
 

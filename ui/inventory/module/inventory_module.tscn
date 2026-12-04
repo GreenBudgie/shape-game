@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://csoad8g8f13qn"]
 
 [ext_resource type="Script" uid="uid://b4t1bfaohwx17" path="res://ui/inventory/module/InventoryModule.cs" id="2_i2u6u"]
-[ext_resource type="AudioStream" uid="uid://cnmvbkmeuhr5h" path="res://ui/inventory/module/sound/hover.wav" id="3_tfbd0"]
-[ext_resource type="AudioStream" uid="uid://ctcao7um8bdgj" path="res://ui/inventory/module/sound/grab.wav" id="4_pp8pi"]
-[ext_resource type="AudioStream" uid="uid://xvsoi3qm24dg" path="res://ui/inventory/module/sound/insert.wav" id="5_tfbd0"]
-[ext_resource type="AudioStream" uid="uid://c63obyhomapk8" path="res://ui/inventory/module/sound/rotate.wav" id="6_pp8pi"]
+[ext_resource type="AudioStream" uid="uid://cfb5tw87hvr24" path="res://ui/inventory/module/sound/hover.wav" id="3_tfbd0"]
+[ext_resource type="AudioStream" uid="uid://cmtwdom4lj1g2" path="res://ui/inventory/module/sound/grab.wav" id="4_pp8pi"]
+[ext_resource type="AudioStream" uid="uid://vdee0swb81op" path="res://ui/inventory/module/sound/insert.wav" id="5_tfbd0"]
+[ext_resource type="AudioStream" uid="uid://dqtfaahgblt8q" path="res://ui/inventory/module/sound/rotate.wav" id="6_pp8pi"]
 [ext_resource type="AudioStream" uid="uid://rhtanjk7dh2m" path="res://ui/inventory/module/sound/slot_snap.wav" id="7_c0wyj"]
 [ext_resource type="AudioStream" uid="uid://7fx812xbw2ni" path="res://ui/inventory/module/sound/invalid_connection.wav" id="8_dgvtt"]
-[ext_resource type="AudioStream" uid="uid://daxt432g1ljpd" path="res://ui/inventory/module/sound/module_drop.wav" id="8_j6r7g"]
+[ext_resource type="AudioStream" uid="uid://vctsehebygs6" path="res://ui/inventory/module/sound/module_drop.wav" id="8_j6r7g"]
 
 [node name="InventoryModule" type="TextureButton" unique_id=1242446485]
 anchors_preset = 8

@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://cqv8scjxxny61"
+path="res://.godot/imported/reroll_button_bitmask.png-97fccc940ca5992e9091d0568765690c.res"
+
+[deps]
+
+source_file="res://systems/shop/reroll/reroll_button_bitmask.png"
+dest_files=["res://.godot/imported/reroll_button_bitmask.png-97fccc940ca5992e9091d0568765690c.res"]
+
+[params]
+
+create_from=0
+threshold=0.5

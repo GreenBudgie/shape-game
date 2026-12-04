@@ -237,7 +237,8 @@ public partial class InventoryModule : TextureButton
         BeforeRemove();
         
         var worldModule = WorldModule.CreateForDrop(Module);
-        WorldModuleManager.Instance.SpawnModule(worldModule);
+        ShapeGame.Instance.AddChild(worldModule);
+        PlayerInteractableManager.Instance.RegisterInteractable(worldModule);
 
         SoundManager.Instance.PlaySound(_dropSound).RandomizePitchOffset();
 

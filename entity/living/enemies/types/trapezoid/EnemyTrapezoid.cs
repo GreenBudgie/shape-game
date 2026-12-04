@@ -13,6 +13,7 @@ public partial class EnemyTrapezoid : Enemy
     private readonly FloatRange _timeToAttack = new(0.4f, 0.8f);
 
     private double _attackTimer;
+    private RotationRetainer _rotationRetainer = null!;
     
     protected override void Setup()
     {
@@ -22,6 +23,11 @@ public partial class EnemyTrapezoid : Enemy
         HealthController.MaxHealth = 20;
         
         _preferredSide = GlobalPosition.X < ShapeGame.Center.X ? Side.Left : Side.Right;
+        
+        _rotationRetainer = RotationRetainer.Attach(this);
+        _rotationRetainer.IsEnabled = false;
+        _rotationRetainer.Force = 1000f;
+        _rotationRetainer.Threshold = 2f;
     }
 
     public override void _Process(double delta)
@@ -88,6 +94,7 @@ public partial class EnemyTrapezoid : Enemy
 
         if (!IsActive)
         {
+            _rotationRetainer.IsEnabled = false;
             return;
         }
 
@@ -133,18 +140,10 @@ public partial class EnemyTrapezoid : Enemy
         var elevation = distanceToPlayer * targetElevationPerDistance;
         var elevationVector = new Vector2(0, elevation);
         
-        var preferredAngleDegrees = GlobalPosition.AngleToPoint(playerPosition - elevationVector);
+        var preferredAngle = GlobalPosition.AngleToPoint(playerPosition - elevationVector);
         
-        const float noTorqueThresholdDegrees = 2f;
-        var remainingDegrees = RadToDeg(AngleDifference(Rotation, preferredAngleDegrees));
-        if (Abs(remainingDegrees) < noTorqueThresholdDegrees)
-        {
-            return;
-        }
-
-        const float torqueByDegree = 1000f;
-        var torque = remainingDegrees * torqueByDegree;
-        ApplyTorque(torque);
+        _rotationRetainer.IsEnabled = true;
+        _rotationRetainer.RotationToRetain = preferredAngle;
     }
 
     private Vector2 GetPreferredPosition(Vector2 playerPosition)
