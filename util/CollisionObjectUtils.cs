@@ -8,7 +8,7 @@ public static class CollisionObjectUtils
     
     public static readonly Array<CollisionLayers> PierceableLayers = [
         CollisionLayers.Enemies, 
-        CollisionLayers.ProjectileBarrier,
+        CollisionLayers.SemiSolids,
         CollisionLayers.Player,
         CollisionLayers.PlayerColliderMask,
     ];

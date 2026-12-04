@@ -8,7 +8,9 @@ public partial class Shop : Node2D
     public static Shop Instance { get; private set; } = null!;
 
     private readonly List<WorldModule> _shopModules = [];
+    private readonly Vector2 _rerollButtonSpawnPosition = new(532, 1081);
     
+    private RerollButton? _rerollButton;
     private ShopBackground _background = null!;
 
     public Shop()
@@ -39,14 +41,41 @@ public partial class Shop : Node2D
     private void ShowShop()
     {
         _background.ShowBackground();
-        _background.Shown += SpawnShopModules;
+        _background.Shown += OnBackgroundFullyShown;
     }
 
     private void HideShop()
     {
-        _background.Shown -= SpawnShopModules;
+        _background.Shown -= OnBackgroundFullyShown;
         _background.HideBackground();
+        RemoveRerollButton();
         RemoveShopModules();
+    }
+
+    private void OnBackgroundFullyShown()
+    {
+        SpawnRerollButton();
+        SpawnShopModules();
+    }
+
+    private void SpawnRerollButton()
+    {
+        _rerollButton = RerollButton.Create();
+        _rerollButton.GlobalPosition = _rerollButtonSpawnPosition;
+        ShapeGame.Instance.AddChild(_rerollButton);
+        PlayerInteractableManager.Instance.RegisterInteractable(_rerollButton);
+    }
+
+    private void RemoveRerollButton()
+    {
+        if (!IsInstanceValid(_rerollButton))
+        {
+            _rerollButton = null;
+            return;
+        }
+        
+        _rerollButton.Remove();
+        _rerollButton = null;
     }
 
     private void SpawnShopModules()

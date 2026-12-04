@@ -2,37 +2,35 @@
 
 [ext_resource type="Texture2D" uid="uid://cnl8a8us611ff" path="res://systems/shop/reroll/reroll_button.png" id="1_s1lrw"]
 [ext_resource type="Texture2D" uid="uid://bltpakmy40qwx" path="res://systems/shop/reroll/reroll_arrow.png" id="2_2mr43"]
-[ext_resource type="BitMap" uid="uid://cqv8scjxxny61" path="res://systems/shop/reroll/reroll_button_bitmask.png" id="2_rp0bx"]
 [ext_resource type="Script" uid="uid://ehcjt1qn8sbk" path="res://systems/shop/reroll/RerollButton.cs" id="3_e5dm8"]
 
-[node name="RerollButton" type="TextureButton" unique_id=218782575]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -138.0
-offset_top = -125.0
-offset_right = 138.0
-offset_bottom = 125.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("1_s1lrw")
-texture_click_mask = ExtResource("2_rp0bx")
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rp0bx"]
+friction = 0.25
+bounce = 0.75
+
+[node name="RerollButton" type="RigidBody2D" unique_id=324631914]
+z_index = -1
+collision_layer = 16
+collision_mask = 490
+physics_material_override = SubResource("PhysicsMaterial_rp0bx")
+gravity_scale = 0.0
+linear_damp = 6.0
+angular_damp = 6.0
 script = ExtResource("3_e5dm8")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1278959245]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -66.0
-offset_top = -74.5
-offset_right = 66.0
-offset_bottom = 74.5
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+[node name="PlayerDetectionArea" type="Area2D" parent="." unique_id=1769154626]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="PlayerDetectionArea" unique_id=1194666235]
+visible = false
+polygon = PackedVector2Array(-72, -125, 72, -125, 144, 0, 72, 125, -72, 125, -144, 0)
+
+[node name="ButtonSprite" type="Sprite2D" parent="." unique_id=456154365]
+texture = ExtResource("1_s1lrw")
+
+[node name="ArrowSprite" type="Sprite2D" parent="." unique_id=1365158873]
 texture = ExtResource("2_2mr43")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=860382041]
+polygon = PackedVector2Array(-72, -125, 72, -125, 144, 0, 72, 125, -72, 125, -144, 0)

@@ -141,7 +141,7 @@ public abstract partial class BasicRigidBodyProjectile : RigidBody2D, ISpawnable
             return;
         }
 
-        var isWall = collisionObject2D.HasCollisionLayer(CollisionLayers.LevelWalls, CollisionLayers.ProjectileBarrier);
+        var isWall = collisionObject2D.HasCollisionLayer(CollisionLayers.LevelWalls, CollisionLayers.SemiSolids);
         if (isWall)
         {
             OnWallHit(collisionObject2D);
