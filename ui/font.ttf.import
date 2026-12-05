@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://bxlaon0gxsvq7"
-path="res://.godot/imported/default_font.ttf-fe84ad31eed000427462a7ba97e63c67.fontdata"
+path="res://.godot/imported/font.ttf-4b64a9f1ad7ba7260dbfbb5f569fcea1.fontdata"
 
 [deps]
 
-source_file="res://ui/default_font.ttf"
-dest_files=["res://.godot/imported/default_font.ttf-fe84ad31eed000427462a7ba97e63c67.fontdata"]
+source_file="res://ui/font.ttf"
+dest_files=["res://.godot/imported/font.ttf-4b64a9f1ad7ba7260dbfbb5f569fcea1.fontdata"]
 
 [params]
 
