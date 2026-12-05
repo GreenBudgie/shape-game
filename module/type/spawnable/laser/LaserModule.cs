@@ -15,10 +15,10 @@ public partial class LaserModule : SpawnableModule
 
         public static readonly LaserModuleProducer Instance = new();
 
-        public List<SpawnableStat> GetStats() => [
-            new ReloadStat { Value = 1f },
-            new LifetimeStat { Value = 1.4f },
-            new DamageStat { Value = 5f },
+        public List<SpawnableStatType> GetStats() => [
+            new ReloadStatType { Value = 1f },
+            new LifetimeStatType { Value = 1.4f },
+            new DamageStatType { Value = 5f },
         ];
 
         public ISpawnable CreateSpawnable()

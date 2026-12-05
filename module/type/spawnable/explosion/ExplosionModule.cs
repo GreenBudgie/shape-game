@@ -15,10 +15,10 @@ public partial class ExplosionModule : SpawnableModule
 
         public static readonly ExplosionModuleProducer Instance = new();
 
-        public List<SpawnableStat> GetStats() => [
-            new ReloadStat { Value = 3 },
-            new ExplosionDamageStat { Value = 10 },
-            new ExplosionRadiusStat { Value = 400 },
+        public List<SpawnableStatType> GetStats() => [
+            new ReloadStatType { Value = 3 },
+            new ExplosionDamageStatType { Value = 10 },
+            new ExplosionRadiusStatType { Value = 400 },
         ];
 
         public ISpawnable CreateSpawnable()

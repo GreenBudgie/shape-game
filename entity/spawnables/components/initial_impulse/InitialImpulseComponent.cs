@@ -13,7 +13,7 @@ public partial class InitialImpulseComponent : Component
             return;
         }
 
-        var initialSpeed = context.GetStat<SpeedStat>();
+        var initialSpeed = context.GetStat<SpeedStatType>();
         if (IsEqualApprox(initialSpeed, 0))
         {
             return;

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 public abstract partial class ModifierModule : Module
 {
 
-    public override List<SpawnableStat> GetStats()
+    public override List<SpawnableStatType> GetStats()
     {
         return CreateModifier().GetStats();
     }

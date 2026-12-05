@@ -2,6 +2,16 @@ using System.Collections.Generic;
 
 public static class ModuleTypeRegistry
 {
+    
+    static ModuleTypeRegistry()
+    {
+        //Initialize and validate DynamicString in module descriptions
+        foreach (var type in Types)
+        {
+            _ = type.Description;
+        }
+    }
+    
     // Filled automatically in Module constructor
     public static readonly List<ModuleType> Types = [];
 
@@ -26,4 +36,5 @@ public static class ModuleTypeRegistry
     public static readonly LessSpeedModuleType LessSpeed = new();
     public static readonly LaserModuleType Laser = new();
     public static readonly BoomerangModuleType Boomerang = new();
+    
 }

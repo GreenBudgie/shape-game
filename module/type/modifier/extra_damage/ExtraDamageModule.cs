@@ -16,9 +16,9 @@ public partial class ExtraDamageModule : ModifierModule
 
         public static readonly ExtraDamageModifier Instance = new();
 
-        public List<SpawnableStat> GetStats() => [
-            new DamageStat { Value = 1 },
-            new ReloadStat { Value = 0.1f },
+        public List<SpawnableStatType> GetStats() => [
+            new DamageStatType { Value = 1 },
+            new ReloadStatType { Value = 0.1f },
         ];
 
         public void Modify(SpawnableContext context)

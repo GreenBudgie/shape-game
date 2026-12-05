@@ -105,10 +105,10 @@ public class SpawnableContext(ISpawnableProducer spawnableProducer)
         }
     }
     
-    public void AddStat(SpawnableStat stat)
+    public void AddStat(SpawnableStat statType)
     {
         ValidateStatModificationAllowed();
-        _customStats.Add(stat);
+        _customStats.Add(statType);
     }
     
     public void AddStats(IEnumerable<SpawnableStat> stats)
@@ -117,47 +117,45 @@ public class SpawnableContext(ISpawnableProducer spawnableProducer)
         _customStats.AddRange(stats);
     }
     
-    public ImmutableList<TStat> GetStats<TStat>() where TStat : SpawnableStat
+    public ImmutableList<SpawnableStat> GetStats(SpawnableStatType type)
     {
         ValidateStatRetrievalAllowed();
-        return _customStats.Concat(_bakedStats).OfType<TStat>().ToImmutableList();
+        return _customStats.Concat(_bakedStats).Where(stat => stat.Type == type).ToImmutableList();
     }
 
-    private readonly Dictionary<Type, float> _calculatedStats = [];
-    private readonly Dictionary<Type, float> _calculatedStatsWithDelegated = [];
+    private readonly Dictionary<SpawnableStatType, float> _calculatedStats = [];
+    private readonly Dictionary<SpawnableStatType, float> _calculatedStatsWithDelegated = [];
     
-    public float GetStat<TStat>() where TStat : SpawnableStat
+    public float GetStat(SpawnableStatType type)
     {
-        return GetStat<TStat>(false);
+        return GetStat(type, false);
     }
     
-    public float GetStatWithDelegated<TStat>() where TStat : SpawnableStat
+    public float GetStatWithDelegated(SpawnableStatType type)
     {
-        return GetStat<TStat>(true);
+        return GetStat(type, true);
     }
     
-    private float GetStat<TStat>(bool withDelegated) where TStat : SpawnableStat
+    private float GetStat(SpawnableStatType type, bool withDelegated)
     {
         ValidateStatRetrievalAllowed();
         
-        var statType = typeof(TStat);
-        
-        if (withDelegated && _calculatedStatsWithDelegated.TryGetValue(statType, out var calculatedStatWithDelegated))
+        if (withDelegated && _calculatedStatsWithDelegated.TryGetValue(type, out var calculatedStatWithDelegated))
         {
             return calculatedStatWithDelegated;
         }
         
-        if (!withDelegated && _calculatedStats.TryGetValue(statType, out var calculatedStat))
+        if (!withDelegated && _calculatedStats.TryGetValue(type, out var calculatedStat))
         {
             return calculatedStat;
         }
         
-        var statsOfType = _customStats.Concat(_bakedStats).OfType<TStat>().ToList();
+        var statsOfType = _customStats.Concat(_bakedStats).Where(stat => stat.Type == type).ToList();
         if (withDelegated)
         {
             foreach (var delegatedContext in GetAllDelegatedContexts())
             {
-                statsOfType.AddRange(delegatedContext.GetStats<TStat>());
+                statsOfType.AddRange(delegatedContext.GetStats(type));
             }
         }
         
@@ -178,11 +176,11 @@ public class SpawnableContext(ISpawnableProducer spawnableProducer)
 
         if (withDelegated)
         {
-            _calculatedStatsWithDelegated.Add(statType, result);
+            _calculatedStatsWithDelegated.Add(type, result);
         }
         else
         {
-            _calculatedStats.Add(statType, result);
+            _calculatedStats.Add(type, result);
         }
         
         return result;

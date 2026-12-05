@@ -1,4 +1,4 @@
-public class ExplosionRadiusStat : SpawnableStat
+public class ExplosionRadiusStatType : SpawnableStatType
 {
     
     private const string IconPath = "uid://bahh717wv8wh8";

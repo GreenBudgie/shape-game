@@ -1,4 +1,4 @@
-public class BurningStat : SpawnableStat
+public class BurningStatType : SpawnableStatType
 {
     
     private const string IconPath = "uid://dmd8l5cd3ddxd";

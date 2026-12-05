@@ -15,8 +15,8 @@ public partial class TargetingModule : ModifierModule
 
         public static readonly TargetingModifier Instance = new();
         
-        public List<SpawnableStat> GetStats() => [
-            new ReloadStat { Value = 0.2f },
+        public List<SpawnableStatType> GetStats() => [
+            new ReloadStatType { Value = 0.2f },
         ];
 
         

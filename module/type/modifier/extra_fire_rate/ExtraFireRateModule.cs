@@ -15,8 +15,8 @@ public partial class ExtraFireRateModule : ModifierModule
 
         public static readonly ExtraFireRateModifier Instance = new();
 
-        public List<SpawnableStat> GetStats() => [
-            new ReloadStat { ValuePercent = -50f },
+        public List<SpawnableStatType> GetStats() => [
+            new ReloadStatType { ValuePercent = -50f },
         ];
 
         public void Modify(SpawnableContext context)

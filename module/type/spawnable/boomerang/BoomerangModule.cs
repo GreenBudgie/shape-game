@@ -15,12 +15,12 @@ public partial class BoomerangModule : SpawnableModule
 
         public static readonly BoomerangModuleProducer Instance = new();
 
-        public List<SpawnableStat> GetStats() => [
-            new DamageStat { Value = 6 },
-            new SpeedStat { Value = 3000 },
-            new ReloadStat { Value = 1f },
-            new LifetimeStat { Value = 3 },
-            new PiercingStat { Value = 4 },
+        public List<SpawnableStatType> GetStats() => [
+            new DamageStatType { Value = 6 },
+            new SpeedStatType { Value = 3000 },
+            new ReloadStatType { Value = 1f },
+            new LifetimeStatType { Value = 3 },
+            new PiercingStatType { Value = 4 },
         ];
 
         public ISpawnable CreateSpawnable()

@@ -47,8 +47,8 @@ public partial class FallingCrystal : RigidBody2D, ISpawnable
             Direction = randomDirection,
         };
 
-        context.AddStat(new SpeedStat { Value = randomSpeed });
-        context.AddStat(new LifetimeStat { Value = 10f });
+        context.AddStat(new SpeedStatType { Value = randomSpeed });
+        context.AddStat(new LifetimeStatType { Value = 10f });
 
         context.ForceSpawn();
 

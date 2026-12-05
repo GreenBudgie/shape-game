@@ -116,9 +116,9 @@ public partial class ModuleInfo : Control
         }
     }
 
-    private void AddStat(SpawnableStat stat)
+    private void AddStat(SpawnableStatType statType)
     {
-        _statsContainer.AddStat(stat);
+        _statsContainer.AddStat(statType);
     }
 
 }

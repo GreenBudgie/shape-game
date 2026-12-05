@@ -1,4 +1,4 @@
-public class DamageStat : SpawnableStat
+public class DamageStatType : SpawnableStatType
 {
     
     private const string IconPath = "uid://5nlmhh1tle03";

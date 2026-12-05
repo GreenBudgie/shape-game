@@ -46,7 +46,7 @@ public partial class Laser : Area2D, ISpawnable
             return;
         }
 
-        _damage = Context.GetStat<DamageStat>();
+        _damage = Context.GetStat<DamageStatType>();
 
         CollisionLayer = 0;
         CollisionMask = 0;
@@ -135,7 +135,7 @@ public partial class Laser : Area2D, ISpawnable
         
         ScreenShake.Instance.Shake(ShakeStrength.Low);
 
-        var impactDuration = Context.GetStat<LifetimeStat>() - DelayBeforeImpact;
+        var impactDuration = Context.GetStat<LifetimeStatType>() - DelayBeforeImpact;
         
         _tween?.Kill();
         _tween = CreateTween().SetParallel().SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Quad);

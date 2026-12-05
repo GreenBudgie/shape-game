@@ -15,11 +15,11 @@ public partial class MiniSphereModule : SpawnableModule
 
         public static readonly MiniSphereModuleProducer Instance = new();
 
-        public List<SpawnableStat> GetStats() => [
-            new DamageStat { Value = 2 },
-            new SpeedStat { Value = 2000 },
-            new ReloadStat { Value = 0.2f },
-            new LifetimeStat { Value = 1, ValueDelta = 0.1f },
+        public List<SpawnableStatType> GetStats() => [
+            new DamageStatType { Value = 2 },
+            new SpeedStatType { Value = 2000 },
+            new ReloadStatType { Value = 0.2f },
+            new LifetimeStatType { Value = 1, ValueDelta = 0.1f },
         ];
 
         public ISpawnable CreateSpawnable()

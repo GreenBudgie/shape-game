@@ -49,8 +49,8 @@ public partial class EnemyRectangleProjectilePreview : Sprite2D
         const float initialSpeed = 1500f;
         const float initialSpeedDelta = 250f;
         var speed = RandomUtils.DeltaRange(initialSpeed, initialSpeedDelta);
-        context.AddStat(new SpeedStat { Value = speed });
-        context.AddStat(new DamageStat { Value = 5 });
+        context.AddStat(new SpeedStatType { Value = speed });
+        context.AddStat(new DamageStatType { Value = 5 });
         
         context.ForceSpawn();
         QueueFree();

@@ -1,10 +1,10 @@
-public class LifetimeStat : SpawnableStat
+public class ReloadStatType : SpawnableStatType
 {
-    private const string IconPath = "uid://cdwaf3usia8nn";
+    private const string IconPath = "uid://oxosftrf543w";
 
     private static readonly Texture2D StatIcon = GD.Load<Texture2D>(IconPath);
 
-    public override string Name => "lifetime";
+    public override string Name => "reload";
 
     public override Texture2D Icon => StatIcon;
 

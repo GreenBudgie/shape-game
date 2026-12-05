@@ -15,8 +15,8 @@ public partial class IgnitionModule : ModifierModule
 
         public static readonly IgnitionModifier Instance = new();
 
-        public List<SpawnableStat> GetStats() => [
-            new BurningStat { Value = 5 },
+        public List<SpawnableStatType> GetStats() => [
+            new BurningStatType { Value = 5 },
         ];
 
         public void Modify(SpawnableContext context)

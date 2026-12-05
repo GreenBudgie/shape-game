@@ -16,9 +16,9 @@ public partial class PiercingModule : ModifierModule
 
         public static readonly PiercingModifier Instance = new();
 
-        public List<SpawnableStat> GetStats() => [
-            new PiercingStat { Value = 1 },
-            new ReloadStat { Value = 0.2f },
+        public List<SpawnableStatType> GetStats() => [
+            new PiercingStatType { Value = 1 },
+            new ReloadStatType { Value = 0.2f },
         ];
 
         public void Modify(SpawnableContext context)

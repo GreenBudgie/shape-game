@@ -1,4 +1,4 @@
-public class PiercingStat : SpawnableStat
+public class PiercingStatType : SpawnableStatType
 {
     
     private const string IconPath = "uid://c216uw8unddjj";

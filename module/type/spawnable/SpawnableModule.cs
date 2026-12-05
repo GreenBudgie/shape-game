@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 public abstract partial class SpawnableModule : Module
 {
-    public override List<SpawnableStat> GetStats()
+    public override List<SpawnableStatType> GetStats()
     {
         return CreateProducer().GetStats();
     }

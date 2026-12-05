@@ -9,6 +9,7 @@ public static class DynamicStringFunctionRegistry
     static DynamicStringFunctionRegistry()
     {
         RegisterFunction(new CrystalDynamicStringFunction());
+        RegisterFunction(new StatDynamicStringFunction());
     }
         
     public static DynamicStringFunction GetFunctionByName(string name)

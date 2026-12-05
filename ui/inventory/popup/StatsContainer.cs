@@ -1,12 +1,12 @@
 public partial class StatsContainer : GridContainer
 {
 
-    public void AddStat(SpawnableStat stat)
+    public void AddStat(SpawnableStatType statType)
     {
-        var presentation = StatPresentation.Create(stat);
+        var presentation = StatPresentation.Create(statType);
         AddChild(presentation);
 
-        var value = StatValue.Create(stat);
+        var value = StatValue.Create(statType);
         AddChild(value);
     }
 

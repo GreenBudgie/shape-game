@@ -78,8 +78,8 @@
             Direction = impulse.Normalized(),
         };
  
-        context.AddStat(new SpeedStat { Value = impulseLength });
-        context.AddStat(new DamageStat { Value = 2 });
+        context.AddStat(new SpeedStatType { Value = impulseLength });
+        context.AddStat(new DamageStatType { Value = 2 });
         
         context.ForceSpawn();
 

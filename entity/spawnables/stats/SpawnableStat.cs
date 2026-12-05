@@ -1,15 +1,11 @@
 using System.Globalization;
 using System.Text;
 
-public abstract class SpawnableStat
+public class SpawnableStat(SpawnableStatType type)
 {
-
-    public abstract string Name { get; }
     
-    public abstract Texture2D Icon { get; }
+    public SpawnableStatType Type => type;
     
-    public virtual string ValuePostfix => "";
-
     /// <summary>
     /// Plain additive stat value, +N or -N 
     /// </summary>
@@ -71,9 +67,9 @@ public abstract class SpawnableStat
             result.Append('x').Append(FormatValue(ValueMult));
         }
 
-        if (Value != 0 && ValuePostfix != "")
+        if (Value != 0 && Type.ValuePostfix != "")
         {
-            result.Append(' ').Append(ValuePostfix);
+            result.Append(' ').Append(Type.ValuePostfix);
         }
 
         return result.ToString();

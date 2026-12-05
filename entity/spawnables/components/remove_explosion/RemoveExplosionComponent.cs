@@ -19,12 +19,12 @@ public partial class RemoveExplosionComponent : Component
             OriginalSource = Spawnable.Context.OriginalSource,
         };
 
-        explosionContext.AddStats(Spawnable.Context.GetStats<ExplosionDamageStat>());
-        explosionContext.AddStats(Spawnable.Context.GetStats<ExplosionRadiusStat>());
+        explosionContext.AddStats(Spawnable.Context.GetStats<ExplosionDamageStatType>());
+        explosionContext.AddStats(Spawnable.Context.GetStats<ExplosionRadiusStatType>());
 
         if (FuseTime > 0)
         {
-            explosionContext.AddStat(new LifetimeStat { Value = FuseTime });
+            explosionContext.AddStat(new LifetimeStatType { Value = FuseTime });
         }
 
         explosionContext.ForceSpawn();

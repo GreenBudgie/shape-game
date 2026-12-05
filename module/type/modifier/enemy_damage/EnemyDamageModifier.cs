@@ -2,14 +2,14 @@ using System.Collections.Generic;
 
 public class EnemyDamageModifier(float additionalDamagePercent) : ISpawnableModifier
 {
-    public List<SpawnableStat> GetStats()
+    public List<SpawnableStatType> GetStats()
     {
         if (additionalDamagePercent == 0)
         {
             return [];
         }
 
-        return [new DamageStat { ValuePercent = additionalDamagePercent }];
+        return [new DamageStatType { ValuePercent = additionalDamagePercent }];
     }
 
     public void Modify(SpawnableContext context)

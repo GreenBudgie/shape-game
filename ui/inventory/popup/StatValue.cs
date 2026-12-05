@@ -3,10 +3,10 @@ public partial class StatValue : Label
     
     private static readonly PackedScene Scene = GD.Load<PackedScene>("uid://dnqq1umhkun6x");
 
-    public static StatValue Create(SpawnableStat stat)
+    public static StatValue Create(SpawnableStatType statType)
     {
         var node = Scene.Instantiate<StatValue>();
-        node.Text = stat.Formatted();
+        node.Text = statType.Formatted();
         return node;
     }
     

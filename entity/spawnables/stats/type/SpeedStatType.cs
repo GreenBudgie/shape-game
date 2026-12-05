@@ -1,4 +1,4 @@
-public class SpeedStat : SpawnableStat
+public class SpeedStatType : SpawnableStatType
 {
     
     private const string IconPath = "uid://jen4xqupa4bn";

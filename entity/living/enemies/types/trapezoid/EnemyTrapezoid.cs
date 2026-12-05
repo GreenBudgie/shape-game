@@ -74,8 +74,8 @@ public partial class EnemyTrapezoid : Enemy
         };
 
         var speed = Max(minSpeed, distanceToPlayer * speedFactor);
-        context.AddStat(new SpeedStat { Value = speed });
-        context.AddStat(new DamageStat { Value = 2 });
+        context.AddStat(new SpeedStatType { Value = speed });
+        context.AddStat(new DamageStatType { Value = 2 });
         
         context.ForceSpawn();
         

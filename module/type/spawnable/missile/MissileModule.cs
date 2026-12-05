@@ -15,13 +15,13 @@ public partial class MissileModule : SpawnableModule
 
         public static readonly MissileModuleProducer Instance = new();
 
-        public List<SpawnableStat> GetStats() => [
-            new DamageStat { Value = 3 },
-            new ExplosionDamageStat { Value = 5 },
-            new ExplosionRadiusStat { Value = 200 },
-            new SpeedStat { Value = 500 },
-            new ReloadStat { Value = 1f },
-            new LifetimeStat { Value = 4 },
+        public List<SpawnableStatType> GetStats() => [
+            new DamageStatType { Value = 3 },
+            new ExplosionDamageStatType { Value = 5 },
+            new ExplosionRadiusStatType { Value = 200 },
+            new SpeedStatType { Value = 500 },
+            new ReloadStatType { Value = 1f },
+            new LifetimeStatType { Value = 4 },
         ];
 
         public ISpawnable CreateSpawnable()
