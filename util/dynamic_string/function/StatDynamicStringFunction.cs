@@ -8,6 +8,6 @@ public class StatDynamicStringFunction : DynamicStringFunction
     {
         var type = StatTypeRegistry.GetByName(parameter!);
         var typeIconPath = type.Icon.ResourcePath;
-        return $"[img]{typeIconPath}[/img]";
+        return $"[img valign=center width=1em]{typeIconPath}[/img]";
     }
 }

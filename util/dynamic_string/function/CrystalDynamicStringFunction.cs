@@ -6,6 +6,6 @@ public class CrystalDynamicStringFunction : DynamicStringFunction
     
     public override string Evaluate(string? parameter, string? text)
     {
-        return "[img]uid://3ir7ic650er4[/img]";
+        return "[img valign=center width=1em]uid://3ir7ic650er4[/img]";
     }
 }

@@ -27,7 +27,7 @@ public static partial class DynamicStringFunctionEvaluator
 
         var processedString = FunctionDetectionRegex.Replace(
             rawString,
-            match => EvaluateFunction(match.Groups[0].Value)
+            match => EvaluateFunction(match.Groups[1].Value)
         );
         
         return EvaluateFunctions(processedString);
