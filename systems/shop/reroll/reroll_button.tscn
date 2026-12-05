@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cnl8a8us611ff" path="res://systems/shop/reroll/reroll_button.png" id="1_s1lrw"]
 [ext_resource type="Texture2D" uid="uid://bltpakmy40qwx" path="res://systems/shop/reroll/reroll_arrow.png" id="2_2mr43"]
 [ext_resource type="Script" uid="uid://ehcjt1qn8sbk" path="res://systems/shop/reroll/RerollButton.cs" id="3_e5dm8"]
+[ext_resource type="Texture2D" uid="uid://3ir7ic650er4" path="res://ui/game/crystal.png" id="4_e5dm8"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rp0bx"]
 friction = 0.25
@@ -34,3 +35,21 @@ texture = ExtResource("2_2mr43")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=860382041]
 polygon = PackedVector2Array(-72, -125, 72, -125, 144, 0, 72, 125, -72, 125, -144, 0)
+
+[node name="PriceContainer" type="HBoxContainer" parent="." unique_id=33026083]
+offset_left = -263.0
+offset_top = 149.0
+offset_right = 263.0
+offset_bottom = 215.0
+alignment = 1
+metadata/_edit_group_ = true
+
+[node name="PriceLabel" type="Label" parent="PriceContainer" unique_id=1808330228]
+modulate = Color(0.95686275, 0.9098039, 0.4862745, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "123"
+
+[node name="CrystalIcon" type="TextureRect" parent="PriceContainer" unique_id=1655896785]
+layout_mode = 2
+texture = ExtResource("4_e5dm8")

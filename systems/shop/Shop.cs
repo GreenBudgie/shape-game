@@ -4,8 +4,11 @@ using System.Linq;
 public partial class Shop : Node2D
 {
     private const int NumberOfModules = 3;
+    private const float InflationPerLevelPercent = 25;
     
     public static Shop Instance { get; private set; } = null!;
+
+    public float InflationPercent = 0;
 
     private readonly List<WorldModule> _shopModules = [];
     private readonly Vector2 _rerollButtonSpawnPosition = new(532, 1081);
@@ -32,6 +35,11 @@ public partial class Shop : Node2D
         SpawnShopModules();
     }
 
+    public int GetCostWithInflation(float cost)
+    {
+        return RoundToInt(cost * (1 + InflationPercent / 100f));
+    }
+
     private void OnPhaseChanged(GamePhase phase)
     {
         if (phase == GamePhase.Shop)
@@ -46,6 +54,11 @@ public partial class Shop : Node2D
 
     private void ShowShop()
     {
+        if (LevelManager.Instance.Level?.Number != 1)
+        {
+            InflationPercent += InflationPerLevelPercent;
+        }
+        
         _background.ShowBackground();
         _background.Shown += OnBackgroundFullyShown;
     }

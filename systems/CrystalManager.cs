@@ -86,4 +86,9 @@ public partial class CrystalManager : Node
         }
     }
 
+    public bool HasCrystals(int amount)
+    {
+        return Crystals >= amount;
+    }
+
 }

@@ -21,8 +21,8 @@ public partial class LevelManager : Node
     private bool _isLevelEnding;
     private double _timeToEndLevel;
 
-    private bool _spawnEnemies = false;
-    private bool _levelProgress = false;
+    private bool _spawnEnemies = true;
+    private bool _levelProgress = true;
 
     public LevelManager()
     {

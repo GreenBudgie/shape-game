@@ -101,7 +101,7 @@ public partial class WorldModule : PlayerInteractable
         _priceContainer.Visible = false;
         
         _priceLabel = GetNode<Label>("PriceContainer/PriceLabel");
-        _priceLabel.Text = Module.Type.Price.ToString();
+        _priceLabel.Text = GetActualPrice().ToString();
 
         Modulate = Colors.Transparent;
         Scale = new Vector2(1.2f, 1.2f);
@@ -119,6 +119,11 @@ public partial class WorldModule : PlayerInteractable
         _rotationRetainer.IsEnabled = false;
         _rotationRetainer.Force = 10000f;
         _rotationRetainer.Threshold = 0;
+    }
+
+    private int GetActualPrice()
+    {
+        return Shop.Instance.GetCostWithInflation(Module.Type.Price);
     }
 
     private void OnAnyScreenOpen()
