@@ -6,6 +6,8 @@ public class StatDynamicStringFunction : DynamicStringFunction
     
     public override string Evaluate(string? parameter, string? text)
     {
-        throw new System.NotImplementedException();
+        var type = StatTypeRegistry.GetByName(parameter!);
+        var typeIconPath = type.Icon.ResourcePath;
+        return $"[img]{typeIconPath}[/img]";
     }
 }

@@ -10,6 +10,7 @@ public static class DynamicStringFunctionRegistry
     {
         RegisterFunction(new CrystalDynamicStringFunction());
         RegisterFunction(new StatDynamicStringFunction());
+        RegisterFunction(new ColorDynamicStringFunction());
     }
         
     public static DynamicStringFunction GetFunctionByName(string name)

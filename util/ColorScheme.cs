@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 public static class ColorScheme
 {
     
@@ -10,5 +12,18 @@ public static class ColorScheme
     public static readonly Color Orange = new("#FF9F4F");
     public static readonly Color DarkOrange = new("#2A1F17");
     public static readonly Color Yellow = new("#F4E87C");
-    
+
+    public static readonly Dictionary<string, Color> Colors = new()
+    {
+        { "red", Red },
+        { "light_green", LightGreen },
+        { "light_blue", LightBlue },
+        { "blue", Blue },
+        { "purple", Purple },
+        { "light_blue_green", LightBlueGreen },
+        { "orange", Orange },
+        { "dark_orange", DarkOrange },
+        { "yellow", Yellow }
+    };
+
 }

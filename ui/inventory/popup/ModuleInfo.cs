@@ -46,8 +46,6 @@ public partial class ModuleInfo : Control
         _description.Text = _module.Type.Description;
         
         AddStats();
-  
-        var a = "{color(orange):{shake()}} {stat:damage} for every {rarity:common=} module {shake:hello world}";
 
         Scale = Vector2.Zero;
         PlayScaleEffect(finalScale: 1, xDuration: 0.1f, yDuration: 0.2f);

@@ -81,7 +81,7 @@ public static partial class DynamicStringFunctionEvaluator
     private static string? ExtractText(string rawFunction, DynamicStringFunction function, Match match)
     {
         var textGroup = match.Groups["text"];
-        if (!function.HasParameter)
+        if (!function.HasText)
         {
             if (textGroup.Success)
             {
