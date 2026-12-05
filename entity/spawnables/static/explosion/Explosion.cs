@@ -35,13 +35,13 @@ public partial class Explosion : ShapeCast2D, ISpawnable
 
     public void Prepare(SpawnableContext context)
     {
-        _radius = Context.GetStat<ExplosionRadiusStatType>();
+        _radius = Context.GetStat(StatTypeRegistry.ExplosionRadius);
         var circleShape = (CircleShape2D)Shape;
         circleShape.Radius = _radius;
         
-        _damage = Context.GetStat<ExplosionDamageStatType>();
+        _damage = Context.GetStat(StatTypeRegistry.ExplosionDamage);
         
-        _fuseTimeSeconds = Context.GetStat<LifetimeStatType>();
+        _fuseTimeSeconds = Context.GetStat(StatTypeRegistry.Lifetime);
         IsInstant = _fuseTimeSeconds <= 0;
         ExplosionRadiusPreview.Create(this);
     }

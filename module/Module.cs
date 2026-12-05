@@ -9,7 +9,7 @@ public abstract partial class Module : Node, IStatsAware
         ShapeGame.Instance.AddChild(this);
     }
 
-    public abstract List<SpawnableStatType> GetStats();
+    public abstract List<SpawnableStat> GetStats();
 
     public abstract ModuleType Type { get; }
 

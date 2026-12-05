@@ -19,8 +19,8 @@ public partial class MassiveShotModule : ModifierModule
         
         public static readonly MassiveShotModifier Instance = new();
 
-        public List<SpawnableStatType> GetStats() => [
-            new DamageStatType { ValuePercent = 40f },
+        public List<SpawnableStat> GetStats() => [
+            new(StatTypeRegistry.Damage) { ValuePercent = 40f },
         ];
 
         public void Modify(SpawnableContext context)

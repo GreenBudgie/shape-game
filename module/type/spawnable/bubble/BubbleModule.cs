@@ -15,11 +15,11 @@ public partial class BubbleModule : SpawnableModule
 
         public static readonly BubbleModuleProducer Instance = new();
 
-        public List<SpawnableStatType> GetStats() => [
-            new DamageStatType { Value = 0.5f },
-            new SpeedStatType { Value = 1000 },
-            new ReloadStatType { Value = 0.08f },
-            new LifetimeStatType { Value = 0.8f, ValueDelta = 0.15f },
+        public List<SpawnableStat> GetStats() => [
+            new(StatTypeRegistry.Damage) { Value = 0.5f },
+            new(StatTypeRegistry.Speed) { Value = 1000 },
+            new(StatTypeRegistry.Reload) { Value = 0.08f },
+            new(StatTypeRegistry.Lifetime) { Value = 0.8f, ValueDelta = 0.15f },
         ];
 
         public ISpawnable CreateSpawnable()

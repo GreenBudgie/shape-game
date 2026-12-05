@@ -15,11 +15,11 @@ public partial class YinYangModule : SpawnableModule
 
         public static readonly YinYangModuleProducer Instance = new();
 
-        public List<SpawnableStatType> GetStats() => [
-            new DamageStatType { Value = 2 },
-            new LifetimeStatType { Value = 10 },
-            new ReloadStatType { Value = 0.5f },
-            new SpeedStatType { Value = 800 },
+        public List<SpawnableStat> GetStats() => [
+            new(StatTypeRegistry.Damage) { Value = 2 },
+            new(StatTypeRegistry.Lifetime) { Value = 10 },
+            new(StatTypeRegistry.Reload) { Value = 0.5f },
+            new(StatTypeRegistry.Speed) { Value = 800 },
         ];
 
         public ISpawnable CreateSpawnable()

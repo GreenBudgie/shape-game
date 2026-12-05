@@ -15,11 +15,11 @@ public partial class BoltModule : SpawnableModule
 
         public static readonly BoltModuleProducer Instance = new();
 
-        public List<SpawnableStatType> GetStats() => [
-            new DamageStatType { Value = 5 },
-            new SpeedStatType { Value = 3000 },
-            new ReloadStatType { Value = 0.6f },
-            new LifetimeStatType { Value = 4 },
+        public List<SpawnableStat> GetStats() => [
+            new(StatTypeRegistry.Damage) { Value = 5 },
+            new(StatTypeRegistry.Speed) { Value = 3000 },
+            new(StatTypeRegistry.Reload) { Value = 0.6f },
+            new(StatTypeRegistry.Lifetime) { Value = 4 },
         ];
 
         public ISpawnable CreateSpawnable()

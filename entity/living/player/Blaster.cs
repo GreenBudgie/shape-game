@@ -110,7 +110,7 @@ public partial class Blaster : Node
     {
         context.ForceSpawn();
 
-        var reload = context.GetStatWithDelegated<ReloadStatType>();
+        var reload = context.GetStatWithDelegated(StatTypeRegistry.Reload);
         Delay += Max(reload, MinDelay);
     }
 

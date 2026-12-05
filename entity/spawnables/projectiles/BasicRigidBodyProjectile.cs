@@ -150,7 +150,7 @@ public abstract partial class BasicRigidBodyProjectile : RigidBody2D, ISpawnable
 
         if (collisionObject2D is Entity entity)
         {
-            var damage = Context.GetStat<DamageStatType>();
+            var damage = Context.GetStat(StatTypeRegistry.Damage);
             entity.HealthController.Damage(DamageSource.Projectile, damage);
             var entityDamagedEvent = new EntityDamagedEvent(entity, damage);
             EntityDamaged?.Invoke(entityDamagedEvent);
@@ -178,7 +178,7 @@ public abstract partial class BasicRigidBodyProjectile : RigidBody2D, ISpawnable
 
     private void SetupPiercing()
     {
-        ObstaclesToPierce = RoundToInt(Context.GetStat<PiercingStatType>());
+        ObstaclesToPierce = RoundToInt(Context.GetStat(StatTypeRegistry.Piercing));
         
         if (ObstaclesToPierce <= 0)
         {
@@ -270,7 +270,7 @@ public abstract partial class BasicRigidBodyProjectile : RigidBody2D, ISpawnable
 
         if (collisionObject2D is Entity entity)
         {
-            entity.HealthController.Damage(DamageSource.Projectile, Context.GetStat<DamageStatType>());
+            entity.HealthController.Damage(DamageSource.Projectile, Context.GetStat(StatTypeRegistry.Damage));
         }
 
         OnWallHit(collisionObject2D);

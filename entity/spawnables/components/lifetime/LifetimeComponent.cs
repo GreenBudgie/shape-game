@@ -9,7 +9,7 @@ public partial class LifetimeComponent : Component
         var lifetimeTimer = new Timer();
         lifetimeTimer.OneShot = true;
         lifetimeTimer.Autostart = true;
-        lifetimeTimer.WaitTime = context.GetStat<LifetimeStatType>();
+        lifetimeTimer.WaitTime = context.GetStat(StatTypeRegistry.Lifetime);
         
         lifetimeTimer.Timeout += spawnable.Remove;
         

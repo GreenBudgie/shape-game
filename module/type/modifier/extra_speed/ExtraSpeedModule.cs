@@ -15,8 +15,8 @@ public partial class ExtraSpeedModule : ModifierModule
 
         public static readonly ExtraSpeedModifier Instance = new();
 
-        public List<SpawnableStatType> GetStats() => [
-            new SpeedStatType { ValueMult = 2f },
+        public List<SpawnableStat> GetStats() => [
+            new(StatTypeRegistry.Speed) { ValueMult = 2f },
         ];
 
         public void Modify(SpawnableContext context)

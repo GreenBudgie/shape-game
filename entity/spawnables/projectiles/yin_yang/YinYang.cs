@@ -38,7 +38,7 @@ public partial class YinYang : Node2D, ISpawnable
     public override void _Ready()
     {
         _direction = Context.Direction;
-        _speed = Context.GetStat<SpeedStatType>();
+        _speed = Context.GetStat(StatTypeRegistry.Speed);
         _rotationSpeed = (float)GD.RandRange(RotationSpeedMin, RotationSpeedMax) * RandomUtils.RandomSign();
 
         _yinFollowTarget = GetNode<Node2D>("YinFollowTarget");
@@ -104,7 +104,7 @@ public partial class YinYang : Node2D, ISpawnable
         Node2D followTarget
     ) : ISpawnableProducer
     {
-        public List<SpawnableStatType> GetStats() => parentProducer.GetStats();
+        public List<SpawnableStat> GetStats() => parentProducer.GetStats();
 
         public ISpawnable CreateSpawnable()
         {

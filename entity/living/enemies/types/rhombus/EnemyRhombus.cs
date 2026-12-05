@@ -149,9 +149,9 @@
         
         const float initialSpeed = 2000f;
         const float lifetimeSeconds = 4;
-        context.AddStat(new SpeedStatType { Value = initialSpeed });
-        context.AddStat(new LifetimeStatType { Value = lifetimeSeconds });
-        context.AddStat(new DamageStatType { Value = 3 });
+        context.AddStat(new(StatTypeRegistry.Speed) { Value = initialSpeed });
+        context.AddStat(new(StatTypeRegistry.Lifetime) { Value = lifetimeSeconds });
+        context.AddStat(new(StatTypeRegistry.Damage) { Value = 3 });
         
         context.ForceSpawn();
     }

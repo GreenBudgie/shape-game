@@ -15,8 +15,8 @@ public partial class LessSpeedModule : ModifierModule
 
         public static readonly LessSpeedModifier Instance = new();
 
-        public List<SpawnableStatType> GetStats() => [
-            new SpeedStatType { ValueMult = 0.5f },
+        public List<SpawnableStat> GetStats() => [
+            new(StatTypeRegistry.Speed) { ValueMult = 0.5f },
         ];
 
         public void Modify(SpawnableContext context)

@@ -16,7 +16,7 @@ public partial class IgnitionComponent : Component
 
     private void OnEntityDamaged(EntityDamagedEvent @event)
     {
-        var burningSeconds = Spawnable.Context.GetStat<BurningStatType>();
+        var burningSeconds = Spawnable.Context.GetStat(StatTypeRegistry.Burning);
         if (burningSeconds > 0)
         {
             @event.Entity.EffectController.AddEffect(EntityEffectTypeRegistry.Burning, burningSeconds);

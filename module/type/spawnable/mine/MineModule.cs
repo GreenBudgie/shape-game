@@ -15,12 +15,12 @@ public partial class MineModule : SpawnableModule
 
         public static readonly MineModuleProducer Instance = new();
 
-        public List<SpawnableStatType> GetStats() => [
-            new SpeedStatType { Value = 5000 },
-            new ReloadStatType { Value = 3 },
-            new ExplosionDamageStatType { Value = 10 },
-            new ExplosionRadiusStatType { Value = 400 },
-            new LifetimeStatType { Value = 0.5f },
+        public List<SpawnableStat> GetStats() => [
+            new(StatTypeRegistry.Speed) { Value = 5000 },
+            new(StatTypeRegistry.Reload) { Value = 3 },
+            new(StatTypeRegistry.ExplosionDamage) { Value = 10 },
+            new(StatTypeRegistry.ExplosionRadius) { Value = 400 },
+            new(StatTypeRegistry.Lifetime) { Value = 0.5f },
         ];
 
         public ISpawnable CreateSpawnable()

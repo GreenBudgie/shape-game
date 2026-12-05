@@ -15,9 +15,9 @@ public partial class BarrierModule : SpawnableModule
 
         public static readonly BarrierModuleProducer Instance = new();
 
-        public List<SpawnableStatType> GetStats() => [
-            new LifetimeStatType { Value = 10 },
-            new ReloadStatType { Value = 2 },
+        public List<SpawnableStat> GetStats() => [
+            new(StatTypeRegistry.Lifetime) { Value = 10 },
+            new(StatTypeRegistry.Reload) { Value = 2 },
         ];
 
         public ISpawnable CreateSpawnable()

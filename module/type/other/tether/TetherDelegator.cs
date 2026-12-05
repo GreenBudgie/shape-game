@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 public class TetherDelegator : ISpawnableContextLifecycleDelegator
 {
-    public List<SpawnableStatType> GetStats() => [];
+    public List<SpawnableStat> GetStats() => [];
 
     public void DelegateLifecycle(SpawnableContext context, SpawnableContext targetContext)
     {
