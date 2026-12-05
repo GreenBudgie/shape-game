@@ -9,7 +9,7 @@ public class ExtraDamageModuleType : ModifierModuleType
 
     public override string Name => "Extra Damage";
 
-    public override string Description => "Provides additional damage at the cost of reload time";
+    public override DynamicString Description => "Provides additional damage at the cost of reload time";
 
     public override int Price => 8;
 

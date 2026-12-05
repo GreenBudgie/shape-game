@@ -5,21 +5,23 @@
 public class DynamicString
 {
 
-    private string _rawString;
+    public readonly string Result;
 
     public DynamicString(string rawString)
     {
-        _rawString = rawString;
+        Result = Evaluate(rawString);
     }
 
     /// <summary>
     /// Evaluates all the functions and returns plain text containing BBCode for RichTextLabel
     /// </summary>
-    public string Evaluate()
+    private string Evaluate(string rawString)
     {
-        return DynamicStringFunctionEvaluator.EvaluateFunctions(_rawString);
+        return DynamicStringFunctionEvaluator.EvaluateFunctions(rawString);
     }
     
     public static implicit operator DynamicString(string from) => new(from);
+    
+    public static implicit operator string(DynamicString from) => from.Result;
     
 }

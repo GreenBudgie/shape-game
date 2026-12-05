@@ -7,7 +7,7 @@ public class MineModuleType : SpawnableModuleType
 
     public override string Name => "Mine";
 
-    public override string Description => "A mine";
+    public override DynamicString Description => "A mine";
 
     public override int Price => 15;
 

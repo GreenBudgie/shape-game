@@ -7,7 +7,7 @@ public class BoomerangModuleType : SpawnableModuleType
 
     public override string Name => "Boomerang";
 
-    public override string Description => "Piercing projectile that flies back at you. But, maybe, you better not catch it...";
+    public override DynamicString Description => "Piercing projectile that flies back at you. But, maybe, you better not catch it...";
 
     public override int Price => 10;
 

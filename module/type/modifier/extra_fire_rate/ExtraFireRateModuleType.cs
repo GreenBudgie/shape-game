@@ -9,7 +9,7 @@ public class ExtraFireRateModuleType : ModifierModuleType
 
     public override string Name => "Extra Fire Rate";
 
-    public override string Description => "Increases fire rate";
+    public override DynamicString Description => "Increases fire rate";
 
     public override int Price => 10;
 

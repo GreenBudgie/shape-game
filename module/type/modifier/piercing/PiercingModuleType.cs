@@ -9,7 +9,7 @@ public class PiercingModuleType : ModifierModuleType
 
     public override string Name => "Piercing";
 
-    public override string Description => "The projectile pierces +1 additional enemy";
+    public override DynamicString Description => "The projectile pierces +1 additional enemy";
 
     public override int Price => 15;
 

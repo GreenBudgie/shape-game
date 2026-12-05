@@ -14,7 +14,7 @@ public abstract class ModuleType
     
     public abstract string Name { get; }
 
-    public abstract string Description { get; }
+    public abstract DynamicString Description { get; }
     
     public abstract int Price { get; }
     

@@ -9,7 +9,7 @@ public class TetherModuleType : DelegatorModuleType
 
     public override string Name => "Tether";
 
-    public override string Description => "Makes two projectiles tethered";
+    public override DynamicString Description => "Makes two projectiles tethered";
 
     public override int Price => 15;
 

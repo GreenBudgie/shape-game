@@ -9,7 +9,7 @@ public class IgnitionModuleType : ModifierModuleType
 
     public override string Name => "Ignition";
 
-    public override string Description => "Sets enemies on fire!";
+    public override DynamicString Description => "Sets enemies on fire!";
 
     public override int Price => 10;
 

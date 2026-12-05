@@ -14,11 +14,6 @@
 public abstract class DynamicStringFunction
 {
 
-    public DynamicStringFunction()
-    {
-        DynamicStringFunctionRegistry.RegisterFunction(this);
-    }
-    
     public abstract string Name { get; }
     public abstract bool HasParameter { get; }
     public abstract bool HasText { get; }

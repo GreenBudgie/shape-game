@@ -9,7 +9,7 @@ public class TargetingModuleType : ModifierModuleType
 
     public override string Name => "Targeting";
 
-    public override string Description => "Selects the nearest enemy and accelerates the projectile towards it";
+    public override DynamicString Description => "Selects the nearest enemy and accelerates the projectile towards it";
 
     public override int Price => 15;
 

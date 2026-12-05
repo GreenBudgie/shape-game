@@ -9,7 +9,7 @@ public class EnemyDamageModuleType : ModifierModuleType
 
     public override string Name => "Enemy Damage";
 
-    public override string Description => "+1% damage for every destroyed enemy";
+    public override DynamicString Description => "+1% damage for every destroyed enemy";
 
     public override int Price => 8;
 

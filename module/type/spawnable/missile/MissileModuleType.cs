@@ -6,7 +6,7 @@ public partial class MissileModuleType : SpawnableModuleType
 
     public override string Name => "Missile";
 
-    public override string Description => "An auto-targeting, explosive projectile";
+    public override DynamicString Description => "An auto-targeting, explosive projectile";
 
     public override int Price => 8;
 

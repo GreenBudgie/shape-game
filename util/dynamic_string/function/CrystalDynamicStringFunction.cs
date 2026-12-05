@@ -6,6 +6,6 @@ public class CrystalDynamicStringFunction : DynamicStringFunction
     
     public override string Evaluate(string? parameter, string? text)
     {
-        throw new System.NotImplementedException();
+        return "[img]uid://3ir7ic650er4[/img]";
     }
 }

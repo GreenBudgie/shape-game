@@ -7,7 +7,7 @@ public class YinYangModuleType : SpawnableModuleType
 
     public override string Name => "Yin-Yang";
 
-    public override string Description => "A group of projectiles in perfect balance. Until one of them is destroyed...";
+    public override DynamicString Description => "A group of projectiles in perfect balance. Until one of them is destroyed...";
 
     public override int Price => 5;
 

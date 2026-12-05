@@ -9,7 +9,7 @@ public class MassiveShotModuleType : ModifierModuleType
 
     public override string Name => "Massive Shot";
 
-    public override string Description => "Makes projectile heavier while increasing its damage";
+    public override DynamicString Description => "Makes projectile heavier while increasing its damage";
 
     public override int Price => 10;
 

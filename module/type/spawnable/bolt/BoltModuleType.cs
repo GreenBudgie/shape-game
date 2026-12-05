@@ -7,7 +7,7 @@ public class BoltModuleType : SpawnableModuleType
 
     public override string Name => "Bolt";
 
-    public override string Description => "Fast and precise projectile. Very reliable!";
+    public override DynamicString Description => "Fast and precise projectile. Very reliable!";
 
     public override int Price => 5;
 

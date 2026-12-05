@@ -7,7 +7,7 @@ public class MiniSphereModuleType : SpawnableModuleType
 
     public override string Name => "Mini Sphere";
 
-    public override string Description => "Many short-lived and inaccurate projectiles";
+    public override DynamicString Description => "Many short-lived and inaccurate projectiles";
 
     public override int Price => 5;
 

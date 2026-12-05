@@ -9,7 +9,7 @@ public class ExtraSpeedModuleType : ModifierModuleType
 
     public override string Name => "Extra Speed";
 
-    public override string Description => "Doubles projectile speed";
+    public override DynamicString Description => "Doubles projectile speed";
 
     public override int Price => 10;
 

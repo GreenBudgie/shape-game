@@ -7,7 +7,7 @@ public class LaserModuleType : SpawnableModuleType
 
     public override string Name => "Laser";
 
-    public override string Description => "Fires a laser beam";
+    public override DynamicString Description => "Fires a laser beam";
 
     public override int Price => 10;
 

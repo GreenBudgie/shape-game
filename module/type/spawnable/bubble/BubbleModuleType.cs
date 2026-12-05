@@ -7,7 +7,7 @@ public class BubbleModuleType : SpawnableModuleType
 
     public override string Name => "Bubbles";
 
-    public override string Description => "Soap bubbles. They actually can damage!";
+    public override DynamicString Description => "Soap bubbles. They actually can damage!";
 
     public override int Price => 4;
 

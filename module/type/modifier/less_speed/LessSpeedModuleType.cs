@@ -9,7 +9,7 @@ public class LessSpeedModuleType : ModifierModuleType
 
     public override string Name => "Less Speed";
 
-    public override string Description => "Halves projectile speed";
+    public override DynamicString Description => "Halves projectile speed";
 
     public override int Price => 10;
 

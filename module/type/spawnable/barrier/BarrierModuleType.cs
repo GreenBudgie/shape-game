@@ -7,7 +7,7 @@ public class BarrierModuleType : SpawnableModuleType
 
     public override string Name => "Barrier";
 
-    public override string Description => "Generates a projectile barrier in front of the player";
+    public override DynamicString Description => "Generates a projectile barrier in front of the player";
 
     public override int Price => 15;
 

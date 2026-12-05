@@ -7,7 +7,7 @@ public class ExplosionModuleType : SpawnableModuleType
 
     public override string Name => "Explosion";
 
-    public override string Description => "An instant-trigger explosion!";
+    public override DynamicString Description => "An instant-trigger explosion!";
 
     public override int Price => 15;
 
