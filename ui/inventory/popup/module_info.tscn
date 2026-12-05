@@ -60,6 +60,15 @@ bbcode_enabled = true
 text = "[b]Title[/b]"
 fit_content = true
 
+[node name="Rarity" type="RichTextLabel" parent="PanelContainer/MarginContainer/VBoxContainer/InfoContainer" unique_id=1358903071]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "Rarity"
+fit_content = true
+
 [node name="Description" type="RichTextLabel" parent="PanelContainer/MarginContainer/VBoxContainer/InfoContainer" unique_id=1295745445]
 unique_name_in_owner = true
 layout_mode = 2

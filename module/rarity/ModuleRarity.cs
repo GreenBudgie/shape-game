@@ -10,6 +10,8 @@ public abstract class ModuleRarity
     
     public abstract string Name { get; }
     
+    public abstract Color Color { get; }
+    
     public abstract int Weight { get; }
     
 }

@@ -34,4 +34,6 @@ public abstract class ModuleType
     /// </summary>
     public virtual bool InterruptsConnections => false;
 
+    public virtual ModuleRarity Rarity { get; } = ModuleRarityRegistry.Common;
+
 }

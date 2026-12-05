@@ -1,5 +1,3 @@
-using System.Linq;
-
 public partial class ModuleInfo : Control
 {
 
@@ -10,6 +8,7 @@ public partial class ModuleInfo : Control
     private Module _module = null!;
 
     private RichTextLabel _title = null!;
+    private RichTextLabel _rarity = null!;
     private RichTextLabel _description = null!;
     private StatsContainer _statsContainer = null!;
     private PanelContainer _panel = null!;
@@ -31,6 +30,7 @@ public partial class ModuleInfo : Control
         
         _panel = GetNode<PanelContainer>("PanelContainer");
         _title = GetNode<RichTextLabel>("%Title");
+        _rarity = GetNode<RichTextLabel>("%Rarity");
         _description = GetNode<RichTextLabel>("%Description");
         _statsContainer = GetNode<StatsContainer>("%StatsContainer");
 
@@ -38,6 +38,10 @@ public partial class ModuleInfo : Control
         _title.PushBold();
         _title.AppendText(_module.Type.Name);
         _title.Pop();
+        
+        _rarity.Clear();
+        _rarity.AddImage(_module.Type.Rarity.Icon, width: 40);
+        _rarity.AppendText(" " + _module.Type.Rarity.Name);
         
         _description.Text = _module.Type.Description;
         

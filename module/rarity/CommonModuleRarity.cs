@@ -4,5 +4,7 @@ public class CommonModuleRarity : ModuleRarity
 
     public override string Name => "Common";
 
+    public override Color Color => ColorScheme.LightBlue;
+
     public override int Weight => 3;
 }
