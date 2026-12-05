@@ -23,5 +23,6 @@
       <Folder Include="entity\common\fire\" />
       <Folder Include="entity\living\effect\type\" />
       <Folder Include="entity\living\effect\ui\" />
+      <Folder Include="module\rarity\icon\" />
     </ItemGroup>
 </Project>
