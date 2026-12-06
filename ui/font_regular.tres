@@ -1,7 +1,7 @@
 [gd_resource type="FontVariation" format=3 uid="uid://0c78k21urshf"]
 
-[ext_resource type="FontFile" uid="uid://cxwlivoyg5tej" path="res://ui/new_font.ttf" id="1_2q7cu"]
+[ext_resource type="FontFile" uid="uid://bt1uttif5v4bj" path="res://ui/new_font.ttf" id="1_2q7cu"]
 
 [resource]
 base_font = ExtResource("1_2q7cu")
-spacing_glyph = 2
+spacing_glyph = 4

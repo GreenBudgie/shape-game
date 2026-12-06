@@ -7,6 +7,8 @@ public class LifetimeStatType : SpawnableStatType
     public override string Name => "lifetime";
 
     public override Texture2D Icon => StatIcon;
+    
+    public override Color Color => ColorScheme.Yellow;
 
     public override string ValuePostfix => "sec";
 }

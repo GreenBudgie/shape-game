@@ -7,6 +7,8 @@ public class SpeedStatType : SpawnableStatType
 
     public override string Name => "speed";
     
+    public override Color Color => ColorScheme.LightBlue;
+    
     public override Texture2D Icon => StatIcon;
 
 }

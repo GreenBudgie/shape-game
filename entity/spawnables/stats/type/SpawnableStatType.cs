@@ -10,6 +10,8 @@ public abstract class SpawnableStatType
     
     public abstract Texture2D Icon { get; }
     
+    public abstract Color Color { get; }
+    
     public virtual string ValuePostfix => "";
     
 }

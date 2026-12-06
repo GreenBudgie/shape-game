@@ -7,6 +7,8 @@ public class PiercingStatType : SpawnableStatType
     
     public override string Name => "piercing";
     
+    public override Color Color => ColorScheme.LightBlue;
+    
     public override Texture2D Icon => StatIcon;
 
 }

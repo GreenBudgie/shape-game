@@ -8,7 +8,9 @@ public class BurningStatType : SpawnableStatType
     public override string Name => "burning";
 
     public override Texture2D Icon => StatIcon;
-    
+
+    public override Color Color => ColorScheme.Orange;
+
     public override string ValuePostfix => "sec";
 
 }
