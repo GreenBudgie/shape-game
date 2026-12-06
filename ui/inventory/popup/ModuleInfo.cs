@@ -12,6 +12,8 @@ public partial class ModuleInfo : Control
     private RichTextLabel _description = null!;
     private StatsContainer _statsContainer = null!;
     private PanelContainer _panel = null!;
+    private NinePatchRect _frameFill = null!;
+    private NinePatchRect _frameOutline = null!;
 
     private Tween? _scaleTween;
     private bool _isRemoving;
@@ -33,6 +35,8 @@ public partial class ModuleInfo : Control
         _rarity = GetNode<RichTextLabel>("%Rarity");
         _description = GetNode<RichTextLabel>("%Description");
         _statsContainer = GetNode<StatsContainer>("%StatsContainer");
+        _frameFill = GetNode<NinePatchRect>("%FrameFill");
+        _frameOutline = GetNode<NinePatchRect>("%FrameOutline");
 
         _title.Clear();
         _title.PushBold();
@@ -44,6 +48,9 @@ public partial class ModuleInfo : Control
         _rarity.AppendText(" " + _module.Type.Rarity.Name);
         
         _description.Text = _module.Type.Description;
+
+        _frameFill.Modulate = ColorScheme.DarkOrange.WithAlpha(0.9f);
+        _frameOutline.Modulate = _module.Type.Color;
         
         AddStats();
 

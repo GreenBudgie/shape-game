@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://c47f74u04f8m2"]
 
 [ext_resource type="Script" uid="uid://c4k04v6md1l4" path="res://ui/inventory/popup/ModuleInfo.cs" id="1_1nvlt"]
-[ext_resource type="Texture2D" uid="uid://7rwnfvn0fi87" path="res://ui/inventory/popup/popup_frame.png" id="1_ypff2"]
+[ext_resource type="Texture2D" uid="uid://8yedxkvygxrg" path="res://ui/inventory/popup/frame_outline.png" id="2_pn45w"]
+[ext_resource type="Texture2D" uid="uid://cbepeo64b8unb" path="res://ui/inventory/popup/frame_fill.png" id="3_1ewh2"]
 [ext_resource type="Script" uid="uid://c3lyubpyn0tm3" path="res://ui/inventory/popup/StatsContainer.cs" id="3_pn45w"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ypff2"]
@@ -25,9 +26,21 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_ypff2")
 
-[node name="BackgroundTexture" type="NinePatchRect" parent="PanelContainer" unique_id=1069593507]
+[node name="FrameFill" type="NinePatchRect" parent="PanelContainer" unique_id=1496865870]
+unique_name_in_owner = true
+modulate = Color(0.16078432, 0.11764706, 0.08627451, 0.6)
 layout_mode = 2
-texture = ExtResource("1_ypff2")
+texture = ExtResource("3_1ewh2")
+patch_margin_left = 50
+patch_margin_top = 50
+patch_margin_right = 50
+patch_margin_bottom = 50
+
+[node name="FrameOutline" type="NinePatchRect" parent="PanelContainer" unique_id=561704045]
+unique_name_in_owner = true
+modulate = Color(1, 0.62352943, 0.30980393, 1)
+layout_mode = 2
+texture = ExtResource("2_pn45w")
 patch_margin_left = 50
 patch_margin_top = 50
 patch_margin_right = 50

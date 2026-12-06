@@ -11,4 +11,9 @@ public static class ColorUtils
         return new Color(color.R, color.G, color.B, 1);
     }
     
+    public static Color WithAlpha(this Color color, float alpha)
+    {
+        return new Color(color.R, color.G, color.B, alpha);
+    }
+    
 }
