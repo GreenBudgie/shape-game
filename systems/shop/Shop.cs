@@ -6,6 +6,7 @@ public partial class Shop : Node2D
     private const int NumberOfModules = 3;
     private const float InflationPerLevelPercent = 25;
     
+    private static readonly RandomNumberGenerator RandomNumberGenerator = new();
     public static Shop Instance { get; private set; } = null!;
 
     public float InflationPercent = 0;
@@ -103,10 +104,10 @@ public partial class Shop : Node2D
         const float halfNumberOfModules = (NumberOfModules - 1f) / 2f;
         var firstModulePositionX = ShapeGame.Center.X - moduleGap * halfNumberOfModules;
         
-        var allModulesCopy = ModuleTypeRegistry.Types.ToList();
+        var availableModuleTypes = GetUnusedModuleTypes();
         for (var i = 0; i < NumberOfModules; i++)
         {
-            var module = allModulesCopy.GetRandom();
+            var module = GetRandomWeighedModuleType(availableModuleTypes);
             var shopModule = WorldModule.CreateForShop(module);
             
             shopModule.GlobalPosition = new Vector2(firstModulePositionX + i * moduleGap, ShapeGame.Center.Y);
@@ -117,7 +118,7 @@ public partial class Shop : Node2D
             shopModule.SetInShop();
             _shopModules.Add(shopModule);
 
-            allModulesCopy.Remove(module);
+            availableModuleTypes.Remove(module);
         }
     }
 
@@ -127,5 +128,29 @@ public partial class Shop : Node2D
         {
             module.Remove();
         }
+    }
+
+    /// <summary>
+    /// Returns module types that are not present in player's inventory yet. If there is less than 3 modules available,
+    /// returns every available module type.
+    /// </summary>
+    private List<ModuleType> GetUnusedModuleTypes()
+    {
+        var usedTypes = InventoryManager.Instance.GetModules().Select(module => module.Module.Type);
+        var unusedTypes = ModuleTypeRegistry.Types.Except(usedTypes).ToList();
+
+        if (unusedTypes.Count < NumberOfModules)
+        {
+            return ModuleTypeRegistry.Types.ToList();
+        }
+
+        return unusedTypes;
+    }
+
+    private ModuleType GetRandomWeighedModuleType(List<ModuleType> types)
+    {
+        var weights = types.Select(type => (float)type.Rarity.Weight).ToArray();
+        var randomWeightedIndex = (int)RandomNumberGenerator.RandWeighted(weights);
+        return types[randomWeightedIndex];
     }
 }

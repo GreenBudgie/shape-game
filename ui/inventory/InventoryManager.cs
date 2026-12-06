@@ -67,6 +67,11 @@ public partial class InventoryManager : Control, IScreen
         
         ScreenManager.Instance.RegisterScreen(this);
     }
+    
+    public List<InventoryModule> GetModules()
+    {
+        return LeftBlasterInventory.GetModules().Concat(RightBlasterInventory.GetModules()).ToList();
+    }
 
     public List<InventorySlot> GetAllSlots()
     {
