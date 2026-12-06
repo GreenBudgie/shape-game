@@ -24,5 +24,7 @@
       <Folder Include="entity\living\effect\type\" />
       <Folder Include="entity\living\effect\ui\" />
       <Folder Include="module\rarity\icon\" />
+      <Folder Include="module\type\link\double_link\" />
+      <Folder Include="module\type\link\triple_link\" />
     </ItemGroup>
 </Project>

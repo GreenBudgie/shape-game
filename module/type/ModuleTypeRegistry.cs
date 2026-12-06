@@ -36,5 +36,8 @@ public static class ModuleTypeRegistry
     public static readonly LessSpeedModuleType LessSpeed = new();
     public static readonly LaserModuleType Laser = new();
     public static readonly BoomerangModuleType Boomerang = new();
+    public static readonly SingleLinkModuleType Link = new();
+    public static readonly DoubleLinkModuleType DoubleLink = new();
+    public static readonly TripleLinkModuleType TripleLink = new();
     
 }
