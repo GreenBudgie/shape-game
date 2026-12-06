@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://d3mntfv74rk0h"]
+
+[ext_resource type="Texture2D" uid="uid://camgoa2syw3u1" path="res://module/shape/shape_triple_outline.png" id="1_7udas"]
+[ext_resource type="PackedScene" uid="uid://cqy7bjj6axtb2" path="res://module/world/hex_collision_polygon.tscn" id="2_sscc8"]
+[ext_resource type="PackedScene" uid="uid://do5oc5gogcakt" path="res://module/world/connection_collision_shape.tscn" id="3_iop1t"]
+[ext_resource type="PackedScene" uid="uid://ck6x6rcjytgyo" path="res://module/world/center_collision_shape.tscn" id="4_sscc8"]
+
+[node name="TestWorldModule" type="Node2D" unique_id=250277874]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1858971121]
+texture = ExtResource("1_7udas")
+
+[node name="HexCollisionPolygon" parent="." unique_id=1953928439 instance=ExtResource("2_sscc8")]
+position = Vector2(86, 0)
+
+[node name="HexCollisionPolygon2" parent="." unique_id=1485741036 instance=ExtResource("2_sscc8")]
+position = Vector2(-87, 100)
+
+[node name="HexCollisionPolygon3" parent="." unique_id=641580121 instance=ExtResource("2_sscc8")]
+position = Vector2(-87, -100)
+
+[node name="ConnectionCollisionShape" parent="." unique_id=1482818936 instance=ExtResource("3_iop1t")]
+position = Vector2(-87, -4)
+rotation = 1.5707964
+
+[node name="ConnectionCollisionShape2" parent="." unique_id=955490275 instance=ExtResource("3_iop1t")]
+position = Vector2(2, 46.999996)
+rotation = -0.5235988
+
+[node name="ConnectionCollisionShape3" parent="." unique_id=1659066615 instance=ExtResource("3_iop1t")]
+position = Vector2(11, -43)
+rotation = 0.5235988
+
+[node name="CenterCollisionShape" parent="." unique_id=1614715528 instance=ExtResource("4_sscc8")]
+position = Vector2(-29, 0)

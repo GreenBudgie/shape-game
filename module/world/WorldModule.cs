@@ -10,6 +10,7 @@ public partial class WorldModule : PlayerInteractable
     private static readonly PackedScene Scene = GD.Load<PackedScene>("uid://d2oibytyvv11i");
     private static readonly PackedScene ConnectionShapeScene = GD.Load<PackedScene>("uid://do5oc5gogcakt");
     private static readonly PackedScene HexShapeScene = GD.Load<PackedScene>("uid://cqy7bjj6axtb2");
+    private static readonly PackedScene CenterShapeScene = GD.Load<PackedScene>("uid://ck6x6rcjytgyo");
     
     private static readonly AudioStream HoverSound = GD.Load<AudioStream>("uid://dwa5hifbjtvf5");
 
@@ -80,6 +81,7 @@ public partial class WorldModule : PlayerInteractable
             PlayerDetectionArea.AddChild(hexShape.Duplicate());
         }
 
+        // TODO only works when every hex is close to the next one, will not work if I add larger shapes
         var positions = hexPositions.Values.ToList();
         for (var i = 0; i < positions.Count; i++)
         {
@@ -91,6 +93,19 @@ public partial class WorldModule : PlayerInteractable
                 AddChild(connectionShape);
                 PlayerDetectionArea.AddChild(connectionShape.Duplicate());
             }
+        }
+
+        // TODO will not work if I add larger shapes
+        if (Module.Type.Shape == ModuleShapeRegistry.Triple)
+        {
+            var averageX = hexPositions.Values.Sum(hex => hex.X) / 3;
+            var averageY = hexPositions.Values.Sum(hex => hex.Y) / 3;
+            var center = new Vector2(averageX, averageY);
+            
+            var centerShape = CenterShapeScene.Instantiate<CollisionShape2D>();
+            centerShape.Position = center;
+            AddChild(centerShape);
+            PlayerDetectionArea.AddChild(centerShape.Duplicate());
         }
         
         const float priceGap = 50f;
