@@ -14,9 +14,9 @@ public class TripleLinkModuleType : LinkModuleType
     public override int Price => 20;
 
     public override HashSet<HexCoordinates> OutgoingConnections => [
-        HexCoordinates.Top + HexCoordinates.TopLeft,
         HexCoordinates.TopLeft,
-        HexCoordinates.BottomLeft
+        HexCoordinates.Top + HexCoordinates.TopRight,
+        HexCoordinates.BottomRight
     ];
     
     public override ModuleRarity Rarity => ModuleRarityRegistry.BlackMarket;

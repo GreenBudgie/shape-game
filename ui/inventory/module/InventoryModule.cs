@@ -150,6 +150,7 @@ public partial class InventoryModule : TextureButton
         var sourcePosition = _hexes[source.Value].RealPosition;
         var targetPosition = _hexes[connectionHex].RealPosition;
         connection.Position = (sourcePosition + targetPosition) / 2;
+        connection.Rotation = Vector2.Up.AngleTo(targetPosition - sourcePosition);
             
         AddChild(connection);
     }
