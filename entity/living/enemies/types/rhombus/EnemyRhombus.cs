@@ -11,7 +11,7 @@
     {
         base.Setup();
         
-        HealthController.MaxHealth = 16;
+        HealthController.MaxHealth = 20;
     }
 
     protected override void OnActivate()

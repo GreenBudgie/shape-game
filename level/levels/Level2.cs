@@ -11,17 +11,7 @@ public class Level2 : Level
         new()
         {
             Repetitions = 2,
-            EnemySpawnDelay = 7,
-            EnemyTypeDistributions =
-            [
-                new EnemyTypeDistribution(EnemyTypeRegistry.Rhombus)
-            ]
-        },
-
-        new()
-        {
-            EnemySpawnDelay = 8,
-            EnemyBatchSize = 2,
+            EnemySpawnDelay = 6,
             EnemyTypeDistributions =
             [
                 new EnemyTypeDistribution(EnemyTypeRegistry.Rhombus)
@@ -31,7 +21,7 @@ public class Level2 : Level
         new()
         {
             Repetitions = 4,
-            EnemySpawnDelay = 7,
+            EnemySpawnDelay = 8,
             EnemyBatchSize = 2,
             EnemyTypeDistributions =
             [

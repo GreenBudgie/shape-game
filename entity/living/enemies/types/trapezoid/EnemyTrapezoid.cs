@@ -20,7 +20,7 @@ public partial class EnemyTrapezoid : Enemy
         base.Setup();
 
         _attackTimer = _timeToAttack.Random() * 2;
-        HealthController.MaxHealth = 20;
+        HealthController.MaxHealth = 25;
         
         _preferredSide = GlobalPosition.X < ShapeGame.Center.X ? Side.Left : Side.Right;
         

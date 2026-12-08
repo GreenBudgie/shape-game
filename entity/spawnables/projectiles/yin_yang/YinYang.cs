@@ -7,6 +7,8 @@ public partial class YinYang : Node2D, ISpawnable
     const float RotationSpeedMin = 7f;
     const float RotationSpeedMax = 9f;
     
+    private static readonly AudioStream BreakSound = GD.Load<AudioStream>("uid://rlft8lf7102u");
+    
     public event Action<EntityDamagedEvent>? EntityDamaged;
     public event Action? Removed;
     public SpawnableContext Context { get; set; } = null!;
@@ -90,6 +92,7 @@ public partial class YinYang : Node2D, ISpawnable
         }
         
         IsRemoving = true;
+        SoundManager.Instance.PlayPositionalSound(this, BreakSound);
 
         _yinSphere.Detach();
         _yangSphere.Detach();

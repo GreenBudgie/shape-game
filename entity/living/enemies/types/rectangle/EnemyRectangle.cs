@@ -33,7 +33,7 @@ public partial class EnemyRectangle : Enemy
             .Select(node => new ProjectileSpawn(node))
             .ToList();
 
-        HealthController.MaxHealth = 30;
+        HealthController.MaxHealth = 40;
         
         var rotationRetainer = RotationRetainer.Attach(this);
         rotationRetainer.Force = 1000f;
@@ -97,7 +97,7 @@ public partial class EnemyRectangle : Enemy
 
     public override float GetCrystalsToDrop()
     {
-        return 1;
+        return 4;
     }
 
     private void SetIdle()
