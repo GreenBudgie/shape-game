@@ -17,6 +17,7 @@ public partial class ExtraSpeedModule : ModifierModule
 
         public List<SpawnableStat> GetStats() => [
             new(StatTypeRegistry.Speed) { ValueMult = 2f },
+            new(StatTypeRegistry.Reload) { ValuePercent = 20 },
         ];
 
         public void Modify(SpawnableContext context)

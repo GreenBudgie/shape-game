@@ -9,9 +9,9 @@ public class ExtraSpeedModuleType : ModifierModuleType
 
     public override string Name => "Extra Speed";
 
-    public override DynamicString Description => "Doubles projectile speed";
+    public override DynamicString Description => "Doubles projectile speed, increasing its reload time";
 
-    public override int Price => 10;
+    public override int Price => 15;
 
     public override HashSet<HexCoordinates> OutgoingConnections => [HexCoordinates.Top];
 
