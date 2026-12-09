@@ -20,7 +20,7 @@ public partial class MissileModule : SpawnableModule
             new(StatTypeRegistry.ExplosionDamage) { Value = 5 },
             new(StatTypeRegistry.ExplosionRadius) { Value = 200 },
             new(StatTypeRegistry.Speed) { Value = 500 },
-            new(StatTypeRegistry.Reload) { Value = 1f },
+            new(StatTypeRegistry.Reload) { Value = 3f },
             new(StatTypeRegistry.Lifetime) { Value = 4 },
         ];
 
