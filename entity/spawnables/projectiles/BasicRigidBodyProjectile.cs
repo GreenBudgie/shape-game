@@ -11,6 +11,7 @@ public abstract partial class BasicRigidBodyProjectile : RigidBody2D, ISpawnable
     public SpawnableContext Context { get; set; } = null!;
 
     public CollisionAreaSampler Area { get; private set; } = null!;
+    public VisualEffects Effects { get; private set; } = null!;
 
     public bool IsRemoving { get; private set; }
 
@@ -38,6 +39,8 @@ public abstract partial class BasicRigidBodyProjectile : RigidBody2D, ISpawnable
         BodyEntered += HandleBodyEntered;
         BodyExited += HandleBodyExited;
 
+        AttachVisualEffects();
+        
         if (Context.OriginalSource is not Player)
         {
             var pointer = new PointerArea(this)
@@ -47,9 +50,27 @@ public abstract partial class BasicRigidBodyProjectile : RigidBody2D, ISpawnable
                 ShowBelow = false
             };
             AddChild(pointer);
-        }
 
+            Effects.GlowEnabled = true;
+            Effects.GlowColor = ColorScheme.Red;
+            Effects.GlowRadius = 24;
+            Effects.GlowStrength = 1f;
+        }
+        
         OnReady();
+    }
+
+    protected virtual void AttachVisualEffects()
+    {
+        var canvasGroup = GetChildren().OfType<CanvasGroup>().SingleOrDefault();
+        if (canvasGroup != null)
+        {
+            Effects = VisualEffects.Attach(canvasGroup);
+            return;
+        }
+        
+        var sprite = GetChildren().OfType<Sprite2D>().Single();
+        Effects = VisualEffects.Attach(sprite);
     }
 
     /// <summary>
@@ -91,10 +112,9 @@ public abstract partial class BasicRigidBodyProjectile : RigidBody2D, ISpawnable
 
     protected void DissolveAndRemove(Sprite2D sprite, float duration = 0.5f)
     {
-        var effects = VisualEffects.Attach(sprite);
-        effects.DissolveEnabled = true;
+        Effects.DissolveEnabled = true;
         var tween = CreateTween();
-        tween.TweenDissolveValue(effects, 0f, duration);
+        tween.TweenDissolveValue(Effects, 0f, duration);
         tween.Finished += QueueFree;
     }
 
