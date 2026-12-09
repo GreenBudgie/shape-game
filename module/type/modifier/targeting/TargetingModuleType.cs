@@ -15,6 +15,8 @@ public class TargetingModuleType : ModifierModuleType
 
     public override HashSet<HexCoordinates> OutgoingConnections => [HexCoordinates.Top * 2];
 
+    public override ModuleRarity Rarity => ModuleRarityRegistry.Rare;
+
     public override Module CreateModule()
     {
         return new TargetingModule();
