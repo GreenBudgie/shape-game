@@ -18,7 +18,7 @@ public class Level1 : Level
 
         new()
         {
-            Repetitions = 2,
+            Repetitions = 1,
             EnemySpawnDelay = 7,
             EnemyBatchSize = 2,
             EnemyTypeDistributions =

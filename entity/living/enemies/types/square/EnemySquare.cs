@@ -61,7 +61,7 @@
 
     public override float GetCrystalsToDrop()
     {
-        return 2;
+        return 3;
     }
 
     private void Fire()

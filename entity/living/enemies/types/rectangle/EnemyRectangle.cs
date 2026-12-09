@@ -97,7 +97,7 @@ public partial class EnemyRectangle : Enemy
 
     public override float GetCrystalsToDrop()
     {
-        return 4;
+        return 5;
     }
 
     private void SetIdle()

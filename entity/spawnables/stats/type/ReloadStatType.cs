@@ -8,7 +8,7 @@ public class ReloadStatType : SpawnableStatType
 
     public override Texture2D Icon => StatIcon;
     
-    public override Color Color => ColorScheme.Yellow;
+    public override Color Color => ColorScheme.LightBlueGreen;
 
     public override string ValuePostfix => "sec";
 }

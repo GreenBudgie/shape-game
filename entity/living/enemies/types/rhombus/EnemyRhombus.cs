@@ -51,7 +51,7 @@
 
     public override float GetCrystalsToDrop()
     {
-        return 3;
+        return 4;
     }
 
     private const double MinAttackStartDelaySeconds = 0.5;

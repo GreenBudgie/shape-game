@@ -185,7 +185,7 @@ public partial class EnemyTrapezoid : Enemy
 
     public override float GetCrystalsToDrop()
     {
-        return 3;
+        return 4;
     }
 
     private enum FleeState

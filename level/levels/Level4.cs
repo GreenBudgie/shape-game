@@ -19,8 +19,7 @@ public class Level4 : Level
         
         new()
         {
-            Repetitions = 2,
-            EnemySpawnDelay = 8,
+            EnemySpawnDelay = 7,
             EnemyBatchSize = 2,
             EnemyTypeDistributions =
             [
@@ -30,9 +29,9 @@ public class Level4 : Level
         
         new()
         {
-            Repetitions = 3,
+            Repetitions = 2,
             EnemySpawnDelay = 7,
-            EnemyBatchSize = 2,
+            EnemyBatchSize = 3,
             EnemyTypeDistributions =
             [
                 new EnemyTypeDistribution(EnemyTypeRegistry.Rectangle),

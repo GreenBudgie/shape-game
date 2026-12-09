@@ -11,9 +11,9 @@ public class Level7 : Level
 
         new()
         {
-            Repetitions = 4,
+            Repetitions = 3,
             EnemySpawnDelay = 8,
-            EnemyBatchSize = 2,
+            EnemyBatchSize = 3,
             EnemyTypeDistributions =
             [
                 new EnemyTypeDistribution(EnemyTypeRegistry.Trapezoid),

@@ -11,7 +11,7 @@ public class Level8 : Level
 
         new()
         {
-            Repetitions = 5,
+            Repetitions = 4,
             EnemySpawnDelay = 7,
             EnemyBatchSize = 3,
             EnemyTypeDistributions =
