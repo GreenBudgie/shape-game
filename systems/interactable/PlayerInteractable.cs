@@ -6,12 +6,20 @@ using System.Linq;
 /// </summary>
 public abstract partial class PlayerInteractable : RigidBody2D
 {
+    
+    protected const float AnimationDuration = 0.15f;
+    protected const float AlphaTweenDuration = 0.15f;
 
     public bool IsSelected { get; set; }
     public bool IsHovered { get; private set; }
     
     protected bool IsRemoving { get; set; }
     protected Area2D PlayerDetectionArea { get; private set; } = null!;
+    protected VisualEffects Effects = null!;
+    protected Tween? AnimationTween;
+    protected Tween? AlphaTween;
+    protected PositionRetainer PositionRetainer = null!;
+    protected RotationRetainer RotationRetainer = null!;
 
     /// <summary>
     /// Called when player presses "use" while hovering on top of interactable
@@ -28,6 +36,10 @@ public abstract partial class PlayerInteractable : RigidBody2D
     /// </summary>
     public abstract void OnDeselect();
 
+    protected abstract Sprite2D GetMainSprite();
+    
+    protected abstract Node2D GetMainVisualNode();
+
     public override void _Ready()
     {
         var areas = GetChildren().OfType<Area2D>().ToList();
@@ -39,10 +51,82 @@ public abstract partial class PlayerInteractable : RigidBody2D
         {
             throw new Exception("Interactable expects exactly one player detection area as a child, but multiple present");
         }
+        
+        Effects = VisualEffects.Attach(GetMainSprite());
+        Effects.GlowEnabled = true;
+        Effects.GlowStrength = 1f;
+        Effects.GlowRadius = 0f;
 
         PlayerDetectionArea = areas.Single();
         PlayerDetectionArea.BodyEntered += OnPlayerHovered;
         PlayerDetectionArea.BodyExited += OnPlayerUnhovered;
+        
+        PositionRetainer = PositionRetainer.Attach(this);
+        PositionRetainer.IsEnabled = false;
+        PositionRetainer.Force = 0.1f;
+        PositionRetainer.RetainStrength = PositionRetainer.Strength.Square;
+        
+        RotationRetainer = RotationRetainer.Attach(this);
+        RotationRetainer.IsEnabled = false;
+        RotationRetainer.Force = 10000f;
+        RotationRetainer.Threshold = 0;
+    }
+
+    protected void PlaySelectAnimation()
+    {
+        AnimationTween?.Kill();
+        AnimationTween = CreateTween().SetParallel().SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+        AnimationTween.TweenScale(GetMainVisualNode(), 1.1f, AnimationDuration);
+        AnimationTween.TweenGlowRadius(Effects, 60, AnimationDuration);
+        
+        var glowFadeInTweener = AnimationTween.TweenGlowFadeIn(Effects, AnimationDuration);
+        if (AlphaTween != null && AlphaTween.IsRunning())
+        {
+            glowFadeInTweener.SetDelay(AlphaTweenDuration - AlphaTween.GetTotalElapsedTime());
+        }
+    }
+    
+    protected void PlayDeselectAnimation()
+    {
+        AnimationTween?.Kill();
+        AnimationTween = CreateTween().SetParallel().SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
+        AnimationTween.TweenScaleReset(GetMainVisualNode(), AnimationDuration);
+        AnimationTween.TweenGlowRadius(Effects, 0, AnimationDuration);
+        AnimationTween.TweenGlowFadeOut(Effects, AnimationDuration);
+    }
+
+    protected void PlayRemoveAnimationAndRemove()
+    {
+        AnimationTween?.Kill();
+        AnimationTween = CreateTween().SetParallel().SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+        AnimationTween.TweenScale(GetMainVisualNode(), 1.2f, AnimationDuration);
+        AnimationTween.TweenGlowRadius(Effects, 0, AnimationDuration / 4);
+        AnimationTween.TweenGlowFadeOut(Effects, AnimationDuration / 4);
+        
+        AlphaTween?.Kill();
+        AlphaTween = CreateTween().SetParallel().SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+        AlphaTween.FadeOut(this, AlphaTweenDuration);
+
+        AlphaTween.Finished += QueueFree;
+    }
+
+    protected void PlayAppearAnimation()
+    {
+        if (IsRemoving)
+        {
+            return;
+        }
+
+        GetMainVisualNode().Scale = new Vector2(1.2f, 1.2f);
+        Modulate = Modulate.AsTransparent();
+    
+        AnimationTween?.Kill();
+        AnimationTween = CreateTween().SetParallel().SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
+        AnimationTween.TweenScaleReset(GetMainVisualNode(), AnimationDuration);
+    
+        AlphaTween?.Kill();
+        AlphaTween = CreateTween().SetParallel().SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
+        AlphaTween.FadeIn(this, AlphaTweenDuration);
     }
 
     private void OnPlayerHovered(Node2D _)

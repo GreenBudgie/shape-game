@@ -5,8 +5,6 @@ public partial class WorldModule : PlayerInteractable
     private const float DefaultDamp = 2.0f;
     private const float PinnedDamp = 6.0f;
 
-    private const float AlphaTweenDuration = 0.2f;
-    
     private static readonly PackedScene Scene = GD.Load<PackedScene>("uid://d2oibytyvv11i");
     private static readonly PackedScene ConnectionShapeScene = GD.Load<PackedScene>("uid://do5oc5gogcakt");
     private static readonly PackedScene HexShapeScene = GD.Load<PackedScene>("uid://cqy7bjj6axtb2");
@@ -17,18 +15,12 @@ public partial class WorldModule : PlayerInteractable
     public Module Module { get; private set; } = null!;
 
     private ModuleDisplay _display = null!;
-    private VisualEffects _effects = null!;
     private HBoxContainer _priceContainer = null!;
     private Label _priceLabel = null!;
     private ModuleInfo? _moduleInfo;
     
     private bool _isInShop;
-    private PositionRetainer _positionRetainer = null!;
-    private RotationRetainer _rotationRetainer = null!;
     private bool _isInfoShown;
-    
-    private Tween? _animationTween;
-    private Tween? _alphaTween;
     
     public static WorldModule CreateForShop(ModuleType moduleType)
     {
@@ -59,17 +51,13 @@ public partial class WorldModule : PlayerInteractable
 
     public override void _Ready()
     {
-        base._Ready();
-        
         _display = ModuleDisplay.Create(Module.Type);
         AddChild(_display);
         
-        _effects = VisualEffects.Attach(_display.Fill);
-        _effects.GlowEnabled = true;
-        _effects.GlowColor = Module.Type.Color.AsTransparent();
-        _effects.GlowStrength = 1f;
-        _effects.GlowRadius = 0f;
-        _effects.BaseTint = _display.Fill.SelfModulate;
+        base._Ready();
+
+        Effects.GlowColor = Module.Type.Color.AsTransparent();
+        Effects.BaseTint = _display.Fill.SelfModulate;
         _display.Fill.SelfModulate = Colors.White;
 
         var hexPositions = Module.Type.Shape.CenteredPixelHexPositions;
@@ -118,22 +106,20 @@ public partial class WorldModule : PlayerInteractable
         _priceLabel = GetNode<Label>("PriceContainer/PriceLabel");
         _priceLabel.Text = GetActualPrice().ToString();
 
-        Modulate = Colors.Transparent;
-        Scale = new Vector2(1.2f, 1.2f);
-        PlayDropAnimation();
+        PlayAppearAnimation();
 
         ScreenManager.Instance.AnyScreenOpened += OnAnyScreenOpen;
         ScreenManager.Instance.AllScreensClosed += OnAllScreensClosed;
+    }
 
-        _positionRetainer = PositionRetainer.Attach(this);
-        _positionRetainer.IsEnabled = false;
-        _positionRetainer.Force = 0.1f;
-        _positionRetainer.RetainStrength = PositionRetainer.Strength.Square;
-        
-        _rotationRetainer = RotationRetainer.Attach(this);
-        _rotationRetainer.IsEnabled = false;
-        _rotationRetainer.Force = 10000f;
-        _rotationRetainer.Threshold = 0;
+    protected override Sprite2D GetMainSprite()
+    {
+        return _display.Fill;
+    }
+
+    protected override Node2D GetMainVisualNode()
+    {
+        return _display;
     }
 
     private int GetActualPrice()
@@ -176,9 +162,9 @@ public partial class WorldModule : PlayerInteractable
     {
         _isInShop = true;
         
-        _positionRetainer.IsEnabled = true;
-        _positionRetainer.PositionToRetain = GlobalPosition;
-        _rotationRetainer.IsEnabled = true;
+        PositionRetainer.IsEnabled = true;
+        PositionRetainer.PositionToRetain = GlobalPosition;
+        RotationRetainer.IsEnabled = true;
 
         LinearDamp = PinnedDamp;
         AngularDamp = PinnedDamp;
@@ -199,18 +185,7 @@ public partial class WorldModule : PlayerInteractable
             ShowInfo();
         }
 
-        const float duration = 0.1f;
-        
-        _animationTween?.Kill();
-        _animationTween = CreateTween().SetParallel().SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
-        _animationTween.TweenScale(_display, 1.1f, duration);
-        _animationTween.TweenGlowRadius(_effects, 30, duration);
-        
-        var glowFadeInTweener = _animationTween.TweenGlowFadeIn(_effects, duration);
-        if (_alphaTween != null && _alphaTween.IsRunning())
-        {
-            glowFadeInTweener.SetDelay(AlphaTweenDuration - _alphaTween.GetTotalElapsedTime());
-        }
+        PlaySelectAnimation();
     }
     
     private void ShowInfo()
@@ -246,14 +221,7 @@ public partial class WorldModule : PlayerInteractable
     public override void OnDeselect()
     {
         RemoveInfo();
-        
-        const float duration = 0.1f;
-        
-        _animationTween?.Kill();
-        _animationTween = CreateTween().SetParallel().SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
-        _animationTween.TweenScaleReset(_display, duration);
-        _animationTween.TweenGlowRadius(_effects, 0, duration);
-        _animationTween.TweenGlowFadeOut(_effects, duration);
+        PlayDeselectAnimation();
     }
 
     private void RemoveInfo()
@@ -295,7 +263,7 @@ public partial class WorldModule : PlayerInteractable
     {
         if (_isInShop)
         {
-            var canBuy = CrystalManager.Instance.Crystals >= Module.Type.Price;
+            var canBuy = CrystalManager.Instance.HasCrystals(Module.Type.Price);
             if (!canBuy)
             {
                 return;
@@ -307,42 +275,11 @@ public partial class WorldModule : PlayerInteractable
         InventoryManager.Instance.PickUpModule(Module);
         Remove();
     }
-
-    private void PlayDropAnimation()
-    {
-        if (IsRemoving)
-        {
-            return;
-        }
-        
-        const float duration = 0.2f;
-        
-        _animationTween?.Kill();
-        _animationTween = CreateTween().SetParallel().SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
-        _animationTween.TweenScaleReset(_display, duration);
-        
-        _alphaTween?.Kill();
-        _alphaTween = CreateTween().SetParallel().SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
-        _alphaTween.FadeIn(this, AlphaTweenDuration);
-    }
     
     public override void OnRemove()
     {
         RemoveModuleInfo();
-
-        const float duration = 0.2f;
-        
-        _animationTween?.Kill();
-        _animationTween = CreateTween().SetParallel().SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
-        _animationTween.TweenScale(_display, 1.2f, duration);
-        _animationTween.TweenGlowRadius(_effects, 0, duration / 4);
-        _animationTween.TweenGlowFadeOut(_effects, duration / 4);
-        
-        _alphaTween?.Kill();
-        _alphaTween = CreateTween().SetParallel().SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
-        _alphaTween.FadeOut(this, AlphaTweenDuration);
-
-        _alphaTween.Finished += QueueFree;
+        PlayRemoveAnimationAndRemove();
     }
 
     private void RemoveModuleInfo()
