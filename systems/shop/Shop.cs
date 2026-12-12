@@ -7,12 +7,13 @@ public partial class Shop : Node2D
     private const float InflationPerLevelPercent = 25;
     
     private static readonly RandomNumberGenerator RandomNumberGenerator = new();
+    private static readonly Vector2 RerollButtonSpawnPosition = new(512, 603);
+    private static readonly Vector2 CenterModuleSpawnPosition = new(1504, 603);
     public static Shop Instance { get; private set; } = null!;
 
     public float InflationPercent = 0;
 
     private readonly List<WorldModule> _shopModules = [];
-    private readonly Vector2 _rerollButtonSpawnPosition = new(532, 1081);
     
     private RerollButton? _rerollButton;
     private List<UiFrame> _frames = null!;
@@ -86,7 +87,7 @@ public partial class Shop : Node2D
     private void SpawnRerollButton()
     {
         _rerollButton = RerollButton.Create();
-        _rerollButton.GlobalPosition = _rerollButtonSpawnPosition;
+        _rerollButton.GlobalPosition = RerollButtonSpawnPosition;
         ShapeGame.Instance.AddChild(_rerollButton);
         PlayerInteractableManager.Instance.RegisterInteractable(_rerollButton);
     }
@@ -105,9 +106,9 @@ public partial class Shop : Node2D
 
     private void SpawnShopModules()
     {
-        const float moduleGap = 500f;
+        const float moduleGap = 512f;
         const float halfNumberOfModules = (NumberOfModules - 1f) / 2f;
-        var firstModulePositionX = ShapeGame.Center.X - moduleGap * halfNumberOfModules;
+        var firstModulePositionX = CenterModuleSpawnPosition.X - moduleGap * halfNumberOfModules;
         
         var availableModuleTypes = GetUnusedModuleTypes();
         for (var i = 0; i < NumberOfModules; i++)
@@ -115,7 +116,7 @@ public partial class Shop : Node2D
             var module = GetRandomWeighedModuleType(availableModuleTypes);
             var shopModule = WorldModule.CreateForShop(module);
             
-            shopModule.GlobalPosition = new Vector2(firstModulePositionX + i * moduleGap, ShapeGame.Center.Y);
+            shopModule.GlobalPosition = new Vector2(firstModulePositionX + i * moduleGap, CenterModuleSpawnPosition.Y);
             shopModule.Rotation = 0;
             
             ShapeGame.Instance.AddChild(shopModule);
