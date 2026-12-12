@@ -15,7 +15,7 @@ public partial class Shop : Node2D
     private readonly Vector2 _rerollButtonSpawnPosition = new(532, 1081);
     
     private RerollButton? _rerollButton;
-    private ShopBackground _background = null!;
+    private List<UiFrame> _frames = null!;
 
     public Shop()
     {
@@ -24,7 +24,11 @@ public partial class Shop : Node2D
 
     public override void _Ready()
     {
-        _background = GetNode<ShopBackground>("ShopBackground");
+        _frames = GetChildren().OfType<UiFrame>().ToList();
+        foreach (var frame in _frames)
+        {
+            frame.HideInstantly();
+        }
         
         RemoveShopModules();
         GamePhaseManager.Instance.PhaseChanged += OnPhaseChanged;
@@ -60,22 +64,23 @@ public partial class Shop : Node2D
             InflationPercent += InflationPerLevelPercent;
         }
         
-        _background.ShowBackground();
-        _background.Shown += OnBackgroundFullyShown;
+        foreach (var frame in _frames)
+        {
+            frame.AnimateShow(0.25f);
+        }
+        
+        SpawnRerollButton();
+        SpawnShopModules();
     }
 
     private void HideShop()
     {
-        _background.Shown -= OnBackgroundFullyShown;
-        _background.HideBackground();
+        foreach (var frame in _frames)
+        {
+            frame.AnimateHide(0.25f);
+        }
         RemoveRerollButton();
         RemoveShopModules();
-    }
-
-    private void OnBackgroundFullyShown()
-    {
-        SpawnRerollButton();
-        SpawnShopModules();
     }
 
     private void SpawnRerollButton()

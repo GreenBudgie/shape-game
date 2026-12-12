@@ -134,5 +134,9 @@ public static class TypeSafeTweenHelper
         return tween.TweenProperty(node, Autoscroll, finalVal, duration);
     }
 
+    public static PropertyTweener TweenSize(this Tween tween, Control node, Vector2 finalVal, float duration)
+    {
+        return tween.TweenProperty(node, SizeProperty, finalVal, duration);
+    }
     
 }

@@ -16,6 +16,7 @@ public static class GodotConstants
     public static readonly NodePath OffsetTransformRotation = "offset_transform_rotation";
     public static readonly NodePath OffsetTransformScaleProperty = "offset_transform_scale";
     public static readonly NodePath Autoscroll = "autoscroll";
+    public static readonly NodePath SizeProperty = "size";
 
     public static string ShaderParameter(string parameter)
     {
