@@ -12,7 +12,7 @@ shader_parameter/width = 0.06
 shader_parameter/feather = 0.2
 shader_parameter/intensity = 1.0
 
-[node name="ExplosionEffect" type="ColorRect"]
+[node name="ExplosionEffect" type="ColorRect" unique_id=1957907844]
 material = SubResource("ShaderMaterial_iotsf")
 anchors_preset = 15
 anchor_right = 1.0

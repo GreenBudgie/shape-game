@@ -18,6 +18,7 @@ shader_parameter/detail = 3.0
 shader_parameter/edge_softness = 0.15
 shader_parameter/noise_offset = Vector2(0, 0)
 shader_parameter/lean = Vector2(0, 0)
+shader_parameter/rect_size = Vector2(0, 0)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_b3qij"]
 shader = ExtResource("1_b3qij")
@@ -35,6 +36,7 @@ shader_parameter/detail = 3.0
 shader_parameter/edge_softness = 0.15
 shader_parameter/noise_offset = Vector2(0, 0)
 shader_parameter/lean = Vector2(0, 0)
+shader_parameter/rect_size = Vector2(0, 0)
 
 [node name="TestScene" type="Node2D" unique_id=1953628411]
 

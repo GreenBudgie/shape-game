@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" uid="uid://gbg8imsjx4j4" path="res://entity/spawnables/static/explosion/ExplosionRadiusPreview.cs" id="1_15jhb"]
 
-[node name="ExplosionRadiusPreview" type="Node2D"]
+[node name="ExplosionRadiusPreview" type="Node2D" unique_id=184041669]
 script = ExtResource("1_15jhb")

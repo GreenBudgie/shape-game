@@ -36,7 +36,7 @@ scale_min = 0.7
 scale_curve = SubResource("CurveTexture_nt86p")
 alpha_curve = SubResource("CurveTexture_fpsbt")
 
-[node name="EnemyRectangleProjectileParticles" type="GPUParticles2D"]
+[node name="EnemyRectangleProjectileParticles" type="GPUParticles2D" unique_id=299774825]
 modulate = Color(0.541176, 0.419608, 0.745098, 1)
 z_index = -1
 amount = 10

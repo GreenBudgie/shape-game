@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://crj414c55niyf"]
+[gd_scene format=3 uid="uid://crj414c55niyf"]
 
 [ext_resource type="Texture2D" uid="uid://bp1byht3p1eqm" path="res://util/particles/textures/particle_square.png" id="1_r3l4b"]
 [ext_resource type="Script" uid="uid://bku86mf2eron1" path="res://util/particles/TrailParticles.cs" id="2_r3l4b"]
@@ -37,7 +37,7 @@ scale_min = 0.5
 scale_curve = SubResource("CurveTexture_f1g0p")
 alpha_curve = SubResource("CurveTexture_pckkg")
 
-[node name="TrailParticles" type="GPUParticles2D"]
+[node name="TrailParticles" type="GPUParticles2D" unique_id=1867599067]
 physics_interpolation_mode = 2
 amount = 4
 texture = ExtResource("1_r3l4b")

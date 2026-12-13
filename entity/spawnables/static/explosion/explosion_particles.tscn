@@ -29,7 +29,7 @@ turbulence_influence_max = 0.106
 turbulence_initial_displacement_min = -11.0
 turbulence_initial_displacement_max = 16.8
 
-[node name="ExplosionParticles" type="GPUParticles2D"]
+[node name="ExplosionParticles" type="GPUParticles2D" unique_id=1276672936]
 modulate = Color(1, 0.623529, 0.309804, 1)
 emitting = false
 amount = 30
