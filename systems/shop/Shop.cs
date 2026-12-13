@@ -3,13 +3,27 @@ using System.Linq;
 
 public partial class Shop : Node2D
 {
+
+    private const float StartRerollCost = 5; 
+    private const float RerollCostIncreasePerReroll = 5; 
+    
     private const int NumberOfModules = 3;
     private const float InflationPerLevelPercent = 25;
+    private const float DistanceBetweenFrames = 128;
+    private const float DistanceFromEdges = 192;
+    private const float DistanceFromRightEdge = 1024;
+    private const float FirstColumnWidth = 629;
     
+    private static readonly float FrameHeight = (ShapeGame.WindowSize.Y - 2 * DistanceFromEdges - DistanceBetweenFrames) / 2f;
+    private static readonly float RemainingWidth = ShapeGame.WindowSize.X - FirstColumnWidth - DistanceBetweenFrames - DistanceFromEdges - DistanceFromRightEdge;
     private static readonly RandomNumberGenerator RandomNumberGenerator = new();
-    private static readonly Vector2 RerollFramePosition = new(192, 192);
-    private static readonly Vector2 RerollFrameSize = new(629, 824);
-    private static readonly Vector2 CenterModuleSpawnPosition = new(1504, 603);
+    private static readonly Vector2 RerollFramePosition = new(DistanceFromEdges, DistanceFromEdges);
+    private static readonly Vector2 RerollFrameSize = new(FirstColumnWidth, FrameHeight);
+    private static readonly Vector2 InvestFramePosition = new(DistanceFromEdges, RerollFramePosition.Y + RerollFrameSize.Y + DistanceBetweenFrames);
+    private static readonly Vector2 InvestFrameSize = new(FirstColumnWidth, FrameHeight);
+    private static readonly Vector2 ModuleFrameSize = new((RemainingWidth - (NumberOfModules - 1) * DistanceBetweenFrames) / NumberOfModules, FrameHeight);
+    private static readonly Vector2 FirstModuleFramePosition = new(RerollFramePosition.X + RerollFrameSize.X + DistanceBetweenFrames, DistanceFromEdges);
+    
     public static Shop Instance { get; private set; } = null!;
 
     public float InflationPercent = 0;
@@ -20,7 +34,11 @@ public partial class Shop : Node2D
 
     private ShopFrame _rerollFrame = null!;
     private ShopFrame _investFrame = null!;
-    private List<ShopFrame> _moduleFrames = null!;
+    private List<ShopFrame> _moduleFrames = [];
+    private List<ShopFrame> _allFrames = [];
+
+    private bool _isShown = false;
+    private float _currentRerollCost = StartRerollCost;
 
     public Shop()
     {
@@ -32,18 +50,45 @@ public partial class Shop : Node2D
         _rerollFrame = ShopFrame.Create();
         _rerollFrame.GlobalPosition = RerollFramePosition;
         _rerollFrame.HeaderLabel.Text = "Reroll";
+        _rerollFrame.HeaderLabel.Modulate = ColorScheme.LightBlueGreen;
         _rerollFrame.DescriptionLabel.Hide();
         _rerollFrame.SetPrice(5);
         _rerollFrame.SetOutlineColor(ColorScheme.LightBlueGreen);
         AddChild(_rerollFrame);
         _rerollFrame.SetSizeDeferred(RerollFrameSize);
         
-        // _frames = GetChildren().OfType<ShopFrame>().ToList();
-        // foreach (var frame in _frames)
-        // {
-        //     frame.HideInstantly();
-        // }
+        _investFrame = ShopFrame.Create();
+        _investFrame.GlobalPosition = InvestFramePosition;
+        _investFrame.HeaderLabel.Text = "Invest";
+        _investFrame.HeaderLabel.Modulate = ColorScheme.Yellow;
+        _investFrame.DescriptionLabel.Text = "+25% next shop";
+        _investFrame.DescriptionLabel.Modulate = ColorScheme.Yellow;
+        _investFrame.SetPrice(5);
+        _investFrame.SetOutlineColor(ColorScheme.Yellow);
+        AddChild(_investFrame);
+        _investFrame.SetSizeDeferred(InvestFrameSize);
+
+        for (var i = 0; i < NumberOfModules; i++)
+        {
+            var moduleFrame = ShopFrame.Create();
+            moduleFrame.GlobalPosition = new Vector2(FirstModuleFramePosition.X + i * (ModuleFrameSize.X + DistanceBetweenFrames), DistanceFromEdges);
+            moduleFrame.HeaderLabel.Text = "";
+            moduleFrame.DescriptionLabel.Hide();
+            AddChild(moduleFrame);
+            moduleFrame.SetSizeDeferred(ModuleFrameSize);
+            
+            _moduleFrames.Add(moduleFrame);
+        }
         
+        _allFrames.Add(_rerollFrame);
+        _allFrames.Add(_investFrame);
+        _allFrames.AddRange(_moduleFrames);
+        
+        foreach (var frame in _allFrames)
+        {
+            frame.HideInstantly();
+        }
+
         RemoveShopModules();
         GamePhaseManager.Instance.PhaseChanged += OnPhaseChanged;
     }
@@ -52,6 +97,19 @@ public partial class Shop : Node2D
     {
         RemoveShopModules();
         SpawnShopModules();
+
+        _currentRerollCost += RerollCostIncreasePerReroll;
+        _rerollFrame.SetPrice(GetCurrentRerollCost());
+    }
+
+    public int GetCurrentRerollCost()
+    {
+        return GetCostWithInflation(_currentRerollCost);
+    }
+
+    public int GetCurrentModuleTypeCost(ModuleType moduleType)
+    {
+        return GetCostWithInflation(moduleType.Price);
     }
 
     public int GetCostWithInflation(float cost)
@@ -73,26 +131,42 @@ public partial class Shop : Node2D
 
     private void ShowShop()
     {
+        if (_isShown)
+        {
+            return;
+        }
+
+        _isShown = true;
+        
         if (LevelManager.Instance.Level?.Number != 1)
         {
             InflationPercent += InflationPerLevelPercent;
         }
+
+        _currentRerollCost = StartRerollCost;
         
-        // foreach (var frame in _frames)
-        // {
-        //     frame.AnimateShow(0.25f);
-        // }
-        //
         SpawnRerollButton();
         SpawnShopModules();
+                
+        foreach (var frame in _allFrames)
+        {
+            frame.AnimateShow(0.25f);
+        }
     }
 
     private void HideShop()
     {
-        // foreach (var frame in _frames)
-        // {
-        //     frame.AnimateHide(0.25f);
-        // }
+        if (!_isShown)
+        {
+            return;
+        }
+
+        _isShown = false;
+        
+        foreach (var frame in _allFrames)
+        {
+            frame.AnimateHide(0.25f);
+        }
         RemoveRerollButton();
         RemoveShopModules();
     }
@@ -100,9 +174,10 @@ public partial class Shop : Node2D
     private void SpawnRerollButton()
     {
         _rerollButton = RerollButton.Create();
-        // _rerollButton.GlobalPosition = RerollButtonSpawnPosition;
+        _rerollButton.GlobalPosition = _rerollFrame.GetRect().GetCenter();
         ShapeGame.Instance.AddChild(_rerollButton);
         PlayerInteractableManager.Instance.RegisterInteractable(_rerollButton);
+        _rerollFrame.SetPrice(GetCurrentRerollCost());
     }
 
     private void RemoveRerollButton()
@@ -119,25 +194,27 @@ public partial class Shop : Node2D
 
     private void SpawnShopModules()
     {
-        const float moduleGap = 512f;
-        const float halfNumberOfModules = (NumberOfModules - 1f) / 2f;
-        var firstModulePositionX = CenterModuleSpawnPosition.X - moduleGap * halfNumberOfModules;
-        
         var availableModuleTypes = GetUnusedModuleTypes();
-        for (var i = 0; i < NumberOfModules; i++)
+        foreach (var moduleFrame in _moduleFrames)
         {
             var module = GetRandomWeighedModuleType(availableModuleTypes);
             var shopModule = WorldModule.CreateForShop(module);
             
-            shopModule.GlobalPosition = new Vector2(firstModulePositionX + i * moduleGap, CenterModuleSpawnPosition.Y);
+            shopModule.GlobalPosition = moduleFrame.GetRect().GetCenter();
             shopModule.Rotation = 0;
             
             ShapeGame.Instance.AddChild(shopModule);
             PlayerInteractableManager.Instance.RegisterInteractable(shopModule);
             shopModule.SetInShop();
             _shopModules.Add(shopModule);
-
+        
             availableModuleTypes.Remove(module);
+
+            var color = shopModule.Module.Type.Color;
+            moduleFrame.HeaderLabel.Modulate = color;
+            moduleFrame.HeaderLabel.Text = shopModule.Module.Type.Name;
+            moduleFrame.SetOutlineColor(color);
+            moduleFrame.SetPrice(GetCurrentModuleTypeCost(shopModule.Module.Type));
         }
     }
 

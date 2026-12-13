@@ -1,7 +1,5 @@
 public partial class RerollButton : PlayerInteractable
 {
-    
-    private const float StartRerollCost = 5;
 
     private static readonly PackedScene Scene = GD.Load<PackedScene>("uid://b2xvbpaavleki");
 
@@ -15,8 +13,6 @@ public partial class RerollButton : PlayerInteractable
     private Sprite2D _arrowSprite = null!;
     
     private Tween? _arrowTween;
-
-    private float _currentRerollCost = StartRerollCost;
 
     public override void _Ready()
     {
@@ -43,11 +39,6 @@ public partial class RerollButton : PlayerInteractable
     {
         return _buttonSprite;
     }
-
-    private int GetActualRerollCost()
-    {
-        return Shop.Instance.GetCostWithInflation(_currentRerollCost);
-    }
     
     private new void PlayAppearAnimation()
     {
@@ -68,7 +59,7 @@ public partial class RerollButton : PlayerInteractable
 
     public override void OnUse()
     {
-        var cost = GetActualRerollCost();
+        var cost = Shop.Instance.GetCurrentRerollCost();
         if (!CrystalManager.Instance.HasCrystals(cost))
         {
             return;
@@ -88,7 +79,6 @@ public partial class RerollButton : PlayerInteractable
         
         Shop.Instance.Reroll();
         CrystalManager.Instance.Crystals -= cost;
-        _currentRerollCost += StartRerollCost;
     }
 
     public override void OnSelect()
@@ -98,8 +88,8 @@ public partial class RerollButton : PlayerInteractable
         _arrowTween?.Kill();
         _arrowTween = CreateTween().SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
         _arrowTween.TweenRotationDegrees(_arrowSprite, 90, AnimationDuration);
-        
-        var isAffordable = CrystalManager.Instance.Crystals >= StartRerollCost;
+
+        var isAffordable = CrystalManager.Instance.HasCrystals(Shop.Instance.GetCurrentRerollCost());
         if (!isAffordable)
         {
             InfoLabel.Instance.ChangeText("Not enough crystals to reroll shop");

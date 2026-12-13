@@ -28,7 +28,7 @@ public partial class CrystalsContainer : VBoxContainer
         CreateButton(addContainer, 1);
         CreateButton(addContainer, 5);
         CreateButton(addContainer, 20);
-        CreateButton(addContainer, 50);
+        CreateButton(addContainer, 9999999);
         var addCenterContainer = new CenterContainer();
         addCenterContainer.AddChild(addContainer);
         AddChild(addCenterContainer);
@@ -37,7 +37,7 @@ public partial class CrystalsContainer : VBoxContainer
         CreateButton(removeContainer, -1);
         CreateButton(removeContainer, -5);
         CreateButton(removeContainer, -20);
-        CreateButton(removeContainer, -50);
+        CreateButton(removeContainer, -999999);
         var removeCenterContainer = new CenterContainer();
         removeCenterContainer.AddChild(removeContainer);
         AddChild(removeCenterContainer);

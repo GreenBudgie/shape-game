@@ -15,8 +15,6 @@ public partial class WorldModule : PlayerInteractable
     public Module Module { get; private set; } = null!;
 
     private ModuleDisplay _display = null!;
-    private HBoxContainer _priceContainer = null!;
-    private Label _priceLabel = null!;
     private ModuleInfo? _moduleInfo;
     
     private bool _isInShop;
@@ -95,16 +93,6 @@ public partial class WorldModule : PlayerInteractable
             AddChild(centerShape);
             PlayerDetectionArea.AddChild(centerShape.Duplicate());
         }
-        
-        const float priceGap = 50f;
-        var lowestY = PlayerDetectionArea.GetCollisionRects().MaxBy(rect => rect.End.Y).End.Y;
-        
-        _priceContainer = GetNode<HBoxContainer>("PriceContainer"); 
-        _priceContainer.GlobalPosition = _priceContainer.GlobalPosition with { Y = lowestY + priceGap };
-        _priceContainer.Visible = false;
-        
-        _priceLabel = GetNode<Label>("PriceContainer/PriceLabel");
-        _priceLabel.Text = GetActualPrice().ToString();
 
         PlayAppearAnimation();
 
@@ -120,11 +108,6 @@ public partial class WorldModule : PlayerInteractable
     protected override Node2D GetMainVisualNode()
     {
         return _display;
-    }
-
-    private int GetActualPrice()
-    {
-        return Shop.Instance.GetCostWithInflation(Module.Type.Price);
     }
 
     private void OnAnyScreenOpen()
@@ -156,8 +139,6 @@ public partial class WorldModule : PlayerInteractable
         PickUp();
     }
 
-    private Tween? _priceTween;
-
     public void SetInShop()
     {
         _isInShop = true;
@@ -168,14 +149,6 @@ public partial class WorldModule : PlayerInteractable
 
         LinearDamp = PinnedDamp;
         AngularDamp = PinnedDamp;
-
-        _priceContainer.Modulate = _priceContainer.Modulate.AsTransparent();
-        
-        _priceTween?.Kill();
-        _priceTween = CreateTween().SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Quad);
-        _priceTween.FadeIn(_priceContainer, 0.2f);
-        
-        _priceContainer.Visible = true;
     }
 
     public override void OnSelect()
@@ -207,8 +180,9 @@ public partial class WorldModule : PlayerInteractable
             InfoLabel.Instance.ChangeText("Press [E] to pick up");
             return;
         }
-        
-        var isAffordable = CrystalManager.Instance.Crystals >= Module.Type.Price;
+
+        var cost = Shop.Instance.GetCurrentModuleTypeCost(Module.Type);
+        var isAffordable = CrystalManager.Instance.HasCrystals(cost);
         if (!isAffordable)
         {
             InfoLabel.Instance.ChangeText("Not enough crystals to buy");
@@ -263,13 +237,14 @@ public partial class WorldModule : PlayerInteractable
     {
         if (_isInShop)
         {
-            var canBuy = CrystalManager.Instance.HasCrystals(Module.Type.Price);
+            var cost = Shop.Instance.GetCurrentModuleTypeCost(Module.Type);
+            var canBuy = CrystalManager.Instance.HasCrystals(cost);
             if (!canBuy)
             {
                 return;
             }
             
-            CrystalManager.Instance.Crystals -= Module.Type.Price;
+            CrystalManager.Instance.Crystals -= cost;
         }
         
         InventoryManager.Instance.PickUpModule(Module);
