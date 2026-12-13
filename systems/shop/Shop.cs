@@ -16,7 +16,7 @@ public partial class Shop : Node2D
     private readonly List<WorldModule> _shopModules = [];
     
     private RerollButton? _rerollButton;
-    private List<UiFrame> _frames = null!;
+    private List<ShopFrame> _frames = null!;
 
     public Shop()
     {
@@ -25,7 +25,7 @@ public partial class Shop : Node2D
 
     public override void _Ready()
     {
-        _frames = GetChildren().OfType<UiFrame>().ToList();
+        _frames = GetChildren().OfType<ShopFrame>().ToList();
         foreach (var frame in _frames)
         {
             frame.HideInstantly();

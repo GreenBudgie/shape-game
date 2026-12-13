@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://df6ytahijo560" path="res://systems/shop/pointer.png" id="2_q7vm2"]
 [ext_resource type="Script" uid="uid://vg4ndjx68ihd" path="res://systems/shop/AscendPointer.cs" id="4_rxov8"]
 [ext_resource type="Script" uid="uid://cxnbr22s1cxbu" path="res://systems/shop/NextLevelArea.cs" id="5_s7g53"]
-[ext_resource type="PackedScene" uid="uid://djuknjngamaph" path="res://ui/frame/ui_frame.tscn" id="6_5ohwe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8vif8"]
 size = Vector2(3840, 582)
@@ -50,46 +49,3 @@ collision_layer = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CeilingArea" unique_id=63335391]
 position = Vector2(1920, 136.5)
 shape = SubResource("RectangleShape2D_d1iid")
-
-[node name="ShopFrame" parent="." unique_id=1900137796 instance=ExtResource("6_5ohwe")]
-offset_left = 192.0
-offset_top = 192.0
-offset_right = 2816.0
-offset_bottom = 1016.0
-metadata/_edit_group_ = true
-
-[node name="Fill" parent="ShopFrame" index="0" unique_id=1769351706]
-modulate = Color(0.11, 0.11, 0.1023, 0.5019608)
-
-[node name="Outline" parent="ShopFrame" index="1" unique_id=500322254]
-modulate = Color(0.11372549, 0.11372549, 0.105882354, 1)
-
-[node name="InvestFrame" parent="." unique_id=1976232773 instance=ExtResource("6_5ohwe")]
-offset_left = 192.0
-offset_top = 1144.0
-offset_right = 821.0
-offset_bottom = 1968.0
-metadata/_edit_group_ = true
-
-[node name="Fill" parent="InvestFrame" index="0" unique_id=1769351706]
-modulate = Color(0.11, 0.11, 0.1023, 0.5019608)
-
-[node name="Outline" parent="InvestFrame" index="1" unique_id=500322254]
-modulate = Color(0.11372549, 0.11372549, 0.105882354, 1)
-
-[node name="OtherFrame" parent="." unique_id=2116317747 instance=ExtResource("6_5ohwe")]
-offset_left = 949.0
-offset_top = 1144.0
-offset_right = 2816.0
-offset_bottom = 1968.0
-metadata/_edit_group_ = true
-
-[node name="Fill" parent="OtherFrame" index="0" unique_id=1769351706]
-modulate = Color(0.11, 0.11, 0.1023, 0.5019608)
-
-[node name="Outline" parent="OtherFrame" index="1" unique_id=500322254]
-modulate = Color(0.11372549, 0.11372549, 0.105882354, 1)
-
-[editable path="ShopFrame"]
-[editable path="InvestFrame"]
-[editable path="OtherFrame"]

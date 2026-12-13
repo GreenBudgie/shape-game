@@ -1,11 +1,11 @@
-public partial class UiFrame : PanelContainer
+public partial class ShopFrame : PanelContainer
 {
 
     private static readonly PackedScene Scene = GD.Load<PackedScene>("uid://djuknjngamaph");
 
-    public static UiFrame Create()
+    public static ShopFrame Create()
     {
-        var node = Scene.Instantiate<UiFrame>();
+        var node = Scene.Instantiate<ShopFrame>();
         return node;
     }
 

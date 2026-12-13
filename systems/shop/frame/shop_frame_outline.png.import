@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://by01rwwl2i6jd"
-path="res://.godot/imported/ui_frame_outline.png-e6a52d674b28feebf4ad9bd6c69117d7.ctex"
+path="res://.godot/imported/shop_frame_outline.png-fce3f2af21e115b275c51b3a5d4e8395.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/frame/ui_frame_outline.png"
-dest_files=["res://.godot/imported/ui_frame_outline.png-e6a52d674b28feebf4ad9bd6c69117d7.ctex"]
+source_file="res://systems/shop/frame/shop_frame_outline.png"
+dest_files=["res://.godot/imported/shop_frame_outline.png-fce3f2af21e115b275c51b3a5d4e8395.ctex"]
 
 [params]
 
