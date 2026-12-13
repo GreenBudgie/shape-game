@@ -7,7 +7,8 @@ public partial class Shop : Node2D
     private const float InflationPerLevelPercent = 25;
     
     private static readonly RandomNumberGenerator RandomNumberGenerator = new();
-    private static readonly Vector2 RerollButtonSpawnPosition = new(512, 603);
+    private static readonly Vector2 RerollFramePosition = new(192, 192);
+    private static readonly Vector2 RerollFrameSize = new(629, 824);
     private static readonly Vector2 CenterModuleSpawnPosition = new(1504, 603);
     public static Shop Instance { get; private set; } = null!;
 
@@ -16,7 +17,10 @@ public partial class Shop : Node2D
     private readonly List<WorldModule> _shopModules = [];
     
     private RerollButton? _rerollButton;
-    private List<ShopFrame> _frames = null!;
+
+    private ShopFrame _rerollFrame = null!;
+    private ShopFrame _investFrame = null!;
+    private List<ShopFrame> _moduleFrames = null!;
 
     public Shop()
     {
@@ -25,11 +29,20 @@ public partial class Shop : Node2D
 
     public override void _Ready()
     {
-        _frames = GetChildren().OfType<ShopFrame>().ToList();
-        foreach (var frame in _frames)
-        {
-            frame.HideInstantly();
-        }
+        _rerollFrame = ShopFrame.Create();
+        _rerollFrame.GlobalPosition = RerollFramePosition;
+        _rerollFrame.HeaderLabel.Text = "Reroll";
+        _rerollFrame.DescriptionLabel.Hide();
+        _rerollFrame.SetPrice(5);
+        _rerollFrame.SetOutlineColor(ColorScheme.LightBlueGreen);
+        AddChild(_rerollFrame);
+        _rerollFrame.SetSizeDeferred(RerollFrameSize);
+        
+        // _frames = GetChildren().OfType<ShopFrame>().ToList();
+        // foreach (var frame in _frames)
+        // {
+        //     frame.HideInstantly();
+        // }
         
         RemoveShopModules();
         GamePhaseManager.Instance.PhaseChanged += OnPhaseChanged;
@@ -65,21 +78,21 @@ public partial class Shop : Node2D
             InflationPercent += InflationPerLevelPercent;
         }
         
-        foreach (var frame in _frames)
-        {
-            frame.AnimateShow(0.25f);
-        }
-        
+        // foreach (var frame in _frames)
+        // {
+        //     frame.AnimateShow(0.25f);
+        // }
+        //
         SpawnRerollButton();
         SpawnShopModules();
     }
 
     private void HideShop()
     {
-        foreach (var frame in _frames)
-        {
-            frame.AnimateHide(0.25f);
-        }
+        // foreach (var frame in _frames)
+        // {
+        //     frame.AnimateHide(0.25f);
+        // }
         RemoveRerollButton();
         RemoveShopModules();
     }
@@ -87,7 +100,7 @@ public partial class Shop : Node2D
     private void SpawnRerollButton()
     {
         _rerollButton = RerollButton.Create();
-        _rerollButton.GlobalPosition = RerollButtonSpawnPosition;
+        // _rerollButton.GlobalPosition = RerollButtonSpawnPosition;
         ShapeGame.Instance.AddChild(_rerollButton);
         PlayerInteractableManager.Instance.RegisterInteractable(_rerollButton);
     }

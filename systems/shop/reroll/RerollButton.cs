@@ -13,8 +13,6 @@ public partial class RerollButton : PlayerInteractable
   
     private Sprite2D _buttonSprite = null!;
     private Sprite2D _arrowSprite = null!;
-    private HBoxContainer _priceContainer = null!;
-    private Label _priceLabel = null!;
     
     private Tween? _arrowTween;
 
@@ -32,10 +30,6 @@ public partial class RerollButton : PlayerInteractable
         
         PositionRetainer.IsEnabled = true;
         RotationRetainer.IsEnabled = true;
-        
-        _priceContainer = GetNode<HBoxContainer>("PriceContainer"); 
-        _priceLabel = GetNode<Label>("PriceContainer/PriceLabel");
-        UpdateRerollCostText();
 
         PlayAppearAnimation();
     }
@@ -95,7 +89,6 @@ public partial class RerollButton : PlayerInteractable
         Shop.Instance.Reroll();
         CrystalManager.Instance.Crystals -= cost;
         _currentRerollCost += StartRerollCost;
-        UpdateRerollCostText();
     }
 
     public override void OnSelect()
@@ -132,8 +125,4 @@ public partial class RerollButton : PlayerInteractable
         PlayRemoveAnimationAndRemove();
     }
 
-    private void UpdateRerollCostText()
-    {
-        _priceLabel.Text = GetActualRerollCost().ToString();
-    }
 }

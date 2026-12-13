@@ -7,13 +7,8 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j7rsr"]
 
 [node name="ShopFrame" type="PanelContainer" unique_id=1900137796]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -3211.0
-offset_bottom = -1336.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_right = 629.0
+offset_bottom = 824.0
 offset_transform_enabled = true
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_j7rsr")
@@ -38,10 +33,59 @@ patch_margin_top = 64
 patch_margin_right = 64
 patch_margin_bottom = 64
 
-[node name="Label" type="Label" parent="." unique_id=1954411838]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1906411570]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="TopLabels" type="VBoxContainer" parent="MarginContainer" unique_id=861123299]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HeaderLabel" type="RichTextLabel" parent="MarginContainer/TopLabels" unique_id=2076473281]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
 text = "Header"
+scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 20
+maximum_font_size = 80
+
+[node name="DescriptionLabel" type="RichTextLabel" parent="MarginContainer/TopLabels" unique_id=1845599092]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+mouse_filter = 2
+text = "Description"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 16
+maximum_font_size = 48
+
+[node name="BottomLabels" type="VBoxContainer" parent="MarginContainer" unique_id=1673812623]
+layout_mode = 2
+alignment = 2
+
+[node name="PriceLabel" type="RichTextLabel" parent="MarginContainer/BottomLabels" unique_id=672450257]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
+text = "Price"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 20
+maximum_font_size = 54
