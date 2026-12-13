@@ -10,19 +10,34 @@ public partial class Shop : Node2D
     private const int NumberOfModules = 3;
     private const float InflationPerLevelPercent = 25;
     private const float DistanceBetweenFrames = 128;
+    private const float DistanceBetweenModuleFrames = 64;
     private const float DistanceFromEdges = 192;
     private const float DistanceFromRightEdge = 1024;
     private const float FirstColumnWidth = 629;
+    private const float ModuleFrameWidth = 524;
+    private const float ModuleFrameHeightDifference = 64;
+    
+    private static readonly RandomNumberGenerator RandomNumberGenerator = new();
     
     private static readonly float FrameHeight = (ShapeGame.WindowSize.Y - 2 * DistanceFromEdges - DistanceBetweenFrames) / 2f;
+    private static readonly float ModuleFrameHeight = FrameHeight - ModuleFrameHeightDifference;
     private static readonly float RemainingWidth = ShapeGame.WindowSize.X - FirstColumnWidth - DistanceBetweenFrames - DistanceFromEdges - DistanceFromRightEdge;
-    private static readonly RandomNumberGenerator RandomNumberGenerator = new();
     private static readonly Vector2 RerollFramePosition = new(DistanceFromEdges, DistanceFromEdges);
     private static readonly Vector2 RerollFrameSize = new(FirstColumnWidth, FrameHeight);
-    private static readonly Vector2 InvestFramePosition = new(DistanceFromEdges, RerollFramePosition.Y + RerollFrameSize.Y + DistanceBetweenFrames);
+    private static readonly Vector2 InvestFramePosition = new(
+        DistanceFromEdges,
+        RerollFramePosition.Y + RerollFrameSize.Y + DistanceBetweenFrames
+    );
     private static readonly Vector2 InvestFrameSize = new(FirstColumnWidth, FrameHeight);
-    private static readonly Vector2 ModuleFrameSize = new((RemainingWidth - (NumberOfModules - 1) * DistanceBetweenFrames) / NumberOfModules, FrameHeight);
-    private static readonly Vector2 FirstModuleFramePosition = new(RerollFramePosition.X + RerollFrameSize.X + DistanceBetweenFrames, DistanceFromEdges);
+    private static readonly Vector2 ModuleFrameSize = new(ModuleFrameWidth, ModuleFrameHeight);
+    private static readonly Vector2 CenterModuleFramePosition = new(
+        FirstColumnWidth + DistanceBetweenFrames + DistanceFromEdges + RemainingWidth / 2 - ModuleFrameWidth / 2,
+        DistanceFromEdges + ModuleFrameHeightDifference / 2
+    );
+    private static readonly Vector2 FirstModuleFramePosition = new(
+        CenterModuleFramePosition.X - (DistanceBetweenModuleFrames + ModuleFrameWidth) * (NumberOfModules - 1f) / 2f,
+        CenterModuleFramePosition.Y
+    );
     
     public static Shop Instance { get; private set; } = null!;
 
@@ -34,8 +49,8 @@ public partial class Shop : Node2D
 
     private ShopFrame _rerollFrame = null!;
     private ShopFrame _investFrame = null!;
-    private List<ShopFrame> _moduleFrames = [];
-    private List<ShopFrame> _allFrames = [];
+    private readonly List<ShopFrame> _moduleFrames = [];
+    private readonly List<ShopFrame> _allFrames = [];
 
     private bool _isShown = false;
     private float _currentRerollCost = StartRerollCost;
@@ -71,7 +86,7 @@ public partial class Shop : Node2D
         for (var i = 0; i < NumberOfModules; i++)
         {
             var moduleFrame = ShopFrame.Create();
-            moduleFrame.GlobalPosition = new Vector2(FirstModuleFramePosition.X + i * (ModuleFrameSize.X + DistanceBetweenFrames), DistanceFromEdges);
+            moduleFrame.GlobalPosition = new Vector2(FirstModuleFramePosition.X + i * (ModuleFrameSize.X + DistanceBetweenModuleFrames), FirstModuleFramePosition.Y);
             moduleFrame.HeaderLabel.Text = "";
             moduleFrame.DescriptionLabel.Hide();
             AddChild(moduleFrame);
