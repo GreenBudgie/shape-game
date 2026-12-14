@@ -21,8 +21,8 @@ public partial class LevelManager : Node
     private bool _isLevelEnding;
     private double _timeToEndLevel;
 
-    private bool _spawnEnemies = false;
-    private bool _levelProgress = false;
+    private bool _spawnEnemies = true;
+    private bool _levelProgress = true;
 
     public LevelManager()
     {
@@ -41,7 +41,7 @@ public partial class LevelManager : Node
             DebugDraw.AddInfo(() => $"End: {_phasesEnded}");
         }
 
-        EnemyManager.Instance.EnemyDestroyed += OnEnemyDestroyed;
+        EntityManager.Instance.EntityRemoved += OnEntityRemoved;
     }
 
     public override void _Process(double delta)
@@ -94,7 +94,7 @@ public partial class LevelManager : Node
             return false;
         }
         
-        var hasAliveEnemies = EnemyManager.Instance.GetAliveEnemiesCount() > 0;
+        var hasAliveEnemies = EnemyManager.Instance.GetAliveEnemies().Any();
         var hasSpawnables = SpawnableManager.Instance.GetSpawnablesCount() > 0;
         return !hasAliveEnemies && !hasSpawnables;
     }
@@ -222,8 +222,13 @@ public partial class LevelManager : Node
         EmitSignalLevelStarted();
     }
 
-    private void OnEnemyDestroyed(Enemy enemy)
+    private void OnEntityRemoved(Entity entity)
     {
+        if (entity is not Enemy enemy)
+        {
+            return;
+        }
+        
         if (!_levelProgress || Level == null || _phasesEnded)
         {
             return;

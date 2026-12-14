@@ -3,8 +3,6 @@ using System.Linq;
 
 public partial class EnemyManager : Node
 {
-    
-    public static readonly StringName AliveEnemiesGroup = "alive_enemies";
 
     private static readonly Rect2 EnemySpawnArea = new(
         ShapeGame.PlayableArea.Position.X + 128,
@@ -14,13 +12,6 @@ public partial class EnemyManager : Node
     );
 
     public static EnemyManager Instance { get; private set; } = null!;
-    
-    /// <summary>
-    /// Emitted after an enemy has been destroyed. At this point, the enemy is still on screen and in the process
-    /// of removal, but it's not present in alive_enemies group.
-    /// </summary>
-    [Signal]
-    public delegate void EnemyDestroyedEventHandler(Enemy enemy);
     
     public bool EnemiesDropCrystals { get; set; } = true;
 
@@ -42,17 +33,12 @@ public partial class EnemyManager : Node
     /// </summary>
     public IEnumerable<Enemy> GetAliveEnemies()
     {
-        return GetTree().GetNodesInGroup(AliveEnemiesGroup).Cast<Enemy>();
+        return EntityManager.Instance.GetAliveEntities<Enemy>();
     }
 
     public IEnumerable<Enemy> GetNonEnvironmentalAliveEnemies()
     {
-        return GetTree().GetNodesInGroup(AliveEnemiesGroup).Cast<Enemy>().Where(enemy => !enemy.IsEnvironmental);
-    }
-    
-    public int GetAliveEnemiesCount()
-    {
-        return GetTree().GetNodeCountInGroup(AliveEnemiesGroup);
+        return GetAliveEnemies().Where(enemy => !enemy.IsEnvironmental);
     }
 
     private static Vector2 GetRandomEnemySpawnLocation()

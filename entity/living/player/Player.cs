@@ -66,17 +66,20 @@ public partial class Player : Entity
         _instance = this;
     }
 
-    public override void _ExitTree()
+    public override void OnExitTree()
     {
         _lastIndex = GetIndex();
         _playerCollisionDetector.QueueFree();
         _instance = null;
     }
 
+    public override Color GetColor()
+    {
+        return ColorScheme.LightBlueGreen;
+    }
+
     protected override void Setup()
     {
-        Effects.GlowColor = ColorScheme.LightBlueGreen;
-
         _leftBlaster = Blaster.Create(InventoryManager.Instance.LeftBlasterInventory);
         AddChild(_leftBlaster);
         _rightBlaster = Blaster.Create(InventoryManager.Instance.RightBlasterInventory);
@@ -89,7 +92,6 @@ public partial class Player : Entity
 
         HealthController.MaxHealth = 10;
         HealthController.InvulnerabilityPeriod = 0.1f;
-        HealthController.Destroyed += OnDestroy;
         HealthController.HealthChanged += OnHealthChanged;
     }
     
@@ -98,7 +100,7 @@ public partial class Player : Entity
         PlayerManager.Instance.EmitSignal(PlayerManager.SignalName.HealthChanged, HealthController.Health);
     }
 
-    private void OnDestroy()
+    public override void OnDestroy()
     {
         PlayerManager.Instance.EmitSignal(PlayerManager.SignalName.Destroyed);
     }

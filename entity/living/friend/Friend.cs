@@ -15,8 +15,6 @@ public partial class Friend : Entity
     protected override void Setup()
     {
         Rotation = RandomUtils.RandomAngle();
-        
-        Effects.GlowColor = ColorScheme.LightGreen;
 
         HealthController.MaxHealth = 1;
         HealthController.IsInvulnerable = true;
@@ -30,6 +28,11 @@ public partial class Friend : Entity
         _rotationRetainer.Force = 1000f;
         _rotationRetainer.Threshold = 2;
         _rotationRetainer.RotationToRetain = Pi;
+    }
+
+    public override Color GetColor()
+    {
+        return ColorScheme.LightGreen;
     }
 
     public void HoldPosition(Vector2 position)

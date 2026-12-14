@@ -7,16 +7,21 @@ public partial class EnemyDamageModule : ModifierModule
 
     protected override void OnActivate()
     {
-        EnemyManager.Instance.EnemyDestroyed += OnEnemyDestroyed;
+        EntityManager.Instance.EntityRemoved += OnEntityRemoved;
     }
 
     protected override void OnDeactivate()
     {
-        EnemyManager.Instance.EnemyDestroyed -= OnEnemyDestroyed;
+        EntityManager.Instance.EntityRemoved -= OnEntityRemoved;
     }
 
-    private void OnEnemyDestroyed(Enemy enemy)
+    private void OnEntityRemoved(Entity entity)
     {
+        if (entity is not Enemy enemy)
+        {
+            return;
+        }
+        
         if (enemy.IsEnvironmental)
         {
             return;

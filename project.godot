@@ -51,6 +51,7 @@ level_walls=""
 alive_enemies=""
 falling_crystals=""
 spawnables=""
+alive_entities=""
 
 [gui]
 

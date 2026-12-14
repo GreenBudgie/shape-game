@@ -1,6 +1,5 @@
 public abstract partial class Enemy : Entity
 {
-    public abstract Color GetColor();
     
     protected bool IsActive { get; private set; }
 
@@ -14,10 +13,6 @@ public abstract partial class Enemy : Entity
 
     protected override void Setup()
     {
-        AddToGroup(EnemyManager.AliveEnemiesGroup);
-        
-        Effects.GlowColor = GetColor();
-
         var pointer = new PointerArea(this)
         {
             PointerColor = GetColor(),
@@ -30,8 +25,6 @@ public abstract partial class Enemy : Entity
             Deactivate();
             GetTree().CreateTimer(GetTimeToActivate()).Timeout += Activate;
         }
-        
-        HealthController.Destroyed += OnDestroy;
     }
     
     private void Deactivate()
@@ -76,21 +69,12 @@ public abstract partial class Enemy : Entity
         return 1;
     }
 
-    private void OnDestroy()
+    public override void OnDestroy()
     {
-        RemoveFromGroup(EnemyManager.AliveEnemiesGroup);
-        CollisionLayer = 0;
-        CollisionMask = 0;
-
-        Callable.From(SpawnParticles).CallNextPhysicsFrame(GetTree());
-
         if (EnemyManager.Instance.EnemiesDropCrystals)
         {
             DropCrystals();
         }
-
-
-        EnemyManager.Instance.EmitSignal(EnemyManager.SignalName.EnemyDestroyed, this);
     }
 
     private void DropCrystals()
@@ -99,22 +83,6 @@ public abstract partial class Enemy : Entity
         {
             FallingCrystal.Spawn(Area.GetRandomGlobalPoint());
         }
-    }
-
-    private void SpawnParticles()
-    {
-        BurstParticleEffect.Create(GlobalPosition)
-            .AreaShape(Area)
-            .WithTexture(ParticleTextures.Square)
-            .WithAmountPerPixel(0.15f)
-            .Color(GetColor())
-            .InheritVelocity(this)
-            .VelocitySpreadFactor(0.08f)
-            .MinVelocity(300f)
-            .VelocityDelta(150f)
-            .MaxVelocity(2000f)
-            .Configure()
-            .Spawn();
     }
 
 }

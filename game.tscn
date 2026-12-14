@@ -29,6 +29,7 @@
 [ext_resource type="Script" uid="uid://dcfyc3mh3ufim" path="res://debug/DebugDraw.cs" id="19_boyg6"]
 [ext_resource type="Script" uid="uid://cncdoym5y3n6m" path="res://entity/spawnables/SpawnableManager.cs" id="19_vaj68"]
 [ext_resource type="Script" uid="uid://c68pii1vyb4hg" path="res://module/effect/ModuleEffectManager.cs" id="22_5b14r"]
+[ext_resource type="Script" uid="uid://f0651wsswgs" path="res://entity/living/EntityManager.cs" id="26_dhpj7"]
 [ext_resource type="Script" uid="uid://c5verd07fiq43" path="res://systems/interactable/PlayerInteractableManager.cs" id="26_xfvwf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_87y3e"]
@@ -588,6 +589,9 @@ script = ExtResource("19_vaj68")
 
 [node name="PlayerInteractableManager" type="Node" parent="." unique_id=1745267530]
 script = ExtResource("26_xfvwf")
+
+[node name="EntityManager" type="Node" parent="." unique_id=361916181]
+script = ExtResource("26_dhpj7")
 
 [node name="MouseInputManager" type="Node2D" parent="." unique_id=1359638225]
 process_mode = 3
