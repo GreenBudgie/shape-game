@@ -38,6 +38,9 @@ public partial class Shop : Node2D
         CenterModuleFramePosition.X - (DistanceBetweenModuleFrames + ModuleFrameWidth) * (NumberOfModules - 1f) / 2f,
         CenterModuleFramePosition.Y
     );
+
+    private static readonly Vector2 FriendSpawnPosition = new(ShapeGame.WindowSize.X - DistanceFromRightEdge / 2, -256);
+    private static readonly Vector2 FriendHoldPosition = new(ShapeGame.WindowSize.X - DistanceFromRightEdge / 2, 512);
     
     public static Shop Instance { get; private set; } = null!;
 
@@ -51,6 +54,7 @@ public partial class Shop : Node2D
     private ShopFrame _investFrame = null!;
     private readonly List<ShopFrame> _moduleFrames = [];
     private readonly List<ShopFrame> _allFrames = [];
+    private Friend? _friend;
 
     private bool _isShown = false;
     private float _currentRerollCost = StartRerollCost;
@@ -162,6 +166,7 @@ public partial class Shop : Node2D
         
         SpawnRerollButton();
         SpawnShopModules();
+        SpawnFriend();
                 
         foreach (var frame in _allFrames)
         {
@@ -177,13 +182,15 @@ public partial class Shop : Node2D
         }
 
         _isShown = false;
-        
+
+        RemoveRerollButton();
+        RemoveShopModules();
+        RemoveFriend();
+                
         foreach (var frame in _allFrames)
         {
             frame.AnimateHide(0.25f);
         }
-        RemoveRerollButton();
-        RemoveShopModules();
     }
 
     private void SpawnRerollButton()
@@ -231,6 +238,35 @@ public partial class Shop : Node2D
             moduleFrame.SetOutlineColor(color);
             moduleFrame.SetPrice(GetCurrentModuleTypeCost(shopModule.Module.Type));
         }
+    }
+
+    private void SpawnFriend()
+    {
+        if (_friend != null)
+        {
+            return;
+        }
+        
+        _friend = Friend.Create();
+        _friend.GlobalPosition = GetRandomFriendSpawnPosition();
+        ShapeGame.Instance.AddChild(_friend);
+        _friend.HoldPosition(FriendHoldPosition);
+    }
+
+    private void RemoveFriend()
+    {
+        if (_friend == null)
+        {
+            return;
+        }
+
+        _friend.FlyBack(GetRandomFriendSpawnPosition());
+        _friend = null;
+    }
+
+    private Vector2 GetRandomFriendSpawnPosition()
+    {
+        return FriendSpawnPosition + RandomUtils.RandomPointInRadius(128);
     }
 
     private void RemoveShopModules()

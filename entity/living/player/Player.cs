@@ -36,7 +36,6 @@ public partial class Player : Entity
     
     private static int _lastIndex = -1;
 
-    private Vector2 _windowCenter;
     private Blaster _leftBlaster = null!;
     private Blaster _rightBlaster = null!;
     private ShapeCast2D _playerCollisionDetector = null!;

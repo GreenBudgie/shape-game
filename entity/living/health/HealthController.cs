@@ -25,8 +25,8 @@ public partial class HealthController(Entity owner) : Node2D
     public float Health { get; private set; }
 
     /// <summary>
-    /// When true, damage will never be received. However, healing will still work.
-    /// Any damage will be treated as 0.
+    /// When true, health will not be updated upon damage. Healing will work.
+    /// Damage effects will still be shown, though. HealthChanged signal will still be emitted.
     /// </summary>
     public bool IsInvulnerable { get; set; }
 
@@ -106,7 +106,7 @@ public partial class HealthController(Entity owner) : Node2D
             return;
         }
 
-        if (delta < 0 && IsInvulnerableTo(source))
+        if (delta < 0 && IsInvulnerableToSource(source))
         {
             // Invulnerability period is active, do nothing on damage
             return;
@@ -119,7 +119,7 @@ public partial class HealthController(Entity owner) : Node2D
             Health = Clamp(Health + delta, 0, MaxHealth);
         }
         
-        if (delta < 0 && IsZeroApprox(InvulnerabilityPeriod) && source.HasValue)
+        if (delta < 0 && !IsZeroApprox(InvulnerabilityPeriod) && source.HasValue)
         {
             _invulnerableUntil[source.Value] = _elapsedTime + InvulnerabilityPeriod;
         }
@@ -237,13 +237,8 @@ public partial class HealthController(Entity owner) : Node2D
         }
     }
 
-    private bool IsInvulnerableTo(DamageSource? source)
+    private bool IsInvulnerableToSource(DamageSource? source)
     {
-        if (IsInvulnerable)
-        {
-            return true;
-        }
-        
         return source.HasValue
                && _invulnerableUntil.TryGetValue(source.Value, out var until)
                && until > _elapsedTime;
