@@ -21,10 +21,34 @@ public abstract partial class PlayerInteractable : RigidBody2D
     protected PositionRetainer PositionRetainer = null!;
     protected RotationRetainer RotationRetainer = null!;
 
+    private bool _processUse;    
+    private bool _processAltUse;    
+
     /// <summary>
     /// Called when player presses "use" while hovering on top of interactable
     /// </summary>
     public abstract void OnUse();
+
+    /// <summary>
+    /// Continuously called while player is holding the "use" button on top of the interactable
+    /// </summary>
+    public virtual void ProcessUse(double delta)
+    {
+    }
+    
+    /// <summary>
+    /// Called when player presses "alt use" while hovering on top of interactable
+    /// </summary>
+    public virtual void OnAltUse()
+    {
+    }
+    
+    /// <summary>
+    /// Continuously called while player is holding the "alt use" button on top of the interactable
+    /// </summary>
+    public virtual void ProcessAltUse(double delta)
+    {
+    }
     
     /// <summary>
     /// Called when player hovers over an interactable
@@ -70,6 +94,38 @@ public abstract partial class PlayerInteractable : RigidBody2D
         RotationRetainer.IsEnabled = false;
         RotationRetainer.Force = 10000f;
         RotationRetainer.Threshold = 0;
+    }
+
+    public sealed override void _Process(double delta)
+    {
+        if (IsRemoving || !IsSelected)
+        {
+            return;
+        } 
+        
+        if (_processUse)
+        {
+            ProcessUse(delta);
+        }
+
+        if (_processAltUse)
+        {
+            ProcessAltUse(delta);
+        }
+    }
+
+    public void Select()
+    {
+        IsSelected = true;
+        OnSelect();
+    }
+
+    public void Deselect()
+    {
+        IsSelected = false;
+        _processUse = false;
+        _processAltUse = false;
+        OnDeselect();
     }
 
     protected void PlaySelectAnimation()
@@ -167,14 +223,33 @@ public abstract partial class PlayerInteractable : RigidBody2D
         {
             return;
         }
-        
-        if (!@event.IsActionPressed(InputConstants.Use))
+
+        if (@event.IsActionPressed(InputConstants.Use))
         {
+            _processUse = true;
+            OnUse();
+            GetViewport().SetInputAsHandled();
             return;
         }
         
-        OnUse();
-        GetViewport().SetInputAsHandled();
+        if (_processUse && @event.IsActionReleased(InputConstants.Use))
+        {
+            _processUse = false;
+            return;
+        }
+        
+        if (@event.IsActionPressed(InputConstants.AltUse))
+        {
+            _processAltUse = true;
+            OnAltUse();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+        
+        if (_processUse && @event.IsActionReleased(InputConstants.AltUse))
+        {
+            _processAltUse = false;
+        }
     }
 
     public void Remove()
@@ -183,6 +258,9 @@ public abstract partial class PlayerInteractable : RigidBody2D
         {
             return;
         }
+
+        _processUse = false;
+        _processAltUse = false;
         
         IsRemoving = true;
         PlayerInteractableManager.Instance.OnInteractableRemoved(this);

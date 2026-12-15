@@ -50,8 +50,7 @@ public partial class PlayerInteractableManager : Node
         
         DeselectInteractable();
         _selectedInteractable = interactable;
-        _selectedInteractable.IsSelected = true;
-        interactable.OnSelect();
+        interactable.Select();
     }
 
     private void DeselectInteractable()
@@ -61,8 +60,7 @@ public partial class PlayerInteractableManager : Node
             return;
         }
         
-        _selectedInteractable.IsSelected = false;
-        _selectedInteractable.OnDeselect();
+        _selectedInteractable.Deselect();
         _selectedInteractable = null;
     }
 

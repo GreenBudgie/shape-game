@@ -15,5 +15,6 @@ public enum CollisionLayers
     PiercingPlayerProjectiles = 12,
     PiercingEnemyProjectiles = 13,
     PlayerColliderMask = 14,
+    BankCrystals = 15,
     
 }

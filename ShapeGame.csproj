@@ -18,6 +18,7 @@
     </ItemGroup>
     <ItemGroup>
         <Content Include="credit.txt" />
+        <Content Include="todo.md" />
     </ItemGroup>
     <ItemGroup>
       <Folder Include="entity\common\fire\" />

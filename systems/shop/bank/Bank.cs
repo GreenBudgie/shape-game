@@ -28,11 +28,6 @@ public partial class Bank : PlayerInteractable
         PlayAppearAnimation();
     }
 
-    public override void _Process(double delta)
-    {
-        GD.Print(Modulate.A);
-    }
-
     protected override Sprite2D GetMainSprite()
     {
         return _sprite;
@@ -45,7 +40,9 @@ public partial class Bank : PlayerInteractable
 
     public override void OnUse()
     {
-        
+        var crystal = BankCrystal.Create();
+        crystal.GlobalPosition = GlobalPosition;
+        ShapeGame.Instance.AddChild(crystal);
     }
 
     public override void OnSelect()

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://crk44iixtjpq4"]
+
+[ext_resource type="Script" uid="uid://cyksj71owqbnd" path="res://systems/shop/bank/BankCrystal.cs" id="1_7cplt"]
+[ext_resource type="Texture2D" uid="uid://cc6kf5lcjwfnr" path="res://systems/shop/bank/bank_crystal.png" id="2_7cplt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1k7q"]
+size = Vector2(30, 30)
+
+[node name="BankCrystal" type="RigidBody2D" unique_id=484131422]
+collision_layer = 16384
+collision_mask = 16688
+mass = 0.1
+continuous_cd = 1
+max_contacts_reported = 2
+script = ExtResource("1_7cplt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1973219322]
+texture = ExtResource("2_7cplt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=54834143]
+shape = SubResource("RectangleShape2D_e1k7q")

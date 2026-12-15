@@ -20,7 +20,6 @@ max_contacts_reported = 2
 script = ExtResource("1_qiyar")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1973219322]
-position = Vector2(0.5, 0.5)
 texture = ExtResource("1_5v78r")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=54834143]
