@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://domwef86u4mlg"]
+
+[ext_resource type="Script" uid="uid://dq82psvaeh1ng" path="res://systems/shop/bank/Bank.cs" id="1_kwwhc"]
+[ext_resource type="Texture2D" uid="uid://b828imgiwesu5" path="res://systems/shop/bank/bank.png" id="2_kwwhc"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rp0bx"]
+friction = 0.25
+bounce = 0.75
+
+[node name="Bank" type="RigidBody2D" unique_id=324631914]
+z_index = -1
+collision_layer = 16
+collision_mask = 490
+physics_material_override = SubResource("PhysicsMaterial_rp0bx")
+gravity_scale = 0.0
+linear_damp = 6.0
+angular_damp = 6.0
+script = ExtResource("1_kwwhc")
+
+[node name="PlayerDetectionArea" type="Area2D" parent="." unique_id=1769154626]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PlayerDetectionArea" unique_id=1961532056]
+polygon = PackedVector2Array(-114, 114, -86, 128, 87, 128, 116, 112, 128, 86, 128, -87, 114, -114, 87, -128, -87, -128, -113, -115, -128, -86, -128, 87)
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=456154365]
+texture = ExtResource("2_kwwhc")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=62897878]
+polygon = PackedVector2Array(-114, 114, -86, 128, 87, 128, 116, 112, 128, 86, 128, -87, 114, -114, 87, -128, -87, -128, -113, -115, -128, -86, -128, 87)

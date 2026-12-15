@@ -55,6 +55,7 @@ public partial class Shop : Node2D
     private readonly List<ShopFrame> _moduleFrames = [];
     private readonly List<ShopFrame> _allFrames = [];
     private Friend? _friend;
+    private Bank? _bank;
 
     private bool _isShown = false;
     private float _currentRerollCost = StartRerollCost;
@@ -167,6 +168,7 @@ public partial class Shop : Node2D
         SpawnRerollButton();
         SpawnShopModules();
         SpawnFriend();
+        SpawnBank();
                 
         foreach (var frame in _allFrames)
         {
@@ -186,6 +188,7 @@ public partial class Shop : Node2D
         RemoveRerollButton();
         RemoveShopModules();
         RemoveFriend();
+        RemoveBank();
                 
         foreach (var frame in _allFrames)
         {
@@ -263,6 +266,30 @@ public partial class Shop : Node2D
         _friend.FlyBack(GetRandomFriendSpawnPosition());
         _friend = null;
     }
+
+    private void SpawnBank()
+    {
+        if (_bank != null)
+        {
+            return;
+        }
+
+        _bank = Bank.Create();
+        _bank.GlobalPosition = _investFrame.GetRect().GetCenter();
+        ShapeGame.Instance.AddChild(_bank);
+        PlayerInteractableManager.Instance.RegisterInteractable(_bank);
+    }
+    
+    private void RemoveBank()
+    {
+        if (!IsInstanceValid(_bank))
+        {
+            return;
+        }
+        
+        _bank.Remove();
+    }
+
 
     private Vector2 GetRandomFriendSpawnPosition()
     {
