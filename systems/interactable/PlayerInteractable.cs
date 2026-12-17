@@ -35,6 +35,13 @@ public abstract partial class PlayerInteractable : RigidBody2D
     public virtual void ProcessUse(double delta)
     {
     }
+
+    /// <summary>
+    /// Called when player releases "use" while hovering on top of interactable, or flies away while holding use
+    /// </summary>
+    public virtual void OnStopUse()
+    {
+    }
     
     /// <summary>
     /// Called when player presses "alt use" while hovering on top of interactable
@@ -47,6 +54,13 @@ public abstract partial class PlayerInteractable : RigidBody2D
     /// Continuously called while player is holding the "alt use" button on top of the interactable
     /// </summary>
     public virtual void ProcessAltUse(double delta)
+    {
+    }
+    
+    /// <summary>
+    /// Called when player releases "alt use" while hovering on top of interactable, or flies away while holding alt use
+    /// </summary>
+    public virtual void OnStopAltUse()
     {
     }
     
@@ -122,6 +136,19 @@ public abstract partial class PlayerInteractable : RigidBody2D
 
     public void Deselect()
     {
+        if (IsSelected)
+        {
+            if (_processUse)
+            {
+                OnStopUse();
+            }
+
+            if (_processAltUse)
+            {
+                OnStopAltUse();
+            }
+        }
+        
         IsSelected = false;
         _processUse = false;
         _processAltUse = false;

@@ -21,8 +21,7 @@ public partial class LevelManager : Node
     private bool _isLevelEnding;
     private double _timeToEndLevel;
 
-    private bool _spawnEnemies = false;
-    private bool _levelProgress = false;
+    public bool SpawnEnemies { get; private set; } = false;
 
     public LevelManager()
     {
@@ -74,17 +73,11 @@ public partial class LevelManager : Node
 
         EndPhases();
     }
-    
-    public bool ToggleLevelProgress()
-    {
-        _levelProgress = !_levelProgress;
-        return _levelProgress;
-    }
 
     public bool ToggleEnemySpawning()
     {
-        _spawnEnemies = !_spawnEnemies;
-        return _spawnEnemies;
+        SpawnEnemies = !SpawnEnemies;
+        return SpawnEnemies;
     }
 
     private bool ShouldEndLevel()
@@ -143,7 +136,7 @@ public partial class LevelManager : Node
             return;
         }
 
-        if (_spawnEnemies)
+        if (SpawnEnemies)
         {
             _timeToSpawnPolysteroids -= delta;
             _timeToSpawnEnemies -= delta;
@@ -224,12 +217,12 @@ public partial class LevelManager : Node
 
     private void OnEntityRemoved(Entity entity)
     {
-        if (entity is not Enemy enemy)
+        if (entity is not Enemy)
         {
             return;
         }
         
-        if (!_levelProgress || Level == null || _phasesEnded)
+        if (!SpawnEnemies || Level == null || _phasesEnded)
         {
             return;
         }

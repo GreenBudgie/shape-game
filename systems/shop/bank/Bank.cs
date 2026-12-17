@@ -1,5 +1,10 @@
+using System.Collections.Generic;
+
 public partial class Bank : PlayerInteractable
 {
+
+    private const int MaxInvestTicks = 10;
+    private const float FullInvestTime = 2;
 
     private static readonly PackedScene Scene = GD.Load<PackedScene>("uid://domwef86u4mlg");
 
@@ -7,6 +12,20 @@ public partial class Bank : PlayerInteractable
     {
         var node = Scene.Instantiate<Bank>();
         return node;
+    }
+
+    private static readonly List<InvestTiming> Timings = [];
+
+    static Bank()
+    {
+        for (var i = 0; i < MaxInvestTicks; i++)
+        {
+            var x = MaxInvestTicks - i - 1;
+            var time = Sqrt(i) / (3f / FullInvestTime);
+            var percent = 1 / Pow(1.5f, x);
+            
+            Timings.Add(new InvestTiming(time, percent));
+        }
     }
   
     private Sprite2D _sprite = null!;
@@ -59,5 +78,7 @@ public partial class Bank : PlayerInteractable
     {
         PlayRemoveAnimationAndRemove();
     }
+
+    private record struct InvestTiming(float Time, float Percent);
 
 }
