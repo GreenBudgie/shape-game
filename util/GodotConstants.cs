@@ -5,6 +5,7 @@ public static class GodotConstants
     
     // Cached node paths for common properties to use in tweens
     public static readonly NodePath PositionProperty = "position";
+    public static readonly NodePath GlobalPositionProperty = "global_position";
     public static readonly NodePath RotationProperty = "rotation";
     public static readonly NodePath RotationDegreesProperty = "rotation_degrees";
     public static readonly NodePath ScaleProperty = "scale";

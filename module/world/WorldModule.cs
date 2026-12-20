@@ -9,8 +9,6 @@ public partial class WorldModule : PlayerInteractable
     private static readonly PackedScene ConnectionShapeScene = GD.Load<PackedScene>("uid://do5oc5gogcakt");
     private static readonly PackedScene HexShapeScene = GD.Load<PackedScene>("uid://cqy7bjj6axtb2");
     private static readonly PackedScene CenterShapeScene = GD.Load<PackedScene>("uid://ck6x6rcjytgyo");
-    
-    private static readonly AudioStream HoverSound = GD.Load<AudioStream>("uid://dwa5hifbjtvf5");
 
     public Module Module { get; private set; } = null!;
 
@@ -172,8 +170,6 @@ public partial class WorldModule : PlayerInteractable
         
         _moduleInfo = ModuleInfo.Create(Module);
         ShapeGame.Instance.AddChild(_moduleInfo);
-
-        SoundManager.Instance.PlaySound(HoverSound).RandomizePitchOffset(0.1f);
         
         if (!_isInShop)
         {

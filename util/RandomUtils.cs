@@ -158,6 +158,11 @@ public static class RandomUtils
         var index = GD.RandRange(0, list.Count - 1);
         return list[index];
     }
+    
+    public static T? GetRandomOrNull<T>(this List<T> list)
+    {
+        return list.Count == 0 ? default : list.GetRandom();
+    }
 
     /// <summary>
     /// Returns random angle from 0 to 2pi, in radians

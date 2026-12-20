@@ -45,6 +45,17 @@ public partial class Shop : Node2D
     public static Shop Instance { get; private set; } = null!;
 
     public float InflationPercent = 0;
+    private int _investedCrystals;
+
+    public int InvestedCrystals
+    {
+        get => _investedCrystals;
+        set
+        {
+            _investedCrystals = value;
+            UpdateInvestedCrystals();
+        }
+    }
 
     private readonly List<WorldModule> _shopModules = [];
     
@@ -83,7 +94,7 @@ public partial class Shop : Node2D
         _investFrame.HeaderLabel.Modulate = ColorScheme.Yellow;
         _investFrame.DescriptionLabel.Text = "+25% next shop";
         _investFrame.DescriptionLabel.Modulate = ColorScheme.Yellow;
-        _investFrame.SetPrice(5);
+        _investFrame.SetPrice(0);
         _investFrame.SetOutlineColor(ColorScheme.Yellow);
         AddChild(_investFrame);
         _investFrame.SetSizeDeferred(InvestFrameSize);
@@ -111,6 +122,11 @@ public partial class Shop : Node2D
 
         RemoveShopModules();
         GamePhaseManager.Instance.PhaseChanged += OnPhaseChanged;
+    }
+
+    private void UpdateInvestedCrystals()
+    {
+        _investFrame.SetPrice(InvestedCrystals);
     }
 
     public void Reroll()

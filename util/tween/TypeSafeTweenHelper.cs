@@ -9,6 +9,11 @@ public static class TypeSafeTweenHelper
         return tween.TweenProperty(node, PositionProperty, finalVal, duration);
     }
     
+    public static PropertyTweener TweenGlobalPosition(this Tween tween, GodotObject node, Vector2 finalVal, float duration)
+    {
+        return tween.TweenProperty(node, GlobalPositionProperty, finalVal, duration);
+    }
+    
     public static PropertyTweener TweenRotation(this Tween tween, GodotObject node, float finalVal, float duration)
     {
         return tween.TweenProperty(node, RotationProperty, finalVal, duration);

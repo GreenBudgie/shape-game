@@ -9,6 +9,8 @@ public abstract partial class PlayerInteractable : RigidBody2D
     
     protected const float AnimationDuration = 0.15f;
     protected const float AlphaTweenDuration = 0.15f;
+    
+    private static readonly AudioStream HoverSound = GD.Load<AudioStream>("uid://dwa5hifbjtvf5");
 
     public bool IsSelected { get; set; }
     public bool IsHovered { get; private set; }
@@ -21,8 +23,8 @@ public abstract partial class PlayerInteractable : RigidBody2D
     protected PositionRetainer PositionRetainer = null!;
     protected RotationRetainer RotationRetainer = null!;
 
-    private bool _processUse;    
-    private bool _processAltUse;    
+    protected bool IsProcessingUse { get; private set; }    
+    protected bool IsProcessingAltUse { get; private set; }    
 
     /// <summary>
     /// Called when player presses "use" while hovering on top of interactable
@@ -117,12 +119,12 @@ public abstract partial class PlayerInteractable : RigidBody2D
             return;
         } 
         
-        if (_processUse)
+        if (IsProcessingUse)
         {
             ProcessUse(delta);
         }
 
-        if (_processAltUse)
+        if (IsProcessingAltUse)
         {
             ProcessAltUse(delta);
         }
@@ -131,6 +133,7 @@ public abstract partial class PlayerInteractable : RigidBody2D
     public void Select()
     {
         IsSelected = true;
+        SoundManager.Instance.PlaySound(HoverSound).RandomizePitchOffset(0.1f);
         OnSelect();
     }
 
@@ -138,28 +141,34 @@ public abstract partial class PlayerInteractable : RigidBody2D
     {
         if (IsSelected)
         {
-            if (_processUse)
+            if (IsProcessingUse)
             {
                 OnStopUse();
             }
 
-            if (_processAltUse)
+            if (IsProcessingAltUse)
             {
                 OnStopAltUse();
             }
         }
         
         IsSelected = false;
-        _processUse = false;
-        _processAltUse = false;
+        IsProcessingUse = false;
+        IsProcessingAltUse = false;
         OnDeselect();
     }
+
+    protected virtual bool AnimateScale => true;
 
     protected void PlaySelectAnimation()
     {
         AnimationTween?.Kill();
         AnimationTween = CreateTween().SetParallel().SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
-        AnimationTween.TweenScale(GetMainVisualNode(), 1.1f, AnimationDuration);
+        if (AnimateScale)
+        {
+            AnimationTween.TweenScale(GetMainVisualNode(), 1.1f, AnimationDuration);
+        }
+
         AnimationTween.TweenGlowRadius(Effects, 60, AnimationDuration);
         
         var glowFadeInTweener = AnimationTween.TweenGlowFadeIn(Effects, AnimationDuration);
@@ -167,15 +176,23 @@ public abstract partial class PlayerInteractable : RigidBody2D
         {
             glowFadeInTweener.SetDelay(AlphaTweenDuration - AlphaTween.GetTotalElapsedTime());
         }
+        
+        Shake(true);
     }
     
     protected void PlayDeselectAnimation()
     {
         AnimationTween?.Kill();
         AnimationTween = CreateTween().SetParallel().SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
-        AnimationTween.TweenScaleReset(GetMainVisualNode(), AnimationDuration);
+        if (AnimateScale)
+        {
+            AnimationTween.TweenScaleReset(GetMainVisualNode(), AnimationDuration);
+        }
+
         AnimationTween.TweenGlowRadius(Effects, 0, AnimationDuration);
         AnimationTween.TweenGlowFadeOut(Effects, AnimationDuration);
+        
+        Shake(false);
     }
 
     protected void PlayRemoveAnimationAndRemove()
@@ -251,31 +268,33 @@ public abstract partial class PlayerInteractable : RigidBody2D
             return;
         }
 
-        if (@event.IsActionPressed(InputConstants.Use))
+        if (!IsProcessingAltUse && @event.IsActionPressed(InputConstants.Use))
         {
-            _processUse = true;
+            IsProcessingUse = true;
             OnUse();
             GetViewport().SetInputAsHandled();
             return;
         }
         
-        if (_processUse && @event.IsActionReleased(InputConstants.Use))
+        if (IsProcessingUse && @event.IsActionReleased(InputConstants.Use))
         {
-            _processUse = false;
+            IsProcessingUse = false;
+            OnStopUse();
             return;
         }
         
-        if (@event.IsActionPressed(InputConstants.AltUse))
+        if (!IsProcessingUse && @event.IsActionPressed(InputConstants.AltUse))
         {
-            _processAltUse = true;
+            IsProcessingAltUse = true;
             OnAltUse();
             GetViewport().SetInputAsHandled();
             return;
         }
         
-        if (_processUse && @event.IsActionReleased(InputConstants.AltUse))
+        if (IsProcessingAltUse && @event.IsActionReleased(InputConstants.AltUse))
         {
-            _processAltUse = false;
+            IsProcessingAltUse = false;
+            OnStopAltUse();
         }
     }
 
@@ -286,8 +305,8 @@ public abstract partial class PlayerInteractable : RigidBody2D
             return;
         }
 
-        _processUse = false;
-        _processAltUse = false;
+        IsProcessingUse = false;
+        IsProcessingAltUse = false;
         
         IsRemoving = true;
         PlayerInteractableManager.Instance.OnInteractableRemoved(this);
@@ -297,6 +316,22 @@ public abstract partial class PlayerInteractable : RigidBody2D
     public virtual void OnRemove()
     {
         QueueFree();
+    }
+    
+    protected virtual void Shake(bool inwards)
+    {
+        ApplyTorqueImpulse(RandomUtils.RandomSignedDeltaRange(5000, 1000));
+        
+        var player = Player.FindPlayer();
+        if (player == null)
+        {
+            ApplyCentralImpulse(RandomUtils.RandomNormalizedVector() * RandomUtils.Range(100, 200));
+            return;
+        }
+        
+        var sign = inwards ? 1 : -1;
+        var vectorToPlayer = GlobalPosition.DirectionTo(player.GlobalPosition);
+        ApplyCentralImpulse(sign * vectorToPlayer * RandomUtils.Range(100, 200));
     }
 
 }
