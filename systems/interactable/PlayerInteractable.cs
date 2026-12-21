@@ -130,6 +130,59 @@ public abstract partial class PlayerInteractable : RigidBody2D
         }
     }
 
+    public sealed override void _PhysicsProcess(double delta)
+    {
+        if (IsRemoving || IsSelected)
+        {
+            return;
+        }
+        
+        HandleMovement(delta);
+    }
+
+    private double _forceTime;
+    private double _torqueTime;
+    private Vector2 _force;
+    private float _torque;
+    private Vector2 _currentForce;
+    private float _currentTorque;
+
+    private void HandleMovement(double delta)
+    {
+        _forceTime -= delta;
+        
+        if (_forceTime <= 0)
+        {
+            ChangeForceMovement();
+        }
+        
+        _torqueTime -= delta;
+        
+        if (_torqueTime <= 0)
+        {
+            ChangeTorqueMovement();
+        }
+        
+        var weight = 1f - Exp(-4f * (float)delta);
+        _currentForce = _currentForce.Lerp(_force, weight);
+        _currentTorque = Lerp(_currentTorque, _torque, weight);
+
+        ApplyForce(_currentForce);
+        ApplyTorque(_currentTorque);
+    }
+
+    private void ChangeTorqueMovement()
+    {
+        _torqueTime = RandomUtils.Range(0.6f, 1.5f);
+        _torque = RandomUtils.RandomSignedDeltaRange(5000, 1000);
+    }
+    
+    private void ChangeForceMovement()
+    {
+        _forceTime = RandomUtils.Range(0.6f, 1.2f);
+        _force = RandomUtils.RandomNormalizedVector() * RandomUtils.Range(40, 80);
+    }
+
     public void Select()
     {
         IsSelected = true;
