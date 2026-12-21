@@ -48,7 +48,7 @@ public partial class Bank : PlayerInteractable
         RotationRetainer.RotationToRetain = Pi / 4;
 
         PlayAppearAnimation();
-        UpdatePhysicalCrystals(true, true);
+        UpdatePhysicalCrystals(false, true);
     }
 
     protected override Sprite2D GetMainSprite()
@@ -200,10 +200,7 @@ public partial class Bank : PlayerInteractable
 
     private void AddPhysicalCrystal(bool animateToPlayer)
     {
-        var randomPosition = RandomUtils.RandomPointInRadius(100) + GlobalPosition;
-        
-        var crystal = BankCrystal.Create(animateToPlayer);
-        crystal.GlobalPosition = randomPosition;
+        var crystal = BankCrystal.Create(this, animateToPlayer);
         ShapeGame.Instance.AddChild(crystal);
         _crystals.Add(crystal);
     }

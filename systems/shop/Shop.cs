@@ -304,8 +304,8 @@ public partial class Shop : Node2D
         }
         
         _bank.Remove();
+        _bank = null;
     }
-
 
     private Vector2 GetRandomFriendSpawnPosition()
     {
