@@ -4,8 +4,8 @@ public partial class Bank : PlayerInteractable
 {
 
     private const int MaxInvestTicks = 10;
-    private const float FullInvestTime = 2;
-    private const int MaxPhysicalCrystals = 20;
+    private const float FullInvestTime = 1.5f;
+    private const int MaxPhysicalCrystals = 27;
 
     private static readonly PackedScene Scene = GD.Load<PackedScene>("uid://domwef86u4mlg");
     private static readonly AudioStream DepositSound = GD.Load<AudioStream>("uid://b7dnlks4ugkp0");
@@ -31,7 +31,6 @@ public partial class Bank : PlayerInteractable
     }
   
     private Sprite2D _sprite = null!;
-
     private List<BankCrystal> _crystals = [];
     
     public override void _Ready()
@@ -49,6 +48,7 @@ public partial class Bank : PlayerInteractable
         RotationRetainer.RotationToRetain = Pi / 4;
 
         PlayAppearAnimation();
+        UpdatePhysicalCrystals(true, true);
     }
 
     protected override Sprite2D GetMainSprite()
@@ -139,11 +139,6 @@ public partial class Bank : PlayerInteractable
             return;
         }
 
-        if (_crystals.Count < MaxPhysicalCrystals)
-        {
-            AddPhysicalCrystal();
-        }
-
         CrystalManager.Instance.Crystals -= crystalsToDeposit;
         Shop.Instance.InvestedCrystals += crystalsToDeposit;
 
@@ -153,6 +148,7 @@ public partial class Bank : PlayerInteractable
         sound.PitchScale = 1 + step * pitchPerStep;
         
         Shake(true);
+        UpdatePhysicalCrystals(true, true);
     }
     
     private void Take(int step, float percent)
@@ -169,13 +165,6 @@ public partial class Bank : PlayerInteractable
             return;
         }
 
-        var randomCrystal = _crystals.GetRandomOrNull();
-        if (randomCrystal != null)
-        {
-            randomCrystal.Remove();
-            _crystals.Remove(randomCrystal);
-        }
-
         Shop.Instance.InvestedCrystals -= crystalsToTake;
         CrystalManager.Instance.Crystals += crystalsToTake;
 
@@ -185,6 +174,7 @@ public partial class Bank : PlayerInteractable
         sound.PitchScale = 1 + (MaxInvestTicks - step - 1) * pitchPerStep;
         
         Shake(true);
+        UpdatePhysicalCrystals(true, false);
     }
 
     public override void OnSelect()
@@ -203,17 +193,69 @@ public partial class Bank : PlayerInteractable
         
         foreach (var crystal in _crystals)
         {
-            crystal.Remove();
+            crystal.Remove(false);
         }
         _crystals.Clear();
     }
 
-    private void AddPhysicalCrystal()
+    private void AddPhysicalCrystal(bool animateToPlayer)
     {
-        var crystal = BankCrystal.Create();
-        crystal.GlobalPosition = GlobalPosition;
+        var randomPosition = RandomUtils.RandomPointInRadius(100) + GlobalPosition;
+        
+        var crystal = BankCrystal.Create(animateToPlayer);
+        crystal.GlobalPosition = randomPosition;
         ShapeGame.Instance.AddChild(crystal);
         _crystals.Add(crystal);
+    }
+
+    private void UpdatePhysicalCrystals(bool animateToPlayer, bool isDeposit)
+    {
+        var newAmount = CalculatePhysicalCrystalAmount();
+        var currentAmount = _crystals.Count;
+
+        if (newAmount == currentAmount)
+        {
+            if (!animateToPlayer)
+            {
+                return;
+            }
+            
+            var randomCrystal = _crystals.GetRandomOrNull();
+            if (randomCrystal == null)
+            {
+                return;
+            }
+
+            var animation = BankCrystalAnimation.Create(randomCrystal, isDeposit);
+            ShapeGame.Instance.AddChild(animation);
+        }
+
+        if (newAmount < currentAmount)
+        {
+            var toRemove = currentAmount - newAmount;
+            for (var i = 0; i < toRemove; i++)
+            {
+                var randomCrystal = _crystals.GetRandomOrNull();
+                if (randomCrystal != null)
+                {
+                    randomCrystal.Remove(animateToPlayer);
+                    _crystals.Remove(randomCrystal);
+                }
+            }
+            return;
+        }
+
+        var toAdd = newAmount - currentAmount;
+        for (var i = 0; i < toAdd; i++)
+        {
+            AddPhysicalCrystal(animateToPlayer);
+        }
+    }
+    
+    private int CalculatePhysicalCrystalAmount()
+    {
+        var correlation = Pow(Shop.Instance.InvestedCrystals, 0.35f);
+        return Clamp(CeilToInt(correlation), 0, MaxPhysicalCrystals);
     }
 
     private record struct InvestTiming(float Time, float Percent);

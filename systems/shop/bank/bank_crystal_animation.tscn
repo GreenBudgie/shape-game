@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c4jwikc6fnb0y"]
+
+[ext_resource type="Texture2D" uid="uid://cc6kf5lcjwfnr" path="res://systems/shop/bank/bank_crystal.png" id="1_ylfth"]
+[ext_resource type="Script" uid="uid://4myj5qwahgtk" path="res://systems/shop/bank/BankCrystalAnimation.cs" id="2_102s1"]
+
+[node name="BankCrystalAnimation" type="Node2D" unique_id=461527571]
+z_index = -1
+script = ExtResource("2_102s1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1275965220]
+texture = ExtResource("1_ylfth")

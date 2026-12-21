@@ -3,35 +3,26 @@ public partial class BankCrystal : RigidBody2D
 
     private static readonly PackedScene Scene = GD.Load<PackedScene>("uid://crk44iixtjpq4");
 
-    public static BankCrystal Create()
-    {
-        var node = Scene.Instantiate<BankCrystal>();
-        return node;
-    }
 
     private const float TweenDuration = 0.25f;
 
     private bool _isRemoving;
     private Tween? _tween;
     private Sprite2D _sprite = null!;
+    private bool _animateToPlayer;
+        
+    public static BankCrystal Create(bool animateToPlayer)
+    {
+        var node = Scene.Instantiate<BankCrystal>();
+        node._animateToPlayer = animateToPlayer;
+        return node;
+    }
 
     public override void _Ready()
     {
         _sprite = GetNode<Sprite2D>("Sprite2D");
-        _sprite.Scale = new Vector2(2, 2);
         
-        Modulate = Modulate.AsTransparent();
-
-        _tween = CreateTween().SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad).SetParallel();
-        _tween.FadeIn(this, TweenDuration);
-        _tween.TweenScaleReset(_sprite, TweenDuration);
-                
-        var player = Player.FindPlayer();
-        if (player != null)
-        {
-            _sprite.GlobalPosition = player.GlobalPosition;
-            _tween.TweenPosition(_sprite, Vector2.Zero, TweenDuration);
-        }
+        _tween = BankCrystalAnimations.AnimateAppear(this, _sprite, _animateToPlayer);
 
         GamePhaseManager.Instance.PhaseChanged += OnPhaseChange;
     }
@@ -45,33 +36,22 @@ public partial class BankCrystal : RigidBody2D
     {
         if (phase != GamePhase.Shop)
         {
-            Remove();
+            Remove(false);
         }
     }
 
-    public void Remove()
+    public void Remove(bool animateToPlayer)
     {
         if (_isRemoving)
         {
             return;
         }
-
+        
+        _isRemoving = true;
+        
         CollisionLayer = 0;
         CollisionMask = 0;
-        Freeze = true;
-
-        _isRemoving = true;
-        _tween?.Kill();
-        _tween = CreateTween().SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad).SetParallel();
-        _tween.FadeOut(this, TweenDuration);
-        _tween.TweenScale(_sprite, 2, TweenDuration);
         
-        var player = Player.FindPlayer();
-        if (player != null)
-        {
-            _tween.TweenGlobalPosition(_sprite, player.GlobalPosition, TweenDuration);
-        }
-
-        _tween.Finished += QueueFree;
+        BankCrystalAnimations.AnimateTake(_tween, this, _sprite, animateToPlayer);
     }
 }
