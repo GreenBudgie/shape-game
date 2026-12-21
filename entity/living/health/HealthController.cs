@@ -162,7 +162,6 @@ public partial class HealthController(Entity owner) : Node2D
 
     private void CreateHealthLabel(float healthDelta)
     {
-        var sign = healthDelta > 0 ? "+" : "";
         var color = Sign(healthDelta) switch
         {
             -1 => ColorScheme.Red,
@@ -184,13 +183,12 @@ public partial class HealthController(Entity owner) : Node2D
         }
         else
         {
-            healthToDisplay = RoundToInt(healthDelta).ToString();
+            healthToDisplay = RoundToInt(Abs(healthDelta)).ToString();
         }
 
         var position = OwnerEntity.Area.GetRandomGlobalPoint();
-        var text = sign + healthToDisplay;
         
-        PopupLabel.Create(position, text).SetColor(color);
+        PopupLabel.Create(position, healthToDisplay).SetColor(color);
     }
 
     private void PlayHealthEffect(float dangerLevel, bool healing)
