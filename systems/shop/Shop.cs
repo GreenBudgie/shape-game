@@ -6,9 +6,10 @@ public partial class Shop : Node2D
 
     private const float StartRerollCost = 5; 
     private const float RerollCostIncreasePerReroll = 5; 
+    private const float InflationPerLevelPercent = 100;
+    private const float InvestIncomePerLevelPercent = 50;
     
     private const int NumberOfModules = 3;
-    private const float InflationPerLevelPercent = 25;
     private const float DistanceBetweenFrames = 128;
     private const float DistanceBetweenModuleFrames = 64;
     private const float DistanceFromEdges = 192;
@@ -92,7 +93,7 @@ public partial class Shop : Node2D
         _investFrame.GlobalPosition = InvestFramePosition;
         _investFrame.HeaderLabel.Text = "Invest";
         _investFrame.HeaderLabel.Modulate = ColorScheme.Yellow;
-        _investFrame.DescriptionLabel.Text = "+25% next shop";
+        _investFrame.DescriptionLabel.Text = $"+{InvestIncomePerLevelPercent}% next shop";
         _investFrame.DescriptionLabel.Modulate = ColorScheme.Yellow;
         _investFrame.SetPrice(0);
         _investFrame.SetOutlineColor(ColorScheme.Yellow);
@@ -177,6 +178,11 @@ public partial class Shop : Node2D
         if (LevelManager.Instance.Level?.Number != 1)
         {
             InflationPercent += InflationPerLevelPercent;
+        }
+        
+        if (LevelManager.Instance.Level?.Number != 1)
+        {
+            InvestedCrystals += RoundToInt(InvestedCrystals * (InvestIncomePerLevelPercent / 100f));
         }
 
         _currentRerollCost = StartRerollCost;
