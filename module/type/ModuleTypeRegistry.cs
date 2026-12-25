@@ -39,5 +39,6 @@ public static class ModuleTypeRegistry
     public static readonly SingleLinkModuleType Link = new();
     public static readonly DoubleLinkModuleType DoubleLink = new();
     public static readonly TripleLinkModuleType TripleLink = new();
+    public static readonly FieryExplosionModuleType FieryExplosion = new();
     
 }

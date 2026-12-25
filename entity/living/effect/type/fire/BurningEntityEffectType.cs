@@ -4,7 +4,7 @@ public class BurningEntityEffectType : EntityEffectType
     
     public override Texture2D Icon => GD.Load<Texture2D>("uid://xpemjb7o3480");
     
-    public override EntityEffect CreateEffect(Entity owner, float duration)
+    public override BurningEntityEffect CreateEffect(Entity owner, float duration)
     {
         return new BurningEntityEffect(owner, duration);
     }
