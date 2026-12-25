@@ -36,6 +36,11 @@ public partial class EntityEffectController(Entity owner) : Node2D
     {
         return ActiveEffects.GetValueOrDefault(type);
     }
+    
+    public bool HasActiveEffect(EntityEffectType type)
+    {
+        return GetActiveEffect(type) != null;
+    }
 
     private void HandleEffectRemoval(EntityEffect effect)
     {

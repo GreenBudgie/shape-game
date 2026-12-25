@@ -27,7 +27,7 @@ public partial class ExplosionRadiusPreview : Node2D
         var node = Scene.Instantiate<ExplosionRadiusPreview>();
         node._explosion = explosion;
         node.GlobalPosition = explosion.GlobalPosition;
-        ShapeGame.Instance.AddChild(node);
+        ShapeGame.Instance.AddChildDeferred(node);
         return node;
     }
 

@@ -30,7 +30,7 @@ public abstract partial class Entity : RigidBody2D, IAreaAware
         AddChild(HealthController);
         AddChild(EffectController);
         
-        HealthController.Destroyed += OnDestroy;
+        HealthController.Destroyed += Destroy;
     }
 
     public sealed override void _ExitTree()
