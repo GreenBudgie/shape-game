@@ -36,4 +36,6 @@ public abstract class ModuleType
 
     public virtual ModuleRarity Rarity { get; } = ModuleRarityRegistry.Common;
 
+    public virtual ModuleRelation Relation { get; } = ModuleRelation.Blaster;
+
 }

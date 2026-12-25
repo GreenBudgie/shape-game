@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://csitvuhpytc2q"]
 
 [ext_resource type="Script" uid="uid://b63f61tf6hqig" path="res://ui/inventory/InventoryManager.cs" id="1_bclat"]
-[ext_resource type="Script" uid="uid://cdjjln25afl8t" path="res://ui/inventory/ModuleInventory.cs" id="2_hoddu"]
 [ext_resource type="AudioStream" uid="uid://gc3kfmibiica" path="res://ui/inventory/inventory_open.wav" id="2_sqcpx"]
 [ext_resource type="AudioStream" uid="uid://c1bt8e82wi1gr" path="res://ui/inventory/inventory_close.wav" id="3_s40lw"]
+[ext_resource type="Script" uid="uid://bne48ndgbndg1" path="res://ui/inventory/BlasterInventory.cs" id="4_wjoi5"]
 [ext_resource type="Texture2D" uid="uid://b21h1bakwsfo" path="res://ui/inventory/drop_area.png" id="5_75iye"]
+[ext_resource type="Script" uid="uid://d0s0tj8soll13" path="res://ui/inventory/PlayerInventory.cs" id="5_wlkql"]
 [ext_resource type="Script" uid="uid://ktfjkw727cel" path="res://ui/inventory/DropArea.cs" id="6_wjoi5"]
 
-[node name="InventoryManager" type="Control" unique_id=663337661 node_paths=PackedStringArray("LeftBlasterInventory", "RightBlasterInventory")]
+[node name="InventoryManager" type="Control" unique_id=663337661]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,8 +19,6 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 script = ExtResource("1_bclat")
 _openSound = ExtResource("2_sqcpx")
 _closeSound = ExtResource("3_s40lw")
-LeftBlasterInventory = NodePath("LeftBlasterInventory")
-RightBlasterInventory = NodePath("RightBlasterInventory")
 
 [node name="Overlay" type="ColorRect" parent="." unique_id=91485771]
 z_index = -2
@@ -35,25 +34,34 @@ color = Color(0, 0, 0, 0.196078)
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-script = ExtResource("2_hoddu")
+script = ExtResource("4_wjoi5")
 IsLeft = true
 
 [node name="RightBlasterInventory" type="Control" parent="." unique_id=1837824876]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-script = ExtResource("2_hoddu")
+script = ExtResource("4_wjoi5")
+
+[node name="PlayerModuleInventory" type="Control" parent="." unique_id=845297149]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("5_wlkql")
 
 [node name="DropArea" type="TextureButton" parent="." unique_id=2142290928]
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = 7
 anchor_left = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-offset_left = -260.0
-offset_top = 128.0
-offset_right = 260.0
-offset_bottom = 488.0
+anchor_bottom = 1.0
+offset_left = -268.0
+offset_top = -504.0
+offset_right = 268.00098
+offset_bottom = -128.0
 grow_horizontal = 2
+grow_vertical = 0
 offset_transform_enabled = true
 focus_mode = 0
 texture_normal = ExtResource("5_75iye")

@@ -655,10 +655,20 @@ public partial class InventoryModule : TextureButton
         }
 
         var mousePosition = GetGlobalMousePosition();
- 
+
+        List<InventorySlot> availableSlots = [];
+        if (Module.Type.Relation.RelatesToPlayer())
+        {
+            availableSlots.AddRange(InventoryManager.Instance.GetPlayerSlots());
+        }
+        if (Module.Type.Relation.RelatesToBlaster())
+        {
+            availableSlots.AddRange(InventoryManager.Instance.GetBlasterSlots());
+        }
+        
         Dictionary<HexCoordinates, InventorySlot> hoveredSlots = [];
         Dictionary<HexCoordinates, ConnectionData> hoveredConnectorSlots = [];
-        foreach (var slot in InventoryManager.Instance.GetAllSlots())
+        foreach (var slot in availableSlots)
         {
             var isSlotAvailable = !slot.IsDisabled();
             var slotCenter = slot.GetCenterPosition();

@@ -29,7 +29,7 @@ public partial class InventorySlot : TextureButton
     {
         _effects = VisualEffects.Attach(this);
         _effects.GlowEnabled = true;
-        _effects.GlowColor = ColorScheme.LightBlue;
+        _effects.GlowColor = Modulate.AsOpaque();
         _effects.GlowStrength = 1f;
         _effects.GlowRadius = 0f;
 
@@ -91,7 +91,7 @@ public partial class InventorySlot : TextureButton
         _stateTween = CreateTween().SetParallel().SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Quad);
 
         _stateTween.TweenOffsetScaleReset(this, StateChangeDuration);
-        _stateTween.TweenGlowColor(_effects, ColorScheme.LightBlue, StateChangeDuration);
+        _stateTween.TweenGlowColor(_effects, Modulate.AsOpaque(), StateChangeDuration);
         _stateTween.TweenGlowRadius(_effects, 0, StateChangeDuration);
     }
     
@@ -108,7 +108,7 @@ public partial class InventorySlot : TextureButton
         _stateTween = CreateTween().SetParallel().SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
 
         _stateTween.TweenOffsetScale(this, StateScale, StateChangeDuration);
-        _stateTween.TweenGlowColor(_effects, ColorScheme.LightBlue, StateChangeDuration);
+        _stateTween.TweenGlowColor(_effects, Modulate.AsOpaque(), StateChangeDuration);
         _stateTween.TweenGlowRadius(_effects, GlowRadiusCursorHover, StateChangeDuration);
     }
     
@@ -125,7 +125,7 @@ public partial class InventorySlot : TextureButton
         _stateTween = CreateTween().SetParallel().SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
 
         _stateTween.TweenOffsetScale(this, StateScale, StateChangeDuration);
-        _stateTween.TweenGlowColor(_effects, ColorScheme.LightBlue, StateChangeDuration);
+        _stateTween.TweenGlowColor(_effects, Modulate.AsOpaque(), StateChangeDuration);
         _stateTween.TweenGlowRadius(_effects, GlowRadius, StateChangeDuration);
     }
     

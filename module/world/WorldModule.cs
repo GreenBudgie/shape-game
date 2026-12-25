@@ -249,7 +249,7 @@ public partial class WorldModule : PlayerInteractable
     
     public override void OnRemove()
     {
-        RemoveModuleInfo();
+        RemoveInfo();
         PlayRemoveAnimationAndRemove();
     }
 

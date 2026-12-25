@@ -37,13 +37,16 @@ public partial class InventoryManager : Control, IScreen
     public bool IsOpen { get; private set; } = true;
     public InventoryModule? DraggingModule { get; set; }
 
-    [Export] public ModuleInventory LeftBlasterInventory { get; private set; } = null!;
-    [Export] public ModuleInventory RightBlasterInventory { get; private set; } = null!;
+    public BlasterInventory LeftBlasterInventory { get; private set; } = null!;
+    public BlasterInventory RightBlasterInventory { get; private set; } = null!;
+    public PlayerInventory PlayerModuleInventory { get; private set; } = null!;
 
     private ColorRect _overlay = null!;
     
-    private List<InventorySlot> _slots = null!;
+    private List<InventorySlot> _playerSlots = null!;
+    private List<InventorySlot> _blasterSlots = null!;
     private List<ModuleInventory> _inventories = null!;
+    private List<ModuleInventory> _blasterInventories = null!;
     
     private Tween? _alphaTween;
 
@@ -54,12 +57,24 @@ public partial class InventoryManager : Control, IScreen
 
     public override void _Ready()
     {
-        _inventories =
+        LeftBlasterInventory = GetNode<BlasterInventory>("LeftBlasterInventory");
+        RightBlasterInventory = GetNode<BlasterInventory>("RightBlasterInventory");
+        PlayerModuleInventory = GetNode<PlayerInventory>("PlayerModuleInventory");
+        
+        _blasterInventories =
         [
             LeftBlasterInventory,
             RightBlasterInventory
         ];
-        _slots = _inventories.SelectMany(inventory => inventory.GetSlots()).ToList();
+        _inventories =
+        [
+            LeftBlasterInventory,
+            RightBlasterInventory,
+            PlayerModuleInventory
+        ];
+
+        _playerSlots = PlayerModuleInventory.GetSlots();
+        _blasterSlots = _blasterInventories.SelectMany(inventory => inventory.GetSlots()).ToList();
 
         _overlay = GetNode<ColorRect>("Overlay");
         
@@ -70,20 +85,17 @@ public partial class InventoryManager : Control, IScreen
     
     public List<InventoryModule> GetModules()
     {
-        return LeftBlasterInventory.GetModules().Concat(RightBlasterInventory.GetModules()).ToList();
+        return _inventories.SelectMany(inventory => inventory.GetModules()).ToList();
     }
 
-    public List<InventorySlot> GetAllSlots()
+    public List<InventorySlot> GetPlayerSlots()
     {
-        return _slots;
+        return _playerSlots;
     }
-
-    /// <summary>
-    /// Returns enabled slots that have no inserted module
-    /// </summary>
-    public List<InventorySlot> GetFreeSlots()
+    
+    public List<InventorySlot> GetBlasterSlots()
     {
-        return _slots.Where(slot => !slot.IsDisabled() && slot.Module == null).ToList();
+        return _blasterSlots;
     }
 
     private void PostSetup()
@@ -116,19 +128,16 @@ public partial class InventoryManager : Control, IScreen
     /// </summary>
     public void PickUpModule(Module module)
     {
-        var inventoryModule = InventoryModule.Create(module);
-        AddChild(inventoryModule);
-        
-        Open();
-        inventoryModule.StartFollowingCursor(grabClosestHex: false);
+        AddModuleDirectly(module);
     }
 
     public InsertResult TryAddModule(Module module)
     {
         var inventoryModule = InventoryModule.Create(module);
         AddChild(inventoryModule);
-        
-        foreach (var inventory in _inventories)
+
+        var acceptedInventories = _inventories.Where(inventory => inventory.Accepts(module.Type));
+        foreach (var inventory in acceptedInventories)
         {
             var inserted = inventory.TryInsertModule(inventoryModule);
             if (inserted)
