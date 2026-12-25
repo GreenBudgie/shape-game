@@ -21,7 +21,14 @@ public partial class FieryExplosionModule : ModifierModule
 
         public void Modify(SpawnableContext context)
         {
-            
+            var spawnable = context.Spawnable;
+            if (spawnable is Explosion explosion)
+            {
+                explosion.IsFiery = true;
+            }
+
+            var component = spawnable.GetSingleComponentOrNull<RemoveExplosionComponent>();
+            component?.IsFiery = true;
         }
 
     }

@@ -23,6 +23,7 @@ public partial class Explosion : ShapeCast2D, ISpawnable
     public bool IsRemoving { get; private set; }
 
     public bool IsInstant { get; private set; }
+    public bool IsFiery { get; set; }
     
     private float _radius;
     private float _damage;
@@ -135,6 +136,11 @@ public partial class Explosion : ShapeCast2D, ISpawnable
                 entity.HealthController.Damage(DamageSource.Explosion, _damage);
                 var entityDamagedEvent = new EntityDamagedEvent(entity, _damage);
                 EntityDamaged?.Invoke(entityDamagedEvent);
+
+                if (IsFiery)
+                {
+                    entity.EffectController.AddEffect(EntityEffectTypeRegistry.Burning, 5);
+                }
             }
         }
 

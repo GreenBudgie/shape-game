@@ -80,10 +80,7 @@ public partial class Player : Entity
 
     protected override void Setup()
     {
-        _leftBlaster = Blaster.Create(InventoryManager.Instance.LeftBlasterInventory);
-        AddChild(_leftBlaster);
-        _rightBlaster = Blaster.Create(InventoryManager.Instance.RightBlasterInventory);
-        AddChild(_rightBlaster);
+        Callable.From(RegisterBlasters).CallDeferred();
         
         _playerCollisionDetector = GetNode<ShapeCast2D>("PlayerCollisionDetector");
         Callable.From(SetupCollisionDetector).CallDeferred();
@@ -93,6 +90,14 @@ public partial class Player : Entity
         HealthController.MaxHealth = 10;
         HealthController.InvulnerabilityPeriod = 0.1f;
         HealthController.HealthChanged += OnHealthChanged;
+    }
+
+    private void RegisterBlasters()
+    {
+        _leftBlaster = Blaster.Create(InventoryManager.Instance.LeftBlasterInventory);
+        AddChild(_leftBlaster);
+        _rightBlaster = Blaster.Create(InventoryManager.Instance.RightBlasterInventory);
+        AddChild(_rightBlaster);
     }
     
     private void OnHealthChanged(float delta)

@@ -3,6 +3,7 @@ public partial class RemoveExplosionComponent : Component
     public override ComponentType Type => ComponentTypeRegistry.RemoveExplosion;
     
     public float FuseTime { get; set; }
+    public bool IsFiery { get; set; }
 
     public override void Prepare(SpawnableContext context)
     {
@@ -12,6 +13,8 @@ public partial class RemoveExplosionComponent : Component
     public void Explode()
     {
         var explosion = Explosion.Create();
+        explosion.IsFiery = IsFiery;
+        
         var explosionContext = new SpawnableContext(new SingleSpawnableProducer(explosion))
         {
             Position = GlobalPosition,

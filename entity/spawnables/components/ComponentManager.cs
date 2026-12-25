@@ -41,6 +41,11 @@ public static class ComponentManager
     {
         return projectile.GetComponents<T>().Single();
     }
+    
+    public static T? GetSingleComponentOrNull<T>(this ISpawnable projectile) where T : Component
+    {
+        return projectile.GetComponents<T>().SingleOrDefault();
+    }
 
     public static bool HasComponentType(this ISpawnable spawnable, ComponentType type)
     {
