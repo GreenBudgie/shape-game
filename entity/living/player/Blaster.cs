@@ -34,6 +34,7 @@ public partial class Blaster : Node
             return false;
         }
 
+        Delay = 0;
         var spawnableModules = _inventory.GetModules<SpawnableModuleType>();
 
         List<SpawnableData> spawnables = [];
@@ -111,7 +112,12 @@ public partial class Blaster : Node
         context.ForceSpawn();
 
         var reload = context.GetStatWithDelegated(StatTypeRegistry.Reload);
-        Delay += Max(reload, MinDelay);
+        var delay = Max(reload, MinDelay);
+
+        if (Delay < delay)
+        {
+            Delay = delay;
+        }
     }
 
     private readonly record struct SpawnableData(

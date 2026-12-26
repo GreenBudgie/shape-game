@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://x7ehhywvpr1t"]
+
+[ext_resource type="Script" uid="uid://dwf6s0fhopw5w" path="res://entity/spawnables/projectiles/fireball/FireballProjectile.cs" id="1_8bkx4"]
+[ext_resource type="AudioStream" uid="uid://btl5offldmrlp" path="res://entity/spawnables/projectiles/fireball/fireball_launch.wav" id="2_f1cvd"]
+[ext_resource type="Texture2D" uid="uid://dncwpt5uhxehu" path="res://entity/spawnables/projectiles/fireball/fireball.png" id="4_0cela"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_guu8r"]
+friction = 0.5
+bounce = 0.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_guu8r"]
+radius = 32.0
+
+[node name="FireballProjectile" type="RigidBody2D" unique_id=1832201736]
+collision_layer = 2
+collision_mask = 308
+mass = 0.8
+physics_material_override = SubResource("PhysicsMaterial_guu8r")
+continuous_cd = 1
+contact_monitor = true
+max_contacts_reported = 5
+script = ExtResource("1_8bkx4")
+_shotSound = ExtResource("2_f1cvd")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1095635200]
+texture = ExtResource("4_0cela")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=470758385]
+shape = SubResource("CircleShape2D_guu8r")

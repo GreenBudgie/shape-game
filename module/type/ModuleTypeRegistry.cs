@@ -41,5 +41,6 @@ public static class ModuleTypeRegistry
     public static readonly TripleLinkModuleType TripleLink = new();
     public static readonly FieryExplosionModuleType FieryExplosion = new();
     public static readonly FuelChargeModuleType FuelCharge = new();
+    public static readonly FireballModuleType Fireball = new();
     
 }

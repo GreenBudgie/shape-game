@@ -41,8 +41,8 @@ public partial class FuelChargeModule : PlayerModule
             OriginalSource = entity,
         };
 
-        explosionContext.AddStat(new SpawnableStat(StatTypeRegistry.ExplosionDamage) { Value = 10 });
-        explosionContext.AddStat(new SpawnableStat(StatTypeRegistry.ExplosionRadius) { Value = 400 });
+        explosionContext.AddStat(new SpawnableStat(StatTypeRegistry.ExplosionDamage) { Value = ExplosionDamage });
+        explosionContext.AddStat(new SpawnableStat(StatTypeRegistry.ExplosionRadius) { Value = ExplosionRadius });
 
         explosionContext.ForceSpawn();
     }
