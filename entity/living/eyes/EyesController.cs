@@ -32,9 +32,9 @@ public partial class EyesController : Node2D
         EyeOwner.HealthController.Destroyed -= OnDestroy;
     }
 
-    private void OnHealthChange(float delta)
+    private void OnHealthChange(EntityHealthChangedEventData eventData)
     {
-        if (delta >= 0)
+        if (!eventData.IsDamage)
         {
             return;
         }

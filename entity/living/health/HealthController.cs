@@ -7,7 +7,7 @@ public partial class HealthController(Entity owner) : Node2D
     private const float DeathScale = 1.75f;
 
     [Signal]
-    public delegate void HealthChangedEventHandler(float delta);
+    public delegate void HealthChangedEventHandler(EntityHealthChangedEventData eventData);
 
     [Signal]
     public delegate void DestroyedEventHandler();
@@ -124,7 +124,7 @@ public partial class HealthController(Entity owner) : Node2D
             _invulnerableUntil[source.Value] = _elapsedTime + InvulnerabilityPeriod;
         }
 
-        EmitSignalHealthChanged(delta);
+        EmitSignalHealthChanged(new EntityHealthChangedEventData(OwnerEntity, delta, source));
 
         if (IsDestroyed())
         {

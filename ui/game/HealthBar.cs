@@ -11,9 +11,9 @@ public partial class HealthBar : TextureProgressBar
         _effects.PulseEnabled = true;
         
         ShapeGame.Instance.PostSetup += PostSetup;
-
-        PlayerManager.Instance.HealthChanged += OnHealthChanged;
-        PlayerManager.Instance.Destroyed += UpdateHealth;
+        
+        EntityManager.Instance.EntityHealthChanged += OnHealthChanged;
+        EntityManager.Instance.EntityRemoved += OnEntityRemoved;
         PlayerManager.Instance.Respawned += UpdateHealth;
     }
 
@@ -22,9 +22,20 @@ public partial class HealthBar : TextureProgressBar
         UpdateHealth();   
     }
     
-    private void OnHealthChanged(float health)
+    private void OnHealthChanged(EntityHealthChangedEventData eventData)
     {
-        UpdateHealth();
+        if (eventData.Entity is Player)
+        {
+            UpdateHealth();
+        }
+    }
+
+    private void OnEntityRemoved(Entity entity)
+    {
+        if (entity is Player)
+        {
+            UpdateHealth();
+        }
     }
 
     private Tween? _animationTween;

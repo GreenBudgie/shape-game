@@ -29,7 +29,8 @@ public abstract partial class Entity : RigidBody2D, IAreaAware
         HealthController.DestroyAnimationFinished += QueueFree;
         AddChild(HealthController);
         AddChild(EffectController);
-        
+
+        HealthController.HealthChanged += OnHealthChange;
         HealthController.Destroyed += Destroy;
     }
 
@@ -67,6 +68,11 @@ public abstract partial class Entity : RigidBody2D, IAreaAware
         EntityManager.Instance.OnEntityRemoved(this);
 
         OnDestroy();
+    }
+
+    private void OnHealthChange(EntityHealthChangedEventData eventData)
+    {
+        EntityManager.Instance.OnEntityHealthChanged(this, eventData);
     }
 
     public virtual void OnDestroy()

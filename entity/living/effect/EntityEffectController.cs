@@ -2,6 +2,12 @@ using System.Collections.Generic;
 
 public partial class EntityEffectController(Entity owner) : Node2D
 {
+
+    /// <summary>
+    /// Add to the real duration so effects seem more fair. For example, fire lasting 5s will only tick 4 times without
+    /// epsilon, because last tick cannot happen at tick 0. With epsilon, it can.
+    /// </summary>
+    private const float DurationEpsilon = 0.05f;
     
     public Entity OwnerEntity { get; } = owner;
 
@@ -13,6 +19,7 @@ public partial class EntityEffectController(Entity owner) : Node2D
     /// </summary>
     public void AddEffect(EntityEffectType type, float duration)
     {
+        duration += DurationEpsilon;
         var activeEffect = GetActiveEffect(type);
         if (activeEffect != null)
         {

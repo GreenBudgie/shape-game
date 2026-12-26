@@ -16,6 +16,9 @@ public partial class EntityManager : Node
     /// </summary>
     [Signal]
     public delegate void EntityRemovedEventHandler(Entity entity);
+    
+    [Signal]
+    public delegate void EntityHealthChangedEventHandler(EntityHealthChangedEventData eventData);
 
     public EntityManager()
     {
@@ -31,6 +34,11 @@ public partial class EntityManager : Node
     {
         entity.RemoveFromGroup(AliveEntitiesGroup);
         EmitSignalEntityRemoved(entity);
+    }
+    
+    public void OnEntityHealthChanged(Entity entity, EntityHealthChangedEventData eventData)
+    {
+        EmitSignalEntityHealthChanged(eventData);
     }
 
     public IEnumerable<Entity> GetAliveEntities()

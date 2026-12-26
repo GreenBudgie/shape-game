@@ -16,7 +16,7 @@ public partial class GameOverScreen : Control, IScreen
             respawnButton.Pressed += Respawn;
         }
 
-        PlayerManager.Instance.Destroyed += Show;
+        EntityManager.Instance.EntityRemoved += OnEntityRemoved;
         PlayerManager.Instance.Respawned += Hide;
     }
 
@@ -28,6 +28,14 @@ public partial class GameOverScreen : Control, IScreen
     private void Restart()
     {
         ShapeGame.Instance.Restart();
+    }
+
+    private void OnEntityRemoved(Entity entity)
+    {
+        if (entity is Player)
+        {
+            Show();
+        }
     }
     
 }

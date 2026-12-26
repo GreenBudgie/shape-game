@@ -89,7 +89,6 @@ public partial class Player : Entity
 
         HealthController.MaxHealth = 10;
         HealthController.InvulnerabilityPeriod = 0.1f;
-        HealthController.HealthChanged += OnHealthChanged;
     }
 
     private void RegisterBlasters()
@@ -98,16 +97,6 @@ public partial class Player : Entity
         AddChild(_leftBlaster);
         _rightBlaster = Blaster.Create(InventoryManager.Instance.RightBlasterInventory);
         AddChild(_rightBlaster);
-    }
-    
-    private void OnHealthChanged(float delta)
-    {
-        PlayerManager.Instance.EmitSignal(PlayerManager.SignalName.HealthChanged, HealthController.Health);
-    }
-
-    public override void OnDestroy()
-    {
-        PlayerManager.Instance.EmitSignal(PlayerManager.SignalName.Destroyed);
     }
 
     private void SetupCollisionDetector()

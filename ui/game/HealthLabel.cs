@@ -3,9 +3,25 @@ public partial class HealthLabel : Label
     public override void _Ready()
     {
         ShapeGame.Instance.PostSetup += UpdateHealth;
-        PlayerManager.Instance.HealthChanged += UpdateHealth;
+        EntityManager.Instance.EntityHealthChanged += OnHealthChanged;
+        EntityManager.Instance.EntityRemoved += OnEntityRemoved;
         PlayerManager.Instance.Respawned += UpdateHealth;
-        PlayerManager.Instance.Destroyed += UpdateHealth;
+    }
+    
+    private void OnHealthChanged(EntityHealthChangedEventData eventData)
+    {
+        if (eventData.Entity is Player)
+        {
+            UpdateHealth();
+        }
+    }
+
+    private void OnEntityRemoved(Entity entity)
+    {
+        if (entity is Player)
+        {
+            UpdateHealth();
+        }
     }
     
     private void UpdateHealth()
