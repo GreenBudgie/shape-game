@@ -44,5 +44,7 @@ public static class ModuleTypeRegistry
     public static readonly FireballModuleType Fireball = new();
     public static readonly MeltingModuleType Melting = new();
     public static readonly SparksModuleType Sparks = new();
+    public static readonly HeatModuleType Heat = new();
+    public static readonly ExtremeHeatModuleType ExtremeHeat = new();
     
 }

@@ -8,6 +8,9 @@ public partial class BurningEntityEffect(Entity owner, float duration) : EntityE
     public const float BaseFireDuration = 5f;
     
     public override EntityEffectType Type => EntityEffectTypeRegistry.Burning;
+    
+    public float FireDamage { get; set; } = BaseFireDamage; 
+    public float FireTickDelay { get; set; } = BaseFireTickDelay; 
 
     private FireDisplay _fireDisplay = null!;
     private double _burnTimer;
@@ -22,7 +25,7 @@ public partial class BurningEntityEffect(Entity owner, float duration) : EntityE
     protected override void OnUpdate(double delta)
     {
         _burnTimer += delta;
-        if (_burnTimer >= BaseFireTickDelay)
+        if (_burnTimer >= FireTickDelay)
         {
             FireTick();
         }
@@ -31,7 +34,7 @@ public partial class BurningEntityEffect(Entity owner, float duration) : EntityE
     private void FireTick()
     {
         _burnTimer = 0;
-        OwnerEntity.HealthController.Damage(DamageSource.Fire, BaseFireDamage);
+        OwnerEntity.HealthController.Damage(DamageSource.Fire, FireDamage);
     }
 
     protected override void OnRemove()
