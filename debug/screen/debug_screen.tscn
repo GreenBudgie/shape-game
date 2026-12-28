@@ -74,16 +74,19 @@ horizontal_alignment = 1
 
 [node name="PlayerInvulnerableButton" type="Button" parent="Control/MainContainer/HBoxContainer/PlayerContainer" unique_id=519562282]
 layout_mode = 2
+focus_mode = 1
 text = "Invulnerable: OFF"
 script = ExtResource("5_gpkic")
 
 [node name="PlayerFullHealButton" type="Button" parent="Control/MainContainer/HBoxContainer/PlayerContainer" unique_id=394383427]
 layout_mode = 2
+focus_mode = 1
 text = "Full Heal"
 script = ExtResource("5_y04nl")
 
 [node name="PlayerDestroyButton" type="Button" parent="Control/MainContainer/HBoxContainer/PlayerContainer" unique_id=474116841]
 layout_mode = 2
+focus_mode = 1
 text = "Destroy"
 script = ExtResource("6_hgsmx")
 
@@ -99,6 +102,7 @@ script = ExtResource("9_6gkk3")
 
 [node name="PlayerRespawnButton" type="Button" parent="Control/MainContainer/HBoxContainer/PlayerContainer" unique_id=260724211]
 layout_mode = 2
+focus_mode = 1
 text = "Respawn"
 script = ExtResource("10_sx7eh")
 
@@ -108,22 +112,26 @@ metadata/_edit_group_ = true
 
 [node name="EndLevelButton" type="Button" parent="Control/MainContainer/HBoxContainer/OtherContainer" unique_id=1350265474]
 layout_mode = 2
+focus_mode = 1
 text = "End Level"
 script = ExtResource("1_althg")
 
 [node name="KillEnemiesButton" type="Button" parent="Control/MainContainer/HBoxContainer/OtherContainer" unique_id=135850104]
 layout_mode = 2
+focus_mode = 1
 text = "Kill Enemies"
 script = ExtResource("3_met78")
 
 [node name="StopCrystalDropButton" type="Button" parent="Control/MainContainer/HBoxContainer/OtherContainer" unique_id=623534567]
 layout_mode = 2
+focus_mode = 1
 text = "Remove Enemies
 (No Drops)"
 script = ExtResource("7_o5fu4")
 
 [node name="ToggleEnemySpawnButton" type="Button" parent="Control/MainContainer/HBoxContainer/OtherContainer" unique_id=1409702954]
 layout_mode = 2
+focus_mode = 1
 text = "Stop Enemy
 Spawn"
 script = ExtResource("8_o5fu4")

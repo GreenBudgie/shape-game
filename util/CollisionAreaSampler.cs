@@ -40,6 +40,27 @@ public sealed class CollisionAreaSampler(CollisionObject2D collisionObject)
     }
 
     /// <summary>
+    /// Radius of a circle centered at the object's global position enclosing all sampled shapes.
+    /// Exact for polygons. Stretched or skewed circles and capsules can give a conservative estimate.
+    /// Returns zero if there are no sampled shapes.
+    /// </summary>
+    public float GetMaxRadius()
+    {
+        EnsureBuilt();
+
+        // Measure offsets from the object origin, keeping the current global scale and rotation.
+        var basis = collisionObject.GlobalTransform;
+        basis.Origin = Vector2.Zero;
+        var radius = 0f;
+        foreach (var piece in _pieces)
+        {
+            radius = Max(radius, piece.GetMaxRadius(basis));
+        }
+
+        return radius;
+    }
+
+    /// <summary>
     /// Returns a random point inside the collision shapes, in local coordinates of the collision object.
     /// Use it to place children that should move and rotate together with the object.
     /// Returns <see cref="Vector2.Zero"/> if the object has no shapes with an area.
@@ -207,12 +228,28 @@ public sealed class CollisionAreaSampler(CollisionObject2D collisionObject)
     {
         public abstract float Area { get; }
 
+        public abstract float GetMaxRadius(Transform2D basis);
+
         public abstract Vector2 GetRandomPoint();
+
+        protected static float GetScaledRadius(float radius, Transform2D transform)
+        {
+            // The largest singular value of the basis gives the longest radius of the transformed disk.
+            var x = transform.X;
+            var y = transform.Y.Orthogonal();
+            return radius * ((x + y).Length() + (x - y).Length()) / 2;
+        }
     }
 
     private sealed class TrianglePiece(Vector2 a, Vector2 b, Vector2 c) : Piece
     {
         public override float Area { get; } = Abs((b - a).Cross(c - a)) / 2;
+
+        public override float GetMaxRadius(Transform2D basis)
+        {
+            var abMax = Max((basis * a).LengthSquared(), (basis * b).LengthSquared());
+            return Sqrt(Max(abMax, (basis * c).LengthSquared()));
+        }
 
         public override Vector2 GetRandomPoint()
         {
@@ -235,6 +272,12 @@ public sealed class CollisionAreaSampler(CollisionObject2D collisionObject)
     {
         // The transform may scale the circle, the area scales by the determinant of its basis
         public override float Area { get; } = Pi * radius * radius * Abs(transform.X.Cross(transform.Y));
+
+        public override float GetMaxRadius(Transform2D basis)
+        {
+            var shape = basis * transform;
+            return shape.Origin.Length() + GetScaledRadius(radius, shape);
+        }
 
         public override Vector2 GetRandomPoint()
         {
@@ -259,6 +302,16 @@ public sealed class CollisionAreaSampler(CollisionObject2D collisionObject)
             _transform = transform;
             _localArea = _middle.Area + Pi * _radius * _radius;
             Area = _localArea * Abs(transform.X.Cross(transform.Y));
+        }
+
+        public override float GetMaxRadius(Transform2D basis)
+        {
+            var shape = basis * _transform;
+            // The capsule is the convex hull of two disks at the ends of the middle segment.
+            var offset = shape.Y * (_middle.Size.Y / 2);
+            var top = shape.Origin - offset;
+            var bottom = shape.Origin + offset;
+            return Sqrt(Max(top.LengthSquared(), bottom.LengthSquared())) + GetScaledRadius(_radius, shape);
         }
 
         public override Vector2 GetRandomPoint()

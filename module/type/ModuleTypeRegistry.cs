@@ -43,5 +43,6 @@ public static class ModuleTypeRegistry
     public static readonly FuelChargeModuleType FuelCharge = new();
     public static readonly FireballModuleType Fireball = new();
     public static readonly MeltingModuleType Melting = new();
+    public static readonly SparksModuleType Sparks = new();
     
 }

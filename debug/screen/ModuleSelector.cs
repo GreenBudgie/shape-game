@@ -17,7 +17,8 @@ public partial class ModuleSelector : Control
     {
         var button = new Button
         {
-            Text = moduleType.Name
+            Text = moduleType.Name,
+            FocusMode = FocusModeEnum.Click
         };
         button.Pressed += () => SpawnModule(moduleType);
         _container.AddChild(button);

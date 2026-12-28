@@ -5,8 +5,6 @@ public partial class FieryExplosionModule : ModifierModule
 
     public override ModuleType Type => ModuleTypeRegistry.FieryExplosion;
 
-    private EnemyDamageModuleData _data = new();
-
     public override ISpawnableModifier CreateModifier()
     {
         return FieryExplosionModifier.Instance;

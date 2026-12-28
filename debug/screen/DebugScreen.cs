@@ -26,6 +26,12 @@ public partial class DebugScreen : CanvasLayer, IScreen
         InventoryManager.Instance.Connect(InventoryManager.SignalName.InventoryClosed, Callable.From(OnInventoryClose));
         InventoryManager.Instance.Connect(InventoryManager.SignalName.InventoryOpened, Callable.From(OnInventoryOpen));
         
+        foreach (var node in FindChildren("*", nameof(BaseButton), owned: false))
+        {
+            var button = (BaseButton)node;
+            button.FocusMode = Control.FocusModeEnum.Click;
+        }
+        
         ScreenManager.Instance.RegisterScreen(this);
     }
 

@@ -16,7 +16,7 @@ public class SpawnableDamageController(SpawnableContext context)
     
     /// <summary>
     /// Called after entity was damaged by this spawnable. At this point, no additional modifications to the entity
-    /// should be made. Read-only operations are allowed.
+    /// should be made. Read-only operations are allowed, as well as any operations that affect other game mechanics.
     ///
     /// It may be called after entity was actually removed because of dealt damage, so check for IsRemoving.
     /// </summary>
