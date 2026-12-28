@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -6,8 +5,6 @@ public abstract partial class BasicRigidBodyProjectile : RigidBody2D, ISpawnable
 {
     [Export] private AudioStream _wallHitSound = null!;
 
-    public event Action<EntityDamagedEvent>? EntityDamaged;
-    public event Action? Removed;
     public SpawnableContext Context { get; set; } = null!;
 
     public CollisionAreaSampler Area { get; private set; } = null!;
@@ -101,7 +98,7 @@ public abstract partial class BasicRigidBodyProjectile : RigidBody2D, ISpawnable
         }
         
         IsRemoving = true;
-        Removed?.Invoke();
+        Context.NotifyRemoved();
         OnRemove();
     }
 
@@ -170,10 +167,7 @@ public abstract partial class BasicRigidBodyProjectile : RigidBody2D, ISpawnable
 
         if (collisionObject2D is Entity entity)
         {
-            var damage = Context.GetStat(StatTypeRegistry.Damage);
-            entity.HealthController.Damage(DamageSource.Projectile, damage);
-            var entityDamagedEvent = new EntityDamagedEvent(entity, damage);
-            EntityDamaged?.Invoke(entityDamagedEvent);
+            Context.DamageController.DamageEntity(entity);
         }
 
         if (ObstaclesToPierce <= 0)
@@ -290,7 +284,7 @@ public abstract partial class BasicRigidBodyProjectile : RigidBody2D, ISpawnable
 
         if (collisionObject2D is Entity entity)
         {
-            entity.HealthController.Damage(DamageSource.Projectile, Context.GetStat(StatTypeRegistry.Damage));
+            Context.DamageController.DamageEntity(entity);
         }
 
         OnWallHit(collisionObject2D);

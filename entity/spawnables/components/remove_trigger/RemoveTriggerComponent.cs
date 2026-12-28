@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-
 public partial class RemoveTriggerComponent : Component
 {
     public override ComponentType Type => ComponentTypeRegistry.RemoveTrigger;
@@ -14,7 +12,7 @@ public partial class RemoveTriggerComponent : Component
             return;
         }
         
-        context.Spawnable.Removed += LaunchTriggers;
+        context.Removed += LaunchTriggers;
     }
 
     public void LaunchTriggers()

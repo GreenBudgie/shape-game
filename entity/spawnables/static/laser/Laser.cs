@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -13,8 +12,6 @@ public partial class Laser : Area2D, ISpawnable
     
     private static readonly AudioStream FireSound = GD.Load<AudioStream>("uid://clklvhoo0gk4o");
 
-    public event Action<EntityDamagedEvent>? EntityDamaged;
-    public event Action? Removed;
     public SpawnableContext Context { get; set; } = null!;
 
     public bool IsRemoving { get; private set; }
@@ -117,8 +114,15 @@ public partial class Laser : Area2D, ISpawnable
 
     public void Remove()
     {
+        if (IsRemoving)
+        {
+            return;
+        }
+
+        IsRemoving = true;
         _registerDamage = false;
-        
+        Context.NotifyRemoved();
+
         _tween?.Kill();
         _tween = CreateTween().SetParallel().SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Quad);
 
@@ -150,9 +154,7 @@ public partial class Laser : Area2D, ISpawnable
         var entities = GetOverlappingBodies().OfType<Entity>().Where(entity => !_damagedEntities.Contains(entity));
         foreach (var entity in entities)
         {
-            entity.HealthController.Damage(DamageSource.Explosion, _damage);
-            var entityDamagedEvent = new EntityDamagedEvent(entity, _damage);
-            EntityDamaged?.Invoke(entityDamagedEvent);
+            Context.DamageController.DamageEntity(entity, _damage, DamageSource.Explosion);
 
             _damagedEntities.Add(entity);
 

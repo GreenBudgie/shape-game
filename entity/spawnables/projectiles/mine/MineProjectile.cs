@@ -1,4 +1,3 @@
-using System;
 using System.Linq;
 
 public partial class MineProjectile : RigidBody2D, ISpawnable
@@ -21,8 +20,6 @@ public partial class MineProjectile : RigidBody2D, ISpawnable
         return Scene.Instantiate<MineProjectile>();
     }
     
-    public event Action<EntityDamagedEvent>? EntityDamaged;
-    public event Action? Removed;
     public SpawnableContext Context { get; set; } = null!;
     public bool IsRemoving { get; private set; }
 
@@ -54,7 +51,7 @@ public partial class MineProjectile : RigidBody2D, ISpawnable
         IsRemoving = true;
         
         Fuse();
-        Removed?.Invoke();
+        Context.NotifyRemoved();
     }
 
     private bool _torqueApplied;

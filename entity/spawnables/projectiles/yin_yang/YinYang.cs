@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 
 public partial class YinYang : Node2D, ISpawnable
@@ -9,8 +8,6 @@ public partial class YinYang : Node2D, ISpawnable
     
     private static readonly AudioStream BreakSound = GD.Load<AudioStream>("uid://rlft8lf7102u");
     
-    public event Action<EntityDamagedEvent>? EntityDamaged;
-    public event Action? Removed;
     public SpawnableContext Context { get; set; } = null!;
 
     public bool IsRemoving { get; private set; }
@@ -98,7 +95,7 @@ public partial class YinYang : Node2D, ISpawnable
         _yangSphere.Detach();
         
         QueueFree();
-        Removed?.Invoke();
+        Context.NotifyRemoved();
     }
 
     private class YinYangSphereProducer(

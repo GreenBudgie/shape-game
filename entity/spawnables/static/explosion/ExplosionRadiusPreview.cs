@@ -35,13 +35,13 @@ public partial class ExplosionRadiusPreview : Node2D
 
     public override void _Ready()
     {
-        if (_explosion.IsInstant)
+        if (!IsInstanceValid(_explosion) || _explosion.IsInstant || _explosion.IsRemoving)
         {
             RemovePreview();
             return;
         }
         
-        _explosion.Removed += RemovePreview;
+        _explosion.Context.Removed += RemovePreview;
         
         var fuseTime = _explosion.GetFuseTimeSeconds();
         if (fuseTime <= 0)
@@ -75,6 +75,11 @@ public partial class ExplosionRadiusPreview : Node2D
             Colors.White,
             fuseTime * StartAppearDuration
         );
+    }
+
+    public override void _ExitTree()
+    {
+        _explosion.Context.Removed -= RemovePreview;
     }
 
     public override void _Process(double delta)

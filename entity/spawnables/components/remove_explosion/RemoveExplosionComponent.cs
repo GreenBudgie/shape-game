@@ -7,7 +7,7 @@ public partial class RemoveExplosionComponent : Component
 
     public override void Prepare(SpawnableContext context)
     {
-        context.Spawnable.Removed += Explode;
+        context.Removed += Explode;
     }
 
     public void Explode()

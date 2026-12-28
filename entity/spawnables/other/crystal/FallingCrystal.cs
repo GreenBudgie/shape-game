@@ -1,5 +1,3 @@
-using System;
-
 public partial class FallingCrystal : RigidBody2D, ISpawnable
 {
     private const float InitialTorque = 500;
@@ -24,8 +22,6 @@ public partial class FallingCrystal : RigidBody2D, ISpawnable
     private static readonly Callable CollectAlphaEase = BezierEase(new Vector2(1f / 3f, 0.255997f), new Vector2(0.5f, 0.9315711f));
     private static readonly Callable CollectDissolveEase = BezierEase(new Vector2(1f / 6f, 0.4266084f), new Vector2(0.506401f, 0.783497f));
     
-    public event Action<EntityDamagedEvent>? EntityDamaged;
-    public event Action? Removed;
     public SpawnableContext Context { get; set; } = null!;
     public bool IsRemoving { get; private set; }
     
@@ -112,7 +108,7 @@ public partial class FallingCrystal : RigidBody2D, ISpawnable
         tween.TweenGlowFadeOut(_effects, 0.15f);
         tween.Finished += QueueFree;
         
-        Removed?.Invoke();
+        Context.NotifyRemoved();
     }
 
     private void ApplyMagnet()

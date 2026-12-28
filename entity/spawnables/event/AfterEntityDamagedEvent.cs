@@ -1,4 +1,4 @@
-public class EntityDamagedEvent(Entity entity, float damage)
+public class AfterEntityDamagedEvent(Entity entity, float damage)
 {
 
     public Entity Entity { get; } = entity;

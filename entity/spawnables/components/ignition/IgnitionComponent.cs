@@ -1,12 +1,10 @@
-using System;
-
 public partial class IgnitionComponent : Component
 {
     public override ComponentType Type => ComponentTypeRegistry.Ignition;
 
     public override void Prepare(SpawnableContext context)
     {
-        Spawnable.EntityDamaged += OnEntityDamaged;
+        context.DamageController.EntityHit += OnEntityHit;
     }
 
     public override void Apply(SpawnableContext context)
@@ -14,12 +12,12 @@ public partial class IgnitionComponent : Component
         FireDisplay.Attach((IAreaAware)Spawnable);
     }
 
-    private void OnEntityDamaged(EntityDamagedEvent @event)
+    private void OnEntityHit(EntityHitEvent hitEvent)
     {
         var burningSeconds = Spawnable.Context.GetStat(StatTypeRegistry.Burning);
         if (burningSeconds > 0)
         {
-            @event.Entity.EffectController.AddEffect(EntityEffectTypeRegistry.Burning, burningSeconds);
+            hitEvent.Entity.EffectController.AddEffect(EntityEffectTypeRegistry.Burning, burningSeconds);
         }
     }
     

@@ -8,6 +8,23 @@ public class SpawnableContext(ISpawnableProducer spawnableProducer)
 
     public SpawnableContextState State = SpawnableContextState.New;
     
+    private SpawnableDamageController? _damageController;
+    public SpawnableDamageController DamageController => _damageController ??= new SpawnableDamageController(this);
+    
+    /// <summary>
+    /// Called right after the spawnable has been removed, or Remove() method has been called.
+    /// This event should NOT be invoked if spawnable is just freed (using QueueFree).
+    /// For that, listen to TreeExiting/TreeExited.
+    /// </summary>
+    public event Action? Removed;
+
+    public void NotifyRemoved()
+    {
+        var handlers = Removed;
+        Removed = null;
+        handlers?.Invoke();
+    }
+
     public ISpawnableProducer SpawnableProducer => spawnableProducer;
 
     private List<DelegatorData> _delegators = [];

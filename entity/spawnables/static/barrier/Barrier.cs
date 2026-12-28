@@ -1,5 +1,3 @@
-using System;
-
 public partial class Barrier : RigidBody2D, ISpawnable
 {
     private static readonly PackedScene Scene = GD.Load<PackedScene>("uid://cgm0yfj1g1own");
@@ -13,8 +11,6 @@ public partial class Barrier : RigidBody2D, ISpawnable
     [Export]
     private AudioStream _disappearSound = null!;
     
-    public event Action<EntityDamagedEvent>? EntityDamaged;
-    public event Action? Removed;
     public SpawnableContext Context { get; set; } = null!;
     public bool IsRemoving { get; private set; }
 
@@ -134,10 +130,12 @@ public partial class Barrier : RigidBody2D, ISpawnable
         CollisionLayer = 0;
         CollisionMask = 0;
         
-        _particles.Reparent(ShapeGame.Instance);
-        _particles.OneShot = true;
-        _particles.Emitting = false;
-        _particles.Finished += QueueFree;
+        if (_particles.Emitting)
+        {
+            _particles.Reparent(ShapeGame.Instance);
+            _particles.Emitting = false;
+            GetTree().CreateTimer(_particles.Lifetime, processAlways: false).Timeout += _particles.QueueFree;
+        }
         
         var tween = CreateTween()
             .SetParallel()
@@ -148,7 +146,7 @@ public partial class Barrier : RigidBody2D, ISpawnable
 
         tween.Finished += QueueFree;
         
-        Removed?.Invoke();
+        Context.NotifyRemoved();
     }
 
     private const float EffectStartupDuration = 0.15f;
@@ -175,6 +173,11 @@ public partial class Barrier : RigidBody2D, ISpawnable
 
     private void OnAppear()
     {
+        if (IsRemoving)
+        {
+            return;
+        }
+
         _particles.Emitting = true;
         CollisionLayer = _initialCollisionLayer;
         CollisionMask = _initialCollisionMask;

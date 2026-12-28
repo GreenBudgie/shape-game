@@ -1,5 +1,3 @@
-using System;
-
 public partial class Explosion : ShapeCast2D, ISpawnable
 {
     /// <summary>
@@ -16,8 +14,6 @@ public partial class Explosion : ShapeCast2D, ISpawnable
     [Export] private AudioStream _mediumExplosionSound = null!;
     [Export] private AudioStream _largeExplosionSound = null!;
     
-    public event Action<EntityDamagedEvent>? EntityDamaged;
-    public event Action? Removed;
     public SpawnableContext Context { get; set; } = null!;
     
     public bool IsRemoving { get; private set; }
@@ -41,6 +37,11 @@ public partial class Explosion : ShapeCast2D, ISpawnable
         circleShape.Radius = _radius;
         
         _damage = Context.GetStat(StatTypeRegistry.ExplosionDamage);
+
+        if (IsFiery)
+        {
+            context.DamageController.EntityHit += Ignite;
+        }
         
         _fuseTimeSeconds = Context.GetStat(StatTypeRegistry.Lifetime);
         IsInstant = _fuseTimeSeconds <= 0;
@@ -57,7 +58,7 @@ public partial class Explosion : ShapeCast2D, ISpawnable
         IsRemoving = true;
         
         Detonate();
-        Removed?.Invoke();
+        Context.NotifyRemoved();
     }
 
     public override void _Ready()
@@ -133,18 +134,16 @@ public partial class Explosion : ShapeCast2D, ISpawnable
 
             if (body is Entity entity)
             {
-                entity.HealthController.Damage(DamageSource.Explosion, _damage);
-                var entityDamagedEvent = new EntityDamagedEvent(entity, _damage);
-                EntityDamaged?.Invoke(entityDamagedEvent);
-
-                if (IsFiery)
-                {
-                    entity.EffectController.AddEffect(EntityEffectTypeRegistry.Burning, 5);
-                }
+                Context.DamageController.DamageEntity(entity, _damage, DamageSource.Explosion);
             }
         }
 
         QueueFree();
+    }
+
+    private static void Ignite(EntityHitEvent hitEvent)
+    {
+        hitEvent.Entity.EffectController.AddEffect(EntityEffectTypeRegistry.Burning, 5);
     }
 
     private void PlaySound()
