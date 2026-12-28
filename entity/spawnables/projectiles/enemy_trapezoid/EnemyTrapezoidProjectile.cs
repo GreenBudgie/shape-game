@@ -11,6 +11,7 @@ public partial class EnemyTrapezoidProjectile : BasicRigidBodyProjectile
     
     public override void Setup(SpawnableContext context)
     {
+        base.Setup(context);
         Rotation = context.Direction.Angle();
     }
 

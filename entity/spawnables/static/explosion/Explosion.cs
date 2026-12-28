@@ -143,7 +143,10 @@ public partial class Explosion : ShapeCast2D, ISpawnable
 
     private static void Ignite(EntityHitEvent hitEvent)
     {
-        hitEvent.Entity.EffectController.AddEffect(EntityEffectTypeRegistry.Burning, 5);
+        hitEvent.Entity.EffectController.AddEffect(
+            EntityEffectTypeRegistry.Burning,
+            BurningEntityEffect.BaseFireDuration
+        );
     }
 
     private void PlaySound()

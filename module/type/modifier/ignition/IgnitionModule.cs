@@ -16,11 +16,12 @@ public partial class IgnitionModule : ModifierModule
         public static readonly IgnitionModifier Instance = new();
 
         public List<SpawnableStat> GetStats() => [
-            new(StatTypeRegistry.Burning) { Value = 5 },
+            new(StatTypeRegistry.Reload) { ValuePercent = 25 },
         ];
 
         public void Modify(SpawnableContext context)
         {
+            context.Spawnable.AddComponentIfPossible(ComponentTypeRegistry.Ignition);
         }
 
     }

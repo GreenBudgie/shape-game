@@ -22,7 +22,6 @@ public static class StatTypeRegistry
     public static readonly List<SpawnableStatType> Stats = [];
     private static readonly Dictionary<string, SpawnableStatType> StatByName;
 
-    public static readonly BurningStatType Burning = new();
     public static readonly DamageStatType Damage = new();
     public static readonly ExplosionDamageStatType ExplosionDamage = new();
     public static readonly ExplosionRadiusStatType ExplosionRadius = new();

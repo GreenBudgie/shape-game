@@ -14,11 +14,9 @@ public partial class IgnitionComponent : Component
 
     private void OnEntityHit(EntityHitEvent hitEvent)
     {
-        var burningSeconds = Spawnable.Context.GetStat(StatTypeRegistry.Burning);
-        if (burningSeconds > 0)
-        {
-            hitEvent.Entity.EffectController.AddEffect(EntityEffectTypeRegistry.Burning, burningSeconds);
-        }
+        hitEvent.Entity.EffectController.AddEffect(
+            EntityEffectTypeRegistry.Burning,
+            BurningEntityEffect.BaseFireDuration
+        );
     }
-    
 }

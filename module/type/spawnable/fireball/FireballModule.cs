@@ -20,7 +20,6 @@ public partial class FireballModule : SpawnableModule
             new(StatTypeRegistry.Speed) { Value = 3000 },
             new(StatTypeRegistry.Reload) { Value = 1f },
             new(StatTypeRegistry.Lifetime) { Value = 4f },
-            new(StatTypeRegistry.Burning) { Value = 5f },
         ];
 
         public ISpawnable CreateSpawnable()

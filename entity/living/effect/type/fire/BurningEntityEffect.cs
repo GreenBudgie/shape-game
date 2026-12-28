@@ -3,8 +3,9 @@ public partial class BurningEntityEffect(Entity owner, float duration) : EntityE
 
     private static readonly AudioStream CatchFireSound = GD.Load<AudioStream>("uid://dhvrw7t1tiqij");
 
-    private const float BurnDamage = 1f;
-    private const float BurnDamageFrequencySec = 1f;
+    public const float BaseFireDamage = 1f;
+    public const float BaseFireTickDelay = 1f;
+    public const float BaseFireDuration = 5f;
     
     public override EntityEffectType Type => EntityEffectTypeRegistry.Burning;
 
@@ -21,7 +22,7 @@ public partial class BurningEntityEffect(Entity owner, float duration) : EntityE
     protected override void OnUpdate(double delta)
     {
         _burnTimer += delta;
-        if (_burnTimer >= BurnDamageFrequencySec)
+        if (_burnTimer >= BaseFireTickDelay)
         {
             FireTick();
         }
@@ -30,7 +31,7 @@ public partial class BurningEntityEffect(Entity owner, float duration) : EntityE
     private void FireTick()
     {
         _burnTimer = 0;
-        OwnerEntity.HealthController.Damage(DamageSource.Fire, BurnDamage);
+        OwnerEntity.HealthController.Damage(DamageSource.Fire, BaseFireDamage);
     }
 
     protected override void OnRemove()
