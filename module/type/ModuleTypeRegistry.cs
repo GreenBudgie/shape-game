@@ -46,5 +46,6 @@ public static class ModuleTypeRegistry
     public static readonly SparksModuleType Sparks = new();
     public static readonly HeatModuleType Heat = new();
     public static readonly ExtremeHeatModuleType ExtremeHeat = new();
+    public static readonly FirepowerModuleType Firepower = new();
     
 }

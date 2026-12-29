@@ -31,6 +31,8 @@ public partial class HealthController(Entity owner) : Node2D
     public bool IsInvulnerable { get; set; }
 
     public float InvulnerabilityPeriod { get; set; } = 0f;
+    
+    public DamageData? LastDamage { get; private set; }
 
     private float _glowExtent;
     private Tween? _healthTween;
@@ -106,10 +108,16 @@ public partial class HealthController(Entity owner) : Node2D
             return;
         }
 
-        if (delta < 0 && IsInvulnerableToSource(source))
+        var isDamage = delta < 0;
+        if (isDamage && IsInvulnerableToSource(source))
         {
             // Invulnerability period is active, do nothing on damage
             return;
+        }
+
+        if (isDamage)
+        {
+            LastDamage = new DamageData(Abs(delta), source);
         }
 
         CreateHealthLabel(delta);
